@@ -1,0 +1,31 @@
+# name: color: description   (applied by scripts/bootstrap-github.sh)
+# --- type ---
+- {name: feature,          color: "1D76DB", description: "New user-facing capability"}
+- {name: bug,              color: "D73A4A", description: "Something is broken"}
+- {name: spec,             color: "5319E7", description: "PRD / OpenAPI / data model / ADR change"}
+- {name: chore,            color: "C5DEF5", description: "Tooling, deps, cleanup"}
+- {name: docs,             color: "0075CA", description: "Documentation only"}
+# --- area ---
+- {name: product,          color: "FBCA04", description: "Validation, CusDev, pricing, growth"}
+- {name: frontend,         color: "BFD4F2", description: "apps/web"}
+- {name: backend,          color: "0E8A16", description: "apps/api, apps/worker"}
+- {name: payments,         color: "B60205", description: "Stripe / Kaspi / orders"}
+- {name: integration,      color: "006B75", description: "External API (Stripe, Telegram, Resend, Gemini)"}
+- {name: ai-agent,         color: "8A2BE2", description: "Orchestrator, agent graph, on-call responder"}
+- {name: skills,           color: "D4C5F9", description: "GitHub / custom SKILL.md work"}
+- {name: infra,            color: "000000", description: "Terraform, K8s, DNS, TLS, CI/CD"}
+- {name: observability,    color: "F9D0C4", description: "OTel, dashboards, alerts"}
+- {name: security,         color: "EE0701", description: "Secrets, auth, red-team, scanning"}
+# --- testing ---
+- {name: unit-test,        color: "C2E0C6", description: "Unit tests"}
+- {name: integration-test, color: "A2EEEF", description: "Integration / contract tests"}
+- {name: e2e-test,         color: "7057FF", description: "Playwright E2E"}
+- {name: load-test,        color: "FF7619", description: "k6 / k6-browser load simulation"}
+# --- origin / process ---
+- {name: phone-triggered,  color: "F7C6C7", description: "Created from phone voice/text via orchestrator"}
+- {name: cusdev-feedback,  color: "FEF2C0", description: "Change triggered by a user interview or user feedback"}
+- {name: agent-generated,  color: "E4E669", description: "Implemented by the autonomous agent loop"}
+# --- priority ---
+- {name: P0,               color: "B60205", description: "Must ship before defense"}
+- {name: P1,               color: "D93F0B", description: "Should ship"}
+- {name: P2,               color: "FBCA04", description: "Nice to have"}
