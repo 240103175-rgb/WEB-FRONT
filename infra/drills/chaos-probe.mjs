@@ -73,7 +73,7 @@ async function write() {
   const b = bucket(sec());
   b.codes[r.status] = (b.codes[r.status] ?? 0) + 1;
   r.status === 201 ? b.write_ok++ : b.write_err++;
-  keys.push({ key, at: sec(), status: r.status }); // failed keys too: a timed-out write may still commit
+  keys.push({ idempotency_key: key, at: sec(), status: r.status }); // failed keys too: a timed-out write may still commit
 }
 
 async function ready() {

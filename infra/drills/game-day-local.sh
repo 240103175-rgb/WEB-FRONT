@@ -34,7 +34,7 @@ replay_check() { # $1 = timeline json
     const t = require(require("path").resolve(process.argv[1]));
     (async () => {
       let ok = 0, other = 0; // every key, including writes the client saw fail
-      for (const { key } of t.keys) {
+      for (const { idempotency_key: key } of t.keys) {
         const r = await fetch(process.argv[2] + "/v1/public/checkout", { method: "POST",
           headers: { "content-type": "application/json", "idempotency-key": key },
           body: JSON.stringify({ product_id: t.product_id, quantity: 1, payment_method: "kaspi",
