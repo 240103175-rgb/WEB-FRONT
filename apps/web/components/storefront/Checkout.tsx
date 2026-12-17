@@ -59,7 +59,9 @@ function MethodPicker({ control, methods }: { control: Control<Values>; methods:
                 onClick={() => field.onChange(m)}
                 className={cn(
                   'min-h-12 rounded-xl border text-[15px] font-semibold transition-colors',
-                  field.value === m ? 'border-fg bg-fg text-bg' : 'border-border bg-surface hover:bg-subtle',
+                  field.value === m
+                    ? 'border-accent bg-accent/10 text-fg ring-1 ring-accent'
+                    : 'border-border bg-surface hover:bg-subtle',
                 )}
               >
                 {m === 'kaspi' ? t('payKaspi') : t('payCard')}

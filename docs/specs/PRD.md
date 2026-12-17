@@ -56,6 +56,8 @@ Custom domains, multi-seller teams, inventory sync with Kaspi Magazin, courses/v
 
 ## 5. Pricing hypothesis (to test with fake-door)
 
+> **CEO review F-1 (2026-12-17):** this is a hypothesis only. V1 stores `creators.plan` but does **not** enforce tier limits; limits ship only after the fake-door shows willingness to pay ([ceo-review.md](../product/ceo-review.md)).
+
 | Tier | Price | Includes |
 | --- | --- | --- |
 | Free | 0 ₸ | page, 5 links, 3 products, Silteme badge |

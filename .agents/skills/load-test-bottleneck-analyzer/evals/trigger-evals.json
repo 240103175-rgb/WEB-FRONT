@@ -1,0 +1,16 @@
+[
+  {
+    "query": "here is load-testing/results/25k/summary.json, p95 is 1.4 s and errors 3 %, what is the bottleneck?",
+    "should_trigger": true
+  },
+  {
+    "query": "the 10K tier passed but 50K falls over with 503s from the ingress, analyse",
+    "should_trigger": true
+  },
+  { "query": "fill docs/load-testing/REPORT.md from the last k6 runs", "should_trigger": true },
+  { "query": "checkout p95 breaches the SLO under the spike test, why?", "should_trigger": true },
+  { "query": "write the k6 persona for creators editing their page", "should_trigger": false },
+  { "query": "add a unit test for formatMoney", "should_trigger": false },
+  { "query": "review my PR that changes the Kaspi confirm button", "should_trigger": false },
+  { "query": "what does Little's Law say about VUs for 1K users?", "should_trigger": false }
+]

@@ -22,7 +22,8 @@ const RULES = [
   },
   {
     id: 'MONEY',
-    re: /parseFloat|toFixed\(|amount_minor\s*\/|Number\([^)]*price/,
+    // toFixed only counts next to a money word: a percentage or a latency is not money (false positives on #20).
+    re: /parseFloat|amount_minor\s*\/|Number\([^)]*price|(amount|price|money|total|tiyn|kzt)[^;]*toFixed\(|toFixed\([^;]*(amount|price|money|total)/i,
     why: 'float money handling: use integer tiyn',
   },
   {

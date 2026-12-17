@@ -1,0 +1,5 @@
+[MONEY] apps/api/evals/ai-draft/checks.ts:63
+    return d.products.flatMap((p) => (p.suggested_price ? [p.suggested_price.amount_minor / 100] : []));
+    → float money handling: use integer tiyn
+
+1 item(s) to justify in review (base origin/main).

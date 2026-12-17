@@ -1,0 +1,16 @@
+[
+  {
+    "query": "let the seller mark a Kaspi order as paid straight from the dashboard without Telegram",
+    "should_trigger": true
+  },
+  {
+    "query": "refactor expireDueOrders in services/orders.ts to run in batches of 500",
+    "should_trigger": true
+  },
+  { "query": "the Stripe webhook sometimes fires twice, add a guard", "should_trigger": true },
+  { "query": "drop the bookings_slot_uq index, the migration is too slow", "should_trigger": true },
+  { "query": "change the landing page hero copy to Russian first", "should_trigger": false },
+  { "query": "add an OTel span around the Redis cache lookup", "should_trigger": false },
+  { "query": "write a runbook for high 5xx rate", "should_trigger": false },
+  { "query": "fix the eslint complexity error in orchestrator/src/cli.ts", "should_trigger": false }
+]

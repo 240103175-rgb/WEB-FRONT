@@ -1,0 +1,11 @@
+[MONEY] apps/api/evals/ai-draft/checks.ts:63
+    return d.products.flatMap((p) => (p.suggested_price ? [p.suggested_price.amount_minor / 100] : []));
+    → float money handling: use integer tiyn
+[MONEY] apps/api/evals/ai-draft/run.ts:91
+    `| Case pass rate | ${(passRate * 100).toFixed(1)} % | ≥ ${PASS_RATE_MIN * 100} % ${gates.pass_rate ? '✅' : '❌'} |`,
+    → float money handling: use integer tiyn
+[MONEY] apps/api/evals/ai-draft/run.ts:93
+    `| Latency p50 / p95 | ${percentile(ms, 50).toFixed(0)} / ${p95.toFixed(0)} ms | ${mode === 'mock' ? 'n/a (mock)' : `≤ $
+    → float money handling: use integer tiyn
+
+3 item(s) to justify in review (base origin/main).

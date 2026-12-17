@@ -7,10 +7,12 @@
 
 | Env | URL |
 | --- | --- |
-| Prod (public pages + app) | `https://silteme.kz` *(TBD — domain not bought yet)* |
+| Prod (public pages + app) | `https://silteme.kz` |
 | API | `https://api.silteme.kz` |
 | Dev (phone-triggered deploys) | `https://dev.silteme.kz` |
 | Observability | `https://obs.silteme.kz` (protected) |
+
+> **Status (17 Dec 2026):** the URLs above are planned. The `.kz` domain (#26) and the AWS account are not bought yet, so nothing is live. Terraform (`infra/terraform`), Helm (`infra/k8s`) and the deploy workflows are ready to apply; see [infra/terraform/README.md](infra/terraform/README.md).
 
 ## Architecture (short)
 
@@ -21,7 +23,7 @@ flowchart LR
   ING --> WEB[Next.js web<br/>ISR public pages]
   ING --> API[Fastify API<br/>OpenAPI 3.1]
   WEB --> API
-  API --> PGB[PgBouncer] --> PG[(PostgreSQL)]
+  API --> PGB[RDS Proxy<br/>pooling] --> PG[(PostgreSQL 16)]
   API --> R[(Redis<br/>cache + BullMQ)]
   R --> WK[Worker]
   WK --> STRIPE[Stripe / Kaspi link]
@@ -49,28 +51,40 @@ Full detail: [`docs/specs/ARCHITECTURE.md`](docs/specs/ARCHITECTURE.md).
 | `packages/api-client` | Typed client generated from `openapi.yaml` |
 | `orchestrator/` | Multi-agent graph runner (Intake → PM → Eng → Dev → QA → Deploy) |
 | `load-testing/` | k6 + k6/browser simulation suite (configurable by tier) |
-| `infra/` | Terraform, Helm/Kustomize, OTel collector config |
-| `.agents/skills/` | Custom team skills |
+| `infra/` | Terraform (AWS EKS, RDS + Proxy, ElastiCache, ECR, OIDC, Cloudflare DNS), Helm charts, OTel/LGTM config |
+| `.agents/skills/` | 3 custom skills + 13 vendored GitHub skills ([inventory](docs/agents/SKILLS_INVENTORY.md)) |
 | `presentation/` | Defense deck + product/dev/infra info sheets |
 
 ## Quickstart (local)
 
 ```bash
-cp .env.example .env          # never commit .env
-docker compose up -d postgres redis
 pnpm install
 pnpm gen:api                  # openapi.yaml -> packages/api-client
-pnpm dev                      # web :3000, api :4000, worker
+pnpm db:seed                  # demo pages (@demo); API defaults to embedded PGlite, no Docker needed
+pnpm dev                      # web :3000, api :4000 (worker needs REDIS_URL)
 ```
+For Postgres + Redis instead of PGlite: `cp .env.example .env` (never commit `.env`) and point `DATABASE_URL` / `REDIS_URL` at your instances.
+
+## Quality gates (CI on every PR)
+
+| Gate | Command / job |
+| --- | --- |
+| Lint, types, unit, integration, OpenAPI contract, drift | `pnpm verify` |
+| AI golden-set eval (30 cases, ≥ 90 %, 0 invented prices) | `pnpm eval:ai` (live Gemini: `--mode live`) |
+| E2E (Playwright, Pixel 7) | `pnpm test:e2e` |
+| Secrets / SAST / images | gitleaks (full history), semgrep (`.semgrep.yml`), Trivy (CRITICAL blocks) |
+| Infra | `helm lint` + kubeconform, `terraform validate` + plan comment |
 
 ## Workflow rules
 
-* Repo: https://github.com/Kulynym/WEB-FRONT · backlog: [docs/ISSUES_BACKLOG.md](docs/ISSUES_BACKLOG.md) (issues #1–#36)
+* Repo: https://github.com/Kulynym/WEB-FRONT · backlog: [docs/ISSUES_BACKLOG.md](docs/ISSUES_BACKLOG.md) (initial issues #1–#36) · status vs. course criteria: [docs/ROADMAP.md](docs/ROADMAP.md)
 * **Every change starts from a labeled GitHub Issue.** PRs must say `Closes #N`. No issue = does not count.
 * No direct pushes to `main`. Branch `type/N-short-name`, PR, CI green, review.
 * Agents follow [`AGENTS.md`](AGENTS.md).
 
 ## Team
+
+Members on GitHub: [@Kulynym](https://github.com/Kulynym) (Maksat), [@zhantooo](https://github.com/zhantooo) (Zhantore). Role assignment below is still to be confirmed by the team.
 
 | Role | Member |
 | --- | --- |
