@@ -49,7 +49,7 @@ Referenced by `infra/otel/alerts/slo-rules.yaml` and the read-only AI On-Call Re
 
 ## RB-08 — Database unreachable (`503 database unavailable`)
 Learned in [postmortem-01](postmortem-01.md).
-1. **Symptoms:** API logs `database unavailable` (warn), checkout returns 503 + `Retry-After`, `/readyz` returns 503, public pages still load (cache).
+1. **Symptoms:** API logs `database unavailable` (warn), checkout returns 503 + `Retry-After`, `/healthz/db` returns 503 while `/readyz` stays 200 with `"db":"down"` (#86), so pods stay in the Service and public pages still load (cache).
 2. **Check:** RDS console or `aws rds describe-events` (failover? maintenance?), RDS Proxy target health, and security groups.
 3. **Do not** restart the API pods: they are healthy and will reconnect by themselves. Restarting only drops the in-memory page cache that keeps reads alive.
 4. **After recovery:** verify `select count(*), count(distinct idempotency_key) from orders where created_at > now() - interval '1 hour'` gives equal numbers (no duplicates).

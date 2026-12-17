@@ -4,7 +4,7 @@ One chart deploys web, api and worker per environment (`silteme-dev` and `siltem
 
 | Concern | Where |
 | --- | --- |
-| Probes | api: `/healthz` (liveness/startup), `/readyz` (readiness, checks DB); web: `/api/healthz`; worker: heartbeat file (exec) |
+| Probes | api: `/healthz` (liveness/startup), `/readyz` (readiness; pings the DB only to drive the write gate, stays 200 on a DB outage, #86), `/healthz/db` (deep DB check for alerts); web: `/api/healthz`; worker: heartbeat file (exec) |
 | Requests/limits, HPA (CPU+memory), PDB | `values.yaml` → overridden in `values-dev.yaml` / `values-prod.yaml` |
 | Zero-downtime | `maxUnavailable: 0`, `preStop` sleep, graceful SIGTERM in api/worker |
 | Migrations | `migrate-job.yaml`: Helm pre-install/pre-upgrade Job (forward-only); failure aborts the release |
