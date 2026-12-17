@@ -1,0 +1,5 @@
+{"at":"2026-12-17T17:49:11.705Z","runId":"run-20261217174911-e0d9b1aa","type":"enter","node":"intake"}
+{"at":"2026-12-17T17:49:24.765Z","runId":"run-20261217174911-e0d9b1aa","type":"usage","node":"intake","tokens":39169,"usd":0.316164,"detail":"intake"}
+{"at":"2026-12-17T17:49:24.766Z","runId":"run-20261217174911-e0d9b1aa","type":"exit","node":"intake","to":"reply","ms":13061}
+{"at":"2026-12-17T17:49:24.766Z","runId":"run-20261217174911-e0d9b1aa","type":"enter","node":"reply"}
+{"at":"2026-12-17T17:49:32.192Z","runId":"run-20261217174911-e0d9b1aa","type":"exit","node":"reply","to":"done","ms":7426}

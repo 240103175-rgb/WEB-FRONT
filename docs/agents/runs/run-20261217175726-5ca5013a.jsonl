@@ -1,0 +1,8 @@
+{"at":"2026-12-17T17:57:27.009Z","runId":"run-20261217175726-5ca5013a","type":"enter","node":"intake"}
+{"at":"2026-12-17T17:57:34.145Z","runId":"run-20261217175726-5ca5013a","type":"usage","node":"intake","tokens":39372,"usd":0.1249246,"detail":"intake"}
+{"at":"2026-12-17T17:57:34.149Z","runId":"run-20261217175726-5ca5013a","type":"exit","node":"intake","to":"pm","ms":7140}
+{"at":"2026-12-17T17:57:34.150Z","runId":"run-20261217175726-5ca5013a","type":"enter","node":"pm"}
+{"at":"2026-12-17T17:58:26.093Z","runId":"run-20261217175726-5ca5013a","type":"usage","node":"pm","tokens":401156,"usd":0.5460526,"detail":"pm"}
+{"at":"2026-12-17T17:58:26.094Z","runId":"run-20261217175726-5ca5013a","type":"exit","node":"pm","to":"escalate","ms":51944}
+{"at":"2026-12-17T17:58:26.095Z","runId":"run-20261217175726-5ca5013a","type":"enter","node":"escalate"}
+{"at":"2026-12-17T17:58:29.844Z","runId":"run-20261217175726-5ca5013a","type":"exit","node":"escalate","to":"done","ms":3749}
