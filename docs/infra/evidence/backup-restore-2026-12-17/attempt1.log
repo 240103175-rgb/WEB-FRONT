@@ -1,0 +1,5 @@
+[13:28:34] before backup: orders=60141:afc1fdee65bcce2d4a8f9352c858c89c pages=102:56e644eff9c8ff18b87dd3a38c9de68e products=304:ebd2a2d43fbe02d254f1f2d86f735ec1
+[13:28:44] pg_basebackup: 10s, 147M
+[13:28:48] pg_dump -Fc: 4s, 21M
+[13:28:51] last good state at 2026-12-17 18:28:51.130052 +05: orders=60391:5e3af811b70950223efc9bdcd895bd60 pages=102:56e644eff9c8ff18b87dd3a38c9de68e products=304:ebd2a2d43fbe02d254f1f2d86f735ec1
+[13:28:53] DISASTER: truncate orders cascade → orders=0:- pages=102:56e644eff9c8ff18b87dd3a38c9de68e products=304:ebd2a2d43fbe02d254f1f2d86f735ec1

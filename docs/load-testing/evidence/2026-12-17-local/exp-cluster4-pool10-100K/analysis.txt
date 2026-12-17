@@ -1,0 +1,5 @@
+requests 413587, rps 4591.6
+p95 503.5574 ms, p99 876.9679580000003 ms, errors 1.61%
+Little's Law L = λ·W = 668.6 in flight (vus_max 1175)
+verdicts {"p95":"fail","errors":"fail","throughput":"n/a"} → FAIL
+hint: errors: split by status (429 = rate limit config, 409 = expected contention, 5xx = server)

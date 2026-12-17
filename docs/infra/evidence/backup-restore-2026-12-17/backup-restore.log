@@ -1,0 +1,14 @@
+[13:29:22] before backup: orders=500:cff54aed2a451497e18a6bb06949f607 pages=102:56e644eff9c8ff18b87dd3a38c9de68e products=304:ebd2a2d43fbe02d254f1f2d86f735ec1
+[13:29:28] pg_basebackup: 5s, 93M
+[13:29:29] pg_dump -Fc: 0s, 7.4M
+[13:29:31] last good state at 2026-12-17 18:29:31.261477 +05: orders=750:c1f05023a90ce15a7baf53e48adeb748 pages=102:56e644eff9c8ff18b87dd3a38c9de68e products=304:ebd2a2d43fbe02d254f1f2d86f735ec1
+[13:29:33] DISASTER: truncate orders cascade → orders=0:- pages=102:56e644eff9c8ff18b87dd3a38c9de68e products=304:ebd2a2d43fbe02d254f1f2d86f735ec1
+[13:29:41] PITR restored in 4s (restore step only), state: orders=750:c1f05023a90ce15a7baf53e48adeb748 pages=102:56e644eff9c8ff18b87dd3a38c9de68e products=304:ebd2a2d43fbe02d254f1f2d86f735ec1
+[13:29:41] PITR VERIFIED: identical to last good state (RPO = 0 committed transactions before the target)
+  pg: 2026-12-17 18:29:00.694 +05 [11720] LOG:  redo done at 0/15000100 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.02 s
+  pg: 2026-12-17 18:29:39.706 +05 [2144] LOG:  recovery stopping before commit of transaction 625230, time 2026-12-17 18:29:33.497031+05
+  pg: 2026-12-17 18:29:39.706 +05 [2144] LOG:  redo done at 0/19050EF8 system usage: CPU: user: 0.01 s, system: 0.00 s, elapsed: 0.08 s
+  pg: 2026-12-17 18:29:39.706 +05 [2144] LOG:  last completed transaction was at log time 2026-12-17 18:29:29.158196+05
+[13:29:46] pg_restore: 5s, state: orders=500:cff54aed2a451497e18a6bb06949f607 pages=102:56e644eff9c8ff18b87dd3a38c9de68e products=304:ebd2a2d43fbe02d254f1f2d86f735ec1
+[13:29:46] LOGICAL RESTORE VERIFIED: identical to dump time (RPO = writes after the dump: 250 orders lost)
+[13:29:46] total incident-to-verified time: 13s

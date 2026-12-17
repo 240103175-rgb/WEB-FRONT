@@ -1,0 +1,18 @@
+[13:25:37] API pid=878 on http://localhost:4300
+[13:25:37] E1 start: probe 90s @20 rps
+[13:25:57] E1 inject: pg_ctl stop -m immediate
+[13:26:18] E1 recover: pg_ctl start
+[13:27:08] E1 probe: {"out":"docs/infra/evidence/game-day-2026-12-17-after-fix/e1-timeline.json","ok":1387,"err":66,"writes":290,"write_status":{"0":55,"201":224,"503":11}}
+[13:27:08] E1 orders before replay: 271
+[13:27:08] E1 replay: {"replayed":290,"accepted":290,"rejected":0}
+[13:27:08] E1 orders after replay: 290 rows, 290 distinct keys
+[13:27:08] E1 api still same pid: yes
+[13:27:09] E2 start: probe 60s @20 rps
+[13:27:29] E2 inject: kill -9 API
+[13:27:39] E2 recover: restart API
+[13:27:40] E2 API back, pid=941
+[13:28:09] E2 probe: {"out":"docs/infra/evidence/game-day-2026-12-17-after-fix/e2-timeline.json","ok":785,"err":182,"writes":193,"write_status":{"0":36,"201":157}}
+[13:28:09] E2 orders before replay: 157
+[13:28:10] E2 replay: {"replayed":193,"accepted":193,"rejected":0}
+[13:28:10] E2 orders after replay: 193 rows, 193 distinct keys
+[13:28:10] done

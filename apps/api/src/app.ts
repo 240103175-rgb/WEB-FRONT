@@ -12,6 +12,7 @@ import {
   trackActiveHttp,
 } from './lib/metrics.js';
 import { ProblemError } from './lib/problem.js';
+import { isDbUnavailable, withDeadline } from './lib/resilience.js';
 import { authRoutes } from './routes/auth.js';
 import { uploadRoutes } from './routes/uploads.js';
 import { meRoutes } from './routes/me.js';
@@ -122,6 +123,22 @@ export async function buildApp(ctx: AppContext, opts: { logger?: boolean } = {})
   app.setErrorHandler((error, req, reply) => {
     const err = error as Error & { statusCode?: number };
     const isProblem = err instanceof ProblemError;
+    if (!isProblem && isDbUnavailable(err)) {
+      // A dependency outage, not a bug: tell clients to retry (same Idempotency-Key) instead of a 500.
+      req.log.warn({ code: (err as { code?: string }).code }, 'database unavailable');
+      void reply
+        .status(503)
+        .header('Retry-After', '5')
+        .type('application/problem+json')
+        .send({
+          type: 'about:blank',
+          title: 'Service Unavailable',
+          status: 503,
+          detail: 'Temporarily unavailable. Retry with the same Idempotency-Key.',
+          trace_id: req.traceMeta?.traceId ?? activeTraceId(),
+        });
+      return;
+    }
     const status = isProblem ? err.status : (err.statusCode ?? 500);
     if (status >= 500) req.log.error({ err }, 'unhandled error');
     const body = {
@@ -162,7 +179,7 @@ export async function buildApp(ctx: AppContext, opts: { logger?: boolean } = {})
   app.get('/healthz', async () => ({ ok: true }));
   app.get('/readyz', async (_req, reply) => {
     try {
-      await ctx.database.query('SELECT 1');
+      await withDeadline(ctx.database.query('SELECT 1'), 1000);
       return { ok: true };
     } catch {
       return reply.status(503).send({ ok: false });

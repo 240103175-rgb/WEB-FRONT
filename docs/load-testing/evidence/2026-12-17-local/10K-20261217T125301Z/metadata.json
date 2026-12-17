@@ -1,0 +1,10 @@
+{
+  "tier": "10K",
+  "timestamp_utc": "20261217T125301Z",
+  "git_sha": "983e806",
+  "api_url": "http://localhost:4200",
+  "base_url": "http://localhost:3000",
+  "load_profile": "full",
+  "enable_browser": "false",
+  "external_apis_mode": "mock"
+}

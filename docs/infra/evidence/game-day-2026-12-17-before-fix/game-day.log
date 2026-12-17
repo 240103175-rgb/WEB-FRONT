@@ -1,0 +1,16 @@
+[13:16:30] API pid=666 on http://localhost:4300
+[13:16:30] E1 start: probe 90s @20 rps
+[13:16:50] E1 inject: pg_ctl stop -m immediate
+[13:17:10] E1 recover: pg_ctl start
+[13:18:00] E1 probe: {"out":"docs/infra/evidence/game-day-2026-12-17/e1-timeline.json","ok":1373,"err":78,"orders_created":212}
+[13:18:00] E1 replay: 
+[13:18:00] E1 orders: 270 rows, 270 distinct keys
+[13:18:00] E1 api still same pid: yes
+[13:18:01] E2 start: probe 60s @20 rps
+[13:18:21] E2 inject: kill -9 API
+[13:18:31] E2 recover: restart API
+[13:18:32] E2 API back, pid=729
+[13:19:01] E2 probe: {"out":"docs/infra/evidence/game-day-2026-12-17/e2-timeline.json","ok":786,"err":181,"orders_created":157}
+[13:19:01] E2 replay: 
+[13:19:01] E2 orders: 157 rows, 157 distinct keys
+[13:19:01] done

@@ -871,6 +871,16 @@ export interface components {
         'application/problem+json': components['schemas']['Problem'];
       };
     };
+    /** @description A dependency (the database) is temporarily unreachable. Nothing was committed by THIS attempt's response, but a write may still complete server-side: retry with the same Idempotency-Key. */
+    ServiceUnavailable: {
+      headers: {
+        'Retry-After'?: number;
+        [name: string]: unknown;
+      };
+      content: {
+        'application/problem+json': components['schemas']['Problem'];
+      };
+    };
   };
   parameters: {
     Handle: components['schemas']['Handle'];
@@ -1074,6 +1084,7 @@ export interface operations {
         };
       };
       422: components['responses']['ValidationError'];
+      503: components['responses']['ServiceUnavailable'];
     };
   };
   getPublicOrdersOrderId: {
