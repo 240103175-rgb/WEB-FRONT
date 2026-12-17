@@ -1,6 +1,7 @@
 // BullMQ worker: Telegram notifications, receipts, lead magnets, click flush, order expiry.
 // Never serves HTTP (AGENTS.md folder boundaries). Each job is idempotent (jobId + provider idempotency keys).
 // Extracts W3C traceparent from job payload so API → Redis/BullMQ → Worker → external API share one trace_id.
+import { writeFile } from 'node:fs/promises';
 import { Worker } from 'bullmq';
 import { createRuntime } from '@silteme/api/bootstrap';
 import { runJob } from '@silteme/api/jobs';
@@ -61,6 +62,14 @@ worker.on('failed', (job, err) => {
   });
 });
 
+// Liveness heartbeat for the Kubernetes exec probe (the worker serves no HTTP).
+// The file is refreshed only while the Redis connection is usable.
+const HEARTBEAT = process.env.WORKER_HEARTBEAT_FILE ?? '/tmp/worker-alive';
+const beat = setInterval(() => {
+  if (rt.redis?.status === 'ready') void writeFile(HEARTBEAT, String(Date.now())).catch(() => undefined);
+}, 10_000);
+beat.unref();
+
 // Periodic jobs (deduplicated across replicas by BullMQ job schedulers).
 const { Queue } = await import('bullmq');
 const q = new Queue(QUEUE_NAME, { connection: rt.redis });
@@ -69,6 +78,7 @@ await q.upsertJobScheduler('expire_orders', { every: 60_000 }, { name: 'expire_o
 
 for (const sig of ['SIGTERM', 'SIGINT'] as const) {
   process.on(sig, async () => {
+    clearInterval(beat);
     await worker.close(); // finish in-flight jobs
     await q.close();
     await rt.close();
