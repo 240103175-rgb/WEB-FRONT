@@ -40,7 +40,7 @@ export function realPorts(env = process.env): Ports {
     notify: token ? new TelegramNotifier(token) : new ConsoleNotifier(),
     config: {
       baseBranch: env.ORCH_BASE_BRANCH ?? 'main',
-      devUrl: () => env.ORCH_DEV_URL ?? 'https://dev.silteme.kz',
+      devUrl: () => env.ORCH_DEV_URL ?? 'https://dev.silteme.org.kz',
       devWorkflow: 'deploy-dev.yml',
       prodWorkflow: 'deploy-prod.yml',
     },

@@ -180,7 +180,13 @@ const deployDev: Node = async ({ state: s, ports }) => {
       body: prBody(s),
     }));
   s.pr = pr; // persisted even if the dispatch below fails, so a resume reuses this PR
-  await ports.github.dispatch(ports.config.devWorkflow, s.branch!, { ref: s.branch! });
+  const devRun = await ports.github.dispatch(ports.config.devWorkflow, s.branch!, { ref: s.branch! });
+  if (devRun !== 'success')
+    // #96: a dispatched-but-skipped workflow deploys nothing; never report "Ready on dev" for it.
+    return {
+      to: 'escalate',
+      patch: { pr, error: `${ports.config.devWorkflow} finished '${devRun}': nothing was deployed to dev` },
+    };
   const previewUrl = ports.config.devUrl(s.branch!);
   await ports.notify.send(
     s,
@@ -197,12 +203,17 @@ const deployProd: Node = async ({ state: s, ports }) => {
     await ports.notify.send(s, `⏸ Merge ${s.pr!.url} first, then approve again.`);
     return { to: 'deploy_prod', patch: { status: 'awaiting_approval' } };
   }
-  await ports.github.dispatch(ports.config.prodWorkflow, 'main', {
+  const prodRun = await ports.github.dispatch(ports.config.prodWorkflow, 'main', {
     reason: `run ${s.id} / #${s.issue!.number}`,
   });
+  if (prodRun !== 'success')
+    return {
+      to: 'escalate',
+      patch: { error: `${ports.config.prodWorkflow} finished '${prodRun}': prod was not changed` },
+    };
   await ports.notify.send(
     s,
-    `🚀 Promoting #${s.issue!.number} to prod (GitHub environment approval applies).`,
+    `🚀 #${s.issue!.number} is live on prod (${ports.config.prodWorkflow}: success).`,
   );
   return { to: 'done', patch: { status: 'done' } };
 };

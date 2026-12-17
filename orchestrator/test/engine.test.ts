@@ -52,6 +52,29 @@ describe('graph: happy path', () => {
   });
 });
 
+describe('graph: deploy must really happen (#96)', () => {
+  it('a skipped deploy-dev workflow escalates instead of reporting "Ready on dev"', async () => {
+    const p = fakePorts();
+    p.github.conclusion = 'skipped';
+    const { s } = await runWith(p);
+    expect(s.status).toBe('escalated');
+    expect(s.error).toContain('skipped');
+    expect(p.notify.sent.some((m) => m.includes('Ready on dev'))).toBe(false);
+    expect(s.pr).toBeTruthy(); // the PR is kept so a human can deploy it
+  });
+
+  it('a failed prod workflow is not reported as promoted', async () => {
+    const p = fakePorts();
+    const store = new MemoryStore();
+    const s = await advance(newRun(cli), p, store);
+    p.github.merged = true;
+    p.github.conclusion = 'failure';
+    const after = await approve(s, p, store);
+    expect(after.status).toBe('escalated');
+    expect(p.notify.sent.some((m) => m.includes('Promoting'))).toBe(false);
+  });
+});
+
 describe('graph: intake gate', () => {
   it('rejects low-value requests before spending dev tokens', async () => {
     const agent = new ScriptedAgent({
