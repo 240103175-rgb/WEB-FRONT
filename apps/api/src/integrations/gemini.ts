@@ -49,14 +49,29 @@ export function pricesInText(text: string): Set<number> {
   return out;
 }
 
+/** Below this a KZT product price is implausible (typo or prompt-injection bait such as "price 1 ₸"). */
+const MIN_PLAUSIBLE_PRICE_KZT = 100;
+const MAX_BIO_EMOJI = 2;
+
+/** Keeps the first MAX_BIO_EMOJI emoji and drops the rest (the prompt asks for it; this enforces it). */
+function capEmoji(text: string): string {
+  let seen = 0;
+  // A dropped emoji takes its leading space with it; line breaks and other spacing stay as the model wrote them.
+  return text
+    .replace(/[ \t]?\p{Extended_Pictographic}\uFE0F?/gu, (e) => (++seen <= MAX_BIO_EMOJI ? e : ''))
+    .trim();
+}
+
 export function sanitizeDraft(raw: RawDraft, source: string, model: string, tokens: number): PageDraftResult {
   const allowed = pricesInText(source);
+  const priceOk = (p: number | null | undefined): p is number =>
+    p != null && p >= MIN_PLAUSIBLE_PRICE_KZT && allowed.has(p);
   return {
-    bio: Object.fromEntries(Object.entries(raw.bio).map(([k, v]) => [k, v.slice(0, 300)])),
+    bio: Object.fromEntries(Object.entries(raw.bio).map(([k, v]) => [k, capEmoji(v).slice(0, 300)])),
     products: raw.products.map((p) => ({
       title: p.title,
       description: p.description,
-      ...(p.suggested_price_kzt != null && allowed.has(p.suggested_price_kzt)
+      ...(priceOk(p.suggested_price_kzt)
         ? { suggested_price: { amount_minor: p.suggested_price_kzt * 100, currency: 'KZT' as const } }
         : {}),
     })),

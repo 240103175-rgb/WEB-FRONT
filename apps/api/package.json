@@ -20,6 +20,7 @@
     "test:int": "vitest run test/integration",
     "test:contract": "vitest run test/contract",
     "test:all": "vitest run",
+    "eval:ai": "tsx evals/ai-draft/run.ts",
     "db:migrate": "tsx src/scripts/migrate.ts",
     "db:seed": "tsx src/scripts/seed.ts"
   },
