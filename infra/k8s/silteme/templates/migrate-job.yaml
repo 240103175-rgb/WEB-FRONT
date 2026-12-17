@@ -23,6 +23,12 @@ spec:
           image: {{ include "silteme.image" $c }}
           command: [node, dist/scripts/migrate.js]
           envFrom: {{- include "silteme.envFrom" . | nindent 12 }}
+          {{- if .Values.pgbouncer.enabled }}
+          # DDL goes straight to RDS: the pooler may not be up yet on the first install.
+          env:
+            - name: DATABASE_URL
+              valueFrom: { secretKeyRef: { name: {{ .Release.Name }}-secrets, key: DB_DIRECT_URL } }
+          {{- end }}
           securityContext: {{- toYaml .Values.containerSecurityContext | nindent 12 }}
           resources: { requests: { cpu: 50m, memory: 128Mi }, limits: { cpu: 500m, memory: 256Mi } }
 {{- end }}

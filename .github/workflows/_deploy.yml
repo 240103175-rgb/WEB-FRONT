@@ -86,6 +86,7 @@ jobs:
             --set image.registry="${{ vars.ECR_REGISTRY }}" \
             --set image.tag="${{ steps.meta.outputs.sha }}" \
             --set serviceAccount.roleArn="${{ vars.APP_ROLE_ARN }}" \
+            --set pgbouncer.enabled="${{ vars.PGBOUNCER_ENABLED == 'true' }}" \
             --atomic --wait --timeout 10m --history-max 10
       - name: Post-deploy smoke (real user path, not /health)
         id: smoke

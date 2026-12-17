@@ -19,6 +19,7 @@ externalSecret:
   remoteKey: silteme/dev/app            # JSON secret with the keys below
   keys:
     - DATABASE_URL
+    - DB_DIRECT_URL     # migrations + PgBouncer upstream (direct RDS endpoint)
     - REDIS_URL
     - JWT_SECRET
     - PII_ENC_KEY
@@ -77,6 +78,18 @@ web:
     limits: { cpu: "1", memory: 768Mi }
   hpa: { enabled: true, min: 2, max: 10, cpu: 65, memory: 80 }
   pdb: { minAvailable: 1 }
+
+# In-cluster PgBouncer for accounts without RDS Proxy (Terraform enable_rds_proxy=false, #70).
+# CI sets it from the PGBOUNCER_ENABLED repository variable.
+pgbouncer:
+  enabled: false
+  image: edoburu/pgbouncer:v1.26.1-p1
+  replicas: 2
+  maxClientConn: 2000
+  defaultPoolSize: 40     # db.t4g.micro allows ~80 connections; dev + prod share the instance
+  resources:
+    requests: { cpu: 50m, memory: 32Mi }
+    limits: { cpu: 500m, memory: 128Mi }
 
 migrations:
   enabled: true   # Helm pre-install/pre-upgrade Job: forward-only migrations before new pods roll out
