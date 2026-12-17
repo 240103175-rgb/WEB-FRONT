@@ -1,0 +1,18 @@
+# NGINX Ingress Controller ConfigMap enabling OpenTelemetry W3C traceparent injection at edge.
+# Ensures every request entering silteme.kz gets a trace_id propagated through Web -> API -> DB/Redis -> Worker.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ingress-nginx-controller
+  namespace: ingress-nginx
+data:
+  enable-opentelemetry: "true"
+  opentelemetry-trust-incoming-span: "true"
+  otlp-collector-host: "otel-collector.observability.svc.cluster.local"
+  otlp-collector-port: "4317"
+  otel-sampler: "ParentBased"
+  otel-sampler-ratio: "1.0"
+  otel-service-name: "silteme-ingress"
+  log-format-escape-json: "true"
+  log-format-upstream: >-
+    {"time":"$time_iso8601","service":"silteme-ingress","trace_id":"$opentelemetry_trace_id","span_id":"$opentelemetry_span_id","method":"$request_method","uri":"$uri","status":$status,"request_time":$request_time,"upstream_response_time":"$upstream_response_time","bytes_sent":$bytes_sent}

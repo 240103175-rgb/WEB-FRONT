@@ -1,0 +1,125 @@
+{
+  "uid": "silteme-use-infra",
+  "title": "Silteme — USE (Compute, DB, Redis, BullMQ)",
+  "tags": ["silteme", "use", "infra", "k8s"],
+  "timezone": "Asia/Almaty",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Pod CPU Utilization vs Request",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{pod}}",
+          "expr": "sum by (pod) (rate(container_cpu_usage_seconds_total{namespace=~\"silteme-.*\", container!=\"\"}[2m]))"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "short" } }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Pod Memory Working Set",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{pod}}",
+          "expr": "sum by (pod) (container_memory_working_set_bytes{namespace=~\"silteme-.*\", container!=\"\"})"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "bytes" } }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "HPA Replicas (Current vs Desired)",
+      "gridPos": { "x": 0, "y": 7, "w": 8, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "current {{horizontalpodautoscaler}}",
+          "expr": "kube_horizontalpodautoscaler_status_current_replicas{namespace=~\"silteme-.*\"}"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "desired {{horizontalpodautoscaler}}",
+          "expr": "kube_horizontalpodautoscaler_status_desired_replicas{namespace=~\"silteme-.*\"}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "PostgreSQL / PgBouncer Connections & Wait Saturation",
+      "gridPos": { "x": 8, "y": 7, "w": 8, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "pg active",
+          "expr": "sum(pg_stat_activity_count{state=\"active\"})"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "pgbouncer waiting clients",
+          "expr": "sum(pgbouncer_pools_client_waiting_connections)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Redis Public Page Cache Hit Ratio (Target ≥ 95%)",
+      "gridPos": { "x": 16, "y": 7, "w": 8, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "hit ratio %",
+          "expr": "100 * sum(rate(silteme_cache_requests_total{namespace=\"public_page\", outcome=\"hit\"}[5m])) / clamp_min(sum(rate(silteme_cache_requests_total{namespace=\"public_page\"}[5m])), 1e-6)"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "percent", "min": 0, "max": 100 } }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "BullMQ Jobs Rate (Enqueued / Completed / Failed)",
+      "gridPos": { "x": 0, "y": 14, "w": 12, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{job}} ({{outcome}})",
+          "expr": "sum by (job, outcome) (rate(silteme_queue_jobs_total[1m]))"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "ops" } }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "BullMQ Job Processing p95 Latency",
+      "gridPos": { "x": 12, "y": 14, "w": 12, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "p95 {{job}}",
+          "expr": "histogram_quantile(0.95, sum by (le, job) (rate(silteme_queue_job_duration_ms_bucket[5m])))"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "ms" } }
+    }
+  ]
+}

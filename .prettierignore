@@ -1,0 +1,14 @@
+pnpm-lock.yaml
+**/dist
+**/.next
+**/node_modules
+packages/api-client/src/schema.ts
+docs/**
+*.md
+infra/**
+load-testing/**
+.github/**
+**/.next-e2e
+**/test-results
+**/playwright-report
+**/.data

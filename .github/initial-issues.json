@@ -1,0 +1,366 @@
+[
+ {
+  "title": "Bootstrap repo skeleton, AGENTS.md, specs v0.1",
+  "labels": [
+   "chore",
+   "spec",
+   "docs",
+   "P0"
+  ],
+  "owner_role": "Full-Stack",
+  "body": "Add README, AGENTS.md/CLAUDE.md, docs/ tree, PRD/ARCHITECTURE/DATA_MODEL/ACCEPTANCE, openapi.yaml v0.1, ADR 0001-0004, labels and issue backlog.\n\nAC: Redocly lint passes on openapi.yaml; all required folders exist.\n\nOwner role: Full-Stack"
+ },
+ {
+  "title": "Run gstack /office-hours, /plan-ceo-review, /plan-design-review, /plan-eng-review",
+  "labels": [
+   "product",
+   "skills",
+   "P0"
+  ],
+  "owner_role": "Product",
+  "body": "Commit outputs to docs/product/*.md and fill 'what we cut or changed' tables.\n\nAC: 4 files with raw output + decision table; PRD updated where scope changed.\n\nOwner role: Product"
+ },
+ {
+  "title": "Conduct 15 Mom Test interviews with KZ Instagram sellers",
+  "labels": [
+   "product",
+   "cusdev-feedback",
+   "P0"
+  ],
+  "owner_role": "Product",
+  "body": "Use docs/product/cusdev-script.md. Log each in cusdev-log.md within 1h.\n\nAC: >=15 ICP rows, quotes, spend, commitments; no PII.\n\nOwner role: Product"
+ },
+ {
+  "title": "CusDev synthesis + kill/pivot decision",
+  "labels": [
+   "product",
+   "spec",
+   "P0"
+  ],
+  "owner_role": "Product",
+  "body": "Fill cusdev-synthesis.md, apply PRD changes.\n\nAC: top-3 pains, invalidated assumptions, spec diff linked to issues.\n\nOwner role: Product"
+ },
+ {
+  "title": "Fake-door landing with pricing + reserve-Pro checkout",
+  "labels": [
+   "product",
+   "frontend",
+   "payments",
+   "P0"
+  ],
+  "owner_role": "Product",
+  "body": "Landing on prod domain with Free/Pro/Business, UTM tracking, 'Reserve Pro 990 ₸' -> Stripe Checkout.\n\nAC: click + checkout-intent metrics in validation evidence file.\n\nOwner role: Product"
+ },
+ {
+  "title": "100 cold DMs + concierge pilot for 5 sellers",
+  "labels": [
+   "product",
+   "P0"
+  ],
+  "owner_role": "Product",
+  "body": "Track reply rate, demos, signups; concierge: hand-build 5 pages and forward orders manually.\n\nAC: cold-outreach.md + concierge-pilot.md with numbers.\n\nOwner role: Product"
+ },
+ {
+  "title": "Anti-wrapper proof + competitive teardown (Taplink, Linktree, Stan)",
+  "labels": [
+   "product",
+   "docs",
+   "P1"
+  ],
+  "owner_role": "Product",
+  "body": "AC: anti-wrapper.md and competitive-teardown.md complete with sources and dates.\n\nOwner role: Product"
+ },
+ {
+  "title": "Monorepo setup: pnpm, Turborepo, TS strict, lint, vitest, CI skeleton",
+  "labels": [
+   "chore",
+   "backend",
+   "frontend",
+   "P0"
+  ],
+  "owner_role": "Full-Stack",
+  "body": "AC: pnpm lint/typecheck/test run in GitHub Actions on PR; branch protection on main.\n\nOwner role: Full-Stack"
+ },
+ {
+  "title": "OpenAPI client generation + CI drift gate",
+  "labels": [
+   "spec",
+   "integration-test",
+   "P0"
+  ],
+  "owner_role": "Full-Stack",
+  "body": "pnpm gen:api via openapi-typescript; CI fails on git diff; Schemathesis contract test job.\n\nAC: intentional drift makes CI red.\n\nOwner role: Full-Stack"
+ },
+ {
+  "title": "DB schema + migrations (creators, pages, links, products, orders, bookings, payment_events, leads, clicks)",
+  "labels": [
+   "backend",
+   "spec",
+   "P0"
+  ],
+  "owner_role": "Full-Stack",
+  "body": "Per DATA_MODEL.md incl. unique constraints for idempotency and no double booking.\n\nAC: migration runs forward-only in CI against Postgres testcontainer.\n\nOwner role: Full-Stack"
+ },
+ {
+  "title": "Telegram Login auth + JWT",
+  "labels": [
+   "backend",
+   "integration",
+   "security",
+   "P0"
+  ],
+  "owner_role": "Full-Stack",
+  "body": "POST /auth/telegram verifies hash per Telegram docs; GET /me.\n\nAC: invalid hash -> 401 (integration test).\n\nOwner role: Full-Stack"
+ },
+ {
+  "title": "Public page API + Redis cache + version invalidation",
+  "labels": [
+   "backend",
+   "P0"
+  ],
+  "owner_role": "Full-Stack",
+  "body": "GET /public/pages/{handle}; AC-1.2, AC-1.4.\n\nOwner role: Full-Stack"
+ },
+ {
+  "title": "Public page UI (Next.js ISR, kk/ru, ₸ formatting, contact buttons, badge)",
+  "labels": [
+   "frontend",
+   "e2e-test",
+   "P0"
+  ],
+  "owner_role": "Full-Stack",
+  "body": "AC-1.1, AC-1.3 in Playwright; Lighthouse mobile >= 90.\n\nOwner role: Full-Stack"
+ },
+ {
+  "title": "Creator dashboard: profile, links (reorder), products",
+  "labels": [
+   "frontend",
+   "backend",
+   "feature",
+   "P0"
+  ],
+  "owner_role": "Full-Stack",
+  "body": "AC: create page end-to-end in < 2 min in E2E.\n\nOwner role: Full-Stack"
+ },
+ {
+  "title": "Checkout: Stripe Checkout + webhook + idempotency",
+  "labels": [
+   "payments",
+   "integration",
+   "backend",
+   "P0"
+  ],
+  "owner_role": "Full-Stack",
+  "body": "AC-3.1, AC-3.2, AC-3.3, AC-3.6. Timeouts, retry+jitter, circuit breaker.\n\nOwner role: Full-Stack"
+ },
+ {
+  "title": "Checkout: Kaspi transfer flow + seller confirm",
+  "labels": [
+   "payments",
+   "backend",
+   "frontend",
+   "P0"
+  ],
+  "owner_role": "Full-Stack",
+  "body": "AC-3.4. Reference code, awaiting_confirmation, 24h expiry job.\n\nOwner role: Full-Stack"
+ },
+ {
+  "title": "Telegram seller bot: order notifications + inline actions",
+  "labels": [
+   "integration",
+   "backend",
+   "P0"
+  ],
+  "owner_role": "AI & Agent",
+  "body": "AC-4.1, AC-4.2. Webhook secret verification.\n\nOwner role: AI & Agent"
+ },
+ {
+  "title": "Lead capture + Resend lead magnet",
+  "labels": [
+   "integration",
+   "backend",
+   "frontend",
+   "P1"
+  ],
+  "owner_role": "Full-Stack",
+  "body": "AC-5.1, AC-5.2. SPF/DKIM/DMARC on domain.\n\nOwner role: Full-Stack"
+ },
+ {
+  "title": "Click attribution events + analytics summary",
+  "labels": [
+   "backend",
+   "frontend",
+   "P1"
+  ],
+  "owner_role": "Full-Stack",
+  "body": "Redis Stream buffer, batch flush, click_daily rollup. AC-6.1.\n\nOwner role: Full-Stack"
+ },
+ {
+  "title": "AI page builder (Gemini) + golden-set evals in CI",
+  "labels": [
+   "ai-agent",
+   "integration",
+   "feature",
+   "P1"
+  ],
+  "owner_role": "AI & Agent",
+  "body": "POST /me/ai/page-draft; 503 fallback; eval dataset 20 cases. AC-7.1.\n\nOwner role: AI & Agent"
+ },
+ {
+  "title": "Booking: availability + slots + no double booking",
+  "labels": [
+   "feature",
+   "backend",
+   "P2"
+  ],
+  "owner_role": "Full-Stack",
+  "body": "AC-3.5, AC-8.1 (concurrency test).\n\nOwner role: Full-Stack"
+ },
+ {
+  "title": "Install 10+ GitHub skills + SKILLS_INVENTORY.md",
+  "labels": [
+   "skills",
+   "ai-agent",
+   "P0"
+  ],
+  "owner_role": "AI & Agent",
+  "body": "Source URL, purpose, usage evidence per skill.\n\nOwner role: AI & Agent"
+ },
+ {
+  "title": "Custom skills: contract-drift auditor, payment-invariants reviewer, load-test bottleneck analyzer",
+  "labels": [
+   "skills",
+   "ai-agent",
+   "P0"
+  ],
+  "owner_role": "AI & Agent",
+  "body": ".agents/skills/*/SKILL.md with triggers, checklists, scripts.\n\nOwner role: AI & Agent"
+ },
+ {
+  "title": "Orchestrator graph: Intake -> PM -> Eng -> Dev -> QA -> Deploy dev -> approve prod",
+  "labels": [
+   "ai-agent",
+   "P0"
+  ],
+  "owner_role": "AI & Agent",
+  "body": "LangGraph (or custom) with persisted state, budgets, worktrees, run traces, $/feature log.\n\nOwner role: AI & Agent"
+ },
+ {
+  "title": "Phone-to-dev pipeline (Telegram voice/text -> orchestrator -> issue -> PR -> dev deploy)",
+  "labels": [
+   "ai-agent",
+   "phone-triggered",
+   "integration",
+   "P0"
+  ],
+  "owner_role": "AI & Agent",
+  "body": "Whisper/Gemini STT. Reply with preview URL, PR, tests, cost. Evidence in presentation/dev-info.md.\n\nOwner role: AI & Agent"
+ },
+ {
+  "title": "Buy .kz domain + Cloudflare DNS (prod, api, dev, obs)",
+  "labels": [
+   "infra",
+   "P0"
+  ],
+  "owner_role": "Platform",
+  "body": "Registrar PS.kz/Hoster.kz. AC: all subdomains resolve.\n\nOwner role: Platform"
+ },
+ {
+  "title": "Terraform: cluster, registry, Postgres, Redis, IAM/OIDC, DNS",
+  "labels": [
+   "infra",
+   "security",
+   "P0"
+  ],
+  "owner_role": "Platform",
+  "body": "Remote state with locking; plan on PR.\n\nOwner role: Platform"
+ },
+ {
+  "title": "Helm charts, Ingress (rate limits, headers), cert-manager TLS A+, HPA, PDB, probes",
+  "labels": [
+   "infra",
+   "security",
+   "P0"
+  ],
+  "owner_role": "Platform",
+  "body": "SSL Labs A/A+ screenshot in docs/infra/tls-proof.png.\n\nOwner role: Platform"
+ },
+ {
+  "title": "CI/CD: build, Trivy, gitleaks, semgrep, deploy dev auto, prod with approval + rollback",
+  "labels": [
+   "infra",
+   "security",
+   "P0"
+  ],
+  "owner_role": "Platform",
+  "body": "GitHub Actions OIDC, no static keys.\n\nOwner role: Platform"
+ },
+ {
+  "title": "OTel instrumentation + LGTM stack + RED/USE dashboards",
+  "labels": [
+   "observability",
+   "infra",
+   "P0"
+  ],
+  "owner_role": "Platform",
+  "body": "trace_id from ingress -> api -> db/redis -> external API; JSON logs.\n\nOwner role: Platform"
+ },
+ {
+  "title": "SLO alerts to Telegram + AI on-call responder (read-only)",
+  "labels": [
+   "observability",
+   "ai-agent",
+   "P0"
+  ],
+  "owner_role": "AI & Agent",
+  "body": "Alert < 2 min; evidence packet with suspected cause + recent diff.\n\nOwner role: AI & Agent"
+ },
+ {
+  "title": "Load simulation suite k6 + k6/browser, tiers 1K-100K, personas",
+  "labels": [
+   "load-test",
+   "P0"
+  ],
+  "owner_role": "Platform",
+  "body": "Configurable tier/ramp/arrival rate/personas; mock switch for external APIs; Little's Law doc.\n\nOwner role: Platform"
+ },
+ {
+  "title": "Run 7 load tiers + bottleneck fixes + REPORT.md",
+  "labels": [
+   "load-test",
+   "observability",
+   "P0"
+  ],
+  "owner_role": "Platform",
+  "body": "Metrics table all tiers, before/after graphs.\n\nOwner role: Platform"
+ },
+ {
+  "title": "Chaos game day x2 + postmortem + runbooks + backup-restore drill",
+  "labels": [
+   "infra",
+   "observability",
+   "P1"
+  ],
+  "owner_role": "Platform",
+  "body": "docs/infra/postmortem-01.md, RUNBOOKS.md, backup-restore-drill.md.\n\nOwner role: Platform"
+ },
+ {
+  "title": "Unit economics + FinOps report",
+  "labels": [
+   "product",
+   "infra",
+   "P1"
+  ],
+  "owner_role": "Product",
+  "body": "docs/product/unit-economics.md, docs/infra/finops.md.\n\nOwner role: Product"
+ },
+ {
+  "title": "Presentation deck + product/dev/infra info sheets",
+  "labels": [
+   "docs",
+   "P0"
+  ],
+  "owner_role": "Product",
+  "body": "presentation/final_presentation.pdf + 3 info md (max 3 pages each).\n\nOwner role: Product"
+ }
+]

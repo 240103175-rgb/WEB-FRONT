@@ -1,0 +1,1151 @@
+openapi: 3.1.0
+info:
+  title: Silteme API
+  version: 0.1.0
+  summary: Creator-commerce hub for Kazakhstan (link-in-bio that sells).
+  description: |
+    Single source of truth between apps/api and apps/web.
+    Money is integer minor units (tiyn for KZT). IDs are UUIDv7.
+    Mutating endpoints that a client may retry accept `Idempotency-Key`.
+servers:
+  - url: https://api.silteme.kz/v1
+    description: prod
+  - url: https://api.dev.silteme.kz/v1
+    description: dev
+  - url: http://localhost:4000/v1
+    description: local
+tags:
+  - name: auth
+  - name: public
+    description: Unauthenticated, cacheable, hot path for load tests.
+  - name: page
+  - name: links
+  - name: products
+  - name: orders
+  - name: leads
+  - name: analytics
+  - name: ai
+  - name: webhooks
+security:
+  - bearerAuth: []
+
+paths:
+  /auth/telegram:
+    post:
+      operationId: postAuthTelegram
+      tags: [auth]
+      summary: Sign in with Telegram Login Widget payload
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TelegramAuthPayload' }
+      responses:
+        '200':
+          description: Signed in
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuthSession' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Current creator account
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Creator' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  # ---------- PUBLIC (hot path) ----------
+  /public/pages/{handle}:
+    get:
+      operationId: getPublicPagesHandle
+      tags: [public]
+      summary: Public page by handle (edge/Redis cached)
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/Handle'
+      responses:
+        '200':
+          description: Page
+          headers:
+            Cache-Control:
+              schema: { type: string, example: 'public, s-maxage=60, stale-while-revalidate=600' }
+            ETag:
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PublicPage' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /public/pages/{handle}/events:
+    post:
+      operationId: postPublicPagesHandleEvents
+      tags: [public]
+      summary: Record a view or click (fire-and-forget, buffered in Redis)
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/Handle'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ClickEventInput' }
+      responses:
+        '202': { description: Accepted }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /public/pages/{handle}/leads:
+    post:
+      operationId: postPublicPagesHandleLeads
+      tags: [public]
+      summary: Capture an email/phone lead (optionally deliver a lead magnet)
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/Handle'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LeadInput' }
+      responses:
+        '201':
+          description: Lead stored
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LeadAck' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /public/products/{productId}/slots:
+    get:
+      operationId: getPublicProductsProductIdSlots
+      tags: [public]
+      summary: Free booking slots for a consultation product
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/ProductId'
+        - name: from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: Slots (UTC instants; UI renders in Asia/Almaty)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [slots]
+                properties:
+                  slots:
+                    type: array
+                    items: { $ref: '#/components/schemas/Slot' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /public/checkout:
+    post:
+      operationId: postPublicCheckout
+      tags: [public]
+      summary: Create an order and start payment
+      description: |
+        Creates order in `pending`. For `stripe` returns a Checkout redirect URL.
+        For `kaspi` returns the seller's Kaspi QR/link; payment is confirmed by the seller
+        (Telegram button or dashboard). Never marks an order paid from the client.
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CheckoutInput' }
+      responses:
+        '201':
+          description: Order created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CheckoutResult' }
+        '409':
+          description: Slot already taken / product unavailable
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /public/orders/{orderId}:
+    get:
+      operationId: getPublicOrdersOrderId
+      tags: [public]
+      summary: Order status for the buyer (requires order access token)
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+        - name: token
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Status
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PublicOrderStatus' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /public/orders/{orderId}/mark-paid:
+    post:
+      operationId: postPublicOrdersOrderIdMarkPaid
+      tags: [public]
+      summary: Buyer taps "I paid" for a Kaspi transfer (moves to awaiting_confirmation, never to paid)
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+        - name: token
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Status after the action
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PublicOrderStatus' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: Illegal transition (e.g. not a Kaspi order, already expired)
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+
+  # ---------- CREATOR ----------
+  /me/page:
+    get:
+      operationId: getMePage
+      tags: [page]
+      summary: Own page (draft + published state)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Page' }
+    patch:
+      operationId: patchMePage
+      tags: [page]
+      summary: Update profile/theme; publishing invalidates cache
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PageUpdate' }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Page' }
+        '409':
+          description: Handle taken
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /me/links:
+    get:
+      operationId: getMeLinks
+      tags: [links]
+      summary: List links
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Link' }
+    post:
+      operationId: postMeLinks
+      tags: [links]
+      summary: Create link
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LinkInput' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Link' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+  /me/links/order:
+    put:
+      operationId: putMeLinksOrder
+      tags: [links]
+      summary: Reorder links
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ids]
+              properties:
+                ids:
+                  type: array
+                  items: { type: string, format: uuid }
+      responses:
+        '204': { description: Reordered }
+  /me/products/order:
+    put:
+      operationId: putMeProductsOrder
+      tags: [products]
+      summary: Reorder products (ids not owned by the caller are ignored)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ids]
+              properties:
+                ids:
+                  type: array
+                  maxItems: 200
+                  items: { type: string, format: uuid }
+      responses:
+        '204': { description: Reordered }
+  /dev-uploads:
+    post:
+      operationId: postDevUploads
+      tags: [products]
+      summary: Local-disk upload target (mock storage only; not registered when S3 is configured)
+      description: >
+        Accepts exactly the presigned form returned by POST /me/uploads. Enforces the signed policy
+        (key, Content-Type, max size, expiry) and checks magic bytes, like S3 would.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [key, Content-Type, x-max-bytes, x-exp, x-sig, file]
+              properties:
+                key: { type: string }
+                Content-Type: { type: string }
+                x-max-bytes: { type: string }
+                x-exp: { type: string }
+                x-sig: { type: string }
+                file: { type: string, format: binary }
+      responses:
+        '204': { description: Stored }
+        '400':
+          description: Malformed, too large or content does not match its type
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '403':
+          description: Policy invalid or expired
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+  /files/{key}:
+    get:
+      operationId: getFile
+      tags: [products]
+      summary: Serve an uploaded file (mock storage only). `pub/` keys are public; `priv/` keys need exp+sig.
+      parameters:
+        - { name: key, in: path, required: true, schema: { type: string }, description: 'May contain slashes' }
+        - { name: exp, in: query, schema: { type: integer } }
+        - { name: sig, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: File bytes
+          content:
+            image/*: { schema: { type: string, format: binary } }
+            application/pdf: { schema: { type: string, format: binary } }
+        '403':
+          description: Private file without a valid signature
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '404':
+          description: Unknown or malformed key
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+  /me/uploads:
+    post:
+      operationId: postMeUploads
+      tags: [products]
+      summary: Presigned S3 POST for a product image (public) or a digital PDF (private)
+      description: >
+        The S3 policy enforces Content-Type and content-length-range, so the limits hold even if the client lies.
+        Images: jpeg/png/webp up to 5 MB. Files: pdf up to 20 MB. Keys are scoped to the caller (u/<creator_id>/...).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [kind, content_type, size]
+              properties:
+                kind: { type: string, enum: [image, file] }
+                content_type: { type: string, enum: [image/jpeg, image/png, image/webp, application/pdf] }
+                size: { type: integer, minimum: 1, maximum: 20971520 }
+      responses:
+        '201':
+          description: Upload target
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [url, fields, key, expires_at]
+                properties:
+                  url: { type: string, format: uri }
+                  fields: { type: object, additionalProperties: { type: string } }
+                  key: { type: string }
+                  public_url: { type: [string, 'null'], format: uri, description: 'Set for images only' }
+                  expires_at: { type: string, format: date-time }
+        '400':
+          description: Unsupported type or too large
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+  /me/links/{linkId}:
+    parameters:
+      - name: linkId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    patch:
+      operationId: patchMeLinksLinkId
+      tags: [links]
+      summary: Update link
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LinkInput' }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Link' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      operationId: deleteMeLinksLinkId
+      tags: [links]
+      summary: Delete link
+      responses:
+        '204': { description: Deleted }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /me/products:
+    get:
+      operationId: getMeProducts
+      tags: [products]
+      summary: List products
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Product' }
+    post:
+      operationId: postMeProducts
+      tags: [products]
+      summary: Create product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProductInput' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Product' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+  /me/products/{productId}:
+    parameters:
+      - $ref: '#/components/parameters/ProductId'
+    patch:
+      operationId: patchMeProductsProductId
+      tags: [products]
+      summary: Update product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProductInput' }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Product' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      operationId: deleteMeProductsProductId
+      tags: [products]
+      summary: Archive product (soft delete; orders keep reference)
+      responses:
+        '204': { description: Archived }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /me/products/{productId}/availability:
+    parameters:
+      - $ref: '#/components/parameters/ProductId'
+    put:
+      operationId: putMeProductsProductIdAvailability
+      tags: [products]
+      summary: Set weekly availability for a consultation product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Availability' }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Availability' }
+
+  /me/orders:
+    get:
+      operationId: getMeOrders
+      tags: [orders]
+      summary: List orders (cursor pagination)
+      parameters:
+        - name: status
+          in: query
+          schema: { $ref: '#/components/schemas/OrderStatus' }
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Order' }
+                  next_cursor: { type: [string, 'null'] }
+  /me/orders/{orderId}/transition:
+    parameters:
+      - $ref: '#/components/parameters/OrderId'
+    post:
+      operationId: postMeOrdersOrderIdTransition
+      tags: [orders]
+      summary: Seller action on an order (confirm Kaspi payment, ship, cancel)
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              properties:
+                action:
+                  type: string
+                  enum: [confirm_payment, fulfill, cancel]
+      responses:
+        '200':
+          description: New state
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '409':
+          description: Illegal transition
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+
+  /me/leads:
+    get:
+      operationId: getMeLeads
+      tags: [leads]
+      summary: List captured leads
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Lead' }
+                  next_cursor: { type: [string, 'null'] }
+
+  /me/analytics/summary:
+    get:
+      operationId: getMeAnalyticsSummary
+      tags: [analytics]
+      summary: Views, clicks, orders, revenue by source for a period
+      parameters:
+        - name: from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnalyticsSummary' }
+
+  /me/ai/page-draft:
+    post:
+      operationId: postMeAiPageDraft
+      tags: [ai]
+      summary: Draft bio + product copy (KZ/RU) from raw seller text
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [source_text]
+              properties:
+                source_text: { type: string, maxLength: 4000 }
+                languages:
+                  type: array
+                  items: { $ref: '#/components/schemas/Locale' }
+                  default: [kk, ru]
+      responses:
+        '200':
+          description: Draft (not saved until the creator accepts)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PageDraft' }
+        '503':
+          description: AI provider unavailable (circuit open); UI falls back to manual editing
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+
+  # ---------- WEBHOOKS ----------
+  /webhooks/stripe:
+    post:
+      operationId: postWebhooksStripe
+      tags: [webhooks]
+      summary: Stripe events (signature verified via Stripe-Signature)
+      security: []
+      parameters:
+        - name: Stripe-Signature
+          in: header
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200': { description: Processed or duplicate }
+        '400': { description: Bad signature }
+  /webhooks/telegram:
+    post:
+      operationId: postWebhooksTelegram
+      tags: [webhooks]
+      summary: Telegram bot updates (secret token header verified)
+      security: []
+      parameters:
+        - name: X-Telegram-Bot-Api-Secret-Token
+          in: header
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200': { description: OK }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    Handle:
+      name: handle
+      in: path
+      required: true
+      schema: { $ref: '#/components/schemas/Handle' }
+    ProductId:
+      name: productId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    OrderId:
+      name: orderId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, minLength: 8, maxLength: 64 }
+    Cursor:
+      name: cursor
+      in: query
+      schema: { type: string }
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+
+  responses:
+    Unauthorized:
+      description: Missing or invalid credentials
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    NotFound:
+      description: Not found
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    ValidationError:
+      description: Validation failed
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    TooManyRequests:
+      description: Rate limited
+      headers:
+        Retry-After:
+          schema: { type: integer }
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+
+  schemas:
+    Problem:
+      type: object
+      description: RFC 9457 problem details
+      required: [type, title, status]
+      properties:
+        type: { type: string, format: uri-reference }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        trace_id: { type: string }
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              path: { type: string }
+              message: { type: string }
+
+    Locale:
+      type: string
+      enum: [kk, ru, en]
+    Handle:
+      type: string
+      pattern: '^[a-z0-9_.]{3,30}$'
+    Money:
+      type: object
+      required: [amount_minor, currency]
+      properties:
+        amount_minor:
+          type: integer
+          minimum: 0
+          description: Minor units (tiyn). 2 490 ₸ = 249000.
+        currency:
+          type: string
+          enum: [KZT, USD, RUB]
+
+    TelegramAuthPayload:
+      type: object
+      required: [id, auth_date, hash]
+      properties:
+        id: { type: integer }
+        first_name: { type: string }
+        last_name: { type: string }
+        username: { type: string }
+        photo_url: { type: string, format: uri }
+        auth_date: { type: integer }
+        hash: { type: string }
+        ref: { type: string, description: 'Referrer handle (growth loop)' }
+    AuthSession:
+      type: object
+      required: [access_token, expires_in, creator]
+      properties:
+        access_token: { type: string }
+        expires_in: { type: integer }
+        creator: { $ref: '#/components/schemas/Creator' }
+    Creator:
+      type: object
+      required: [id, plan, locale, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        display_name: { type: string }
+        telegram_username: { type: [string, 'null'] }
+        plan: { type: string, enum: [free, pro, business] }
+        locale: { $ref: '#/components/schemas/Locale' }
+        created_at: { type: string, format: date-time }
+
+    Theme:
+      type: object
+      properties:
+        preset: { type: string, enum: [steppe, almaty_night, minimal, bazaar] }
+        accent_color: { type: string, pattern: '^#[0-9a-fA-F]{6}$' }
+    ContactButtons:
+      type: object
+      properties:
+        whatsapp_phone: { type: [string, 'null'], pattern: '^\+7\d{10}$' }
+        telegram_username: { type: [string, 'null'] }
+        instagram_username: { type: [string, 'null'] }
+    KaspiSettings:
+      type: object
+      description: Seller's own Kaspi receiving details (we never hold funds).
+      properties:
+        enabled: { type: boolean }
+        pay_link: { type: [string, 'null'], format: uri }
+        qr_image_url: { type: [string, 'null'], format: uri }
+        recipient_name: { type: [string, 'null'], description: 'Shown to buyer to verify before transfer' }
+        gold_phone:
+          type: [string, 'null']
+          pattern: '^\+7\d{10}$'
+          description: 'Kaspi Gold phone the buyer can copy for a transfer by number (seller chooses to publish it)'
+
+    PageUpdate:
+      type: object
+      properties:
+        handle: { $ref: '#/components/schemas/Handle' }
+        title: { type: string, maxLength: 60 }
+        bio: { type: string, maxLength: 300 }
+        avatar_url: { type: [string, 'null'], format: uri }
+        default_locale: { $ref: '#/components/schemas/Locale' }
+        theme: { $ref: '#/components/schemas/Theme' }
+        contacts: { $ref: '#/components/schemas/ContactButtons' }
+        kaspi: { $ref: '#/components/schemas/KaspiSettings' }
+        published: { type: boolean }
+    Page:
+      allOf:
+        - $ref: '#/components/schemas/PageUpdate'
+        - type: object
+          required: [id, handle, published, updated_at]
+          properties:
+            id: { type: string, format: uuid }
+            updated_at: { type: string, format: date-time }
+            public_url: { type: string, format: uri }
+
+    LinkInput:
+      type: object
+      required: [title, url]
+      properties:
+        title: { type: string, maxLength: 80 }
+        url: { type: string, format: uri }
+        icon: { type: [string, 'null'] }
+        enabled: { type: boolean, default: true }
+    Link:
+      allOf:
+        - $ref: '#/components/schemas/LinkInput'
+        - type: object
+          required: [id, position]
+          properties:
+            id: { type: string, format: uuid }
+            position: { type: integer }
+
+    ProductType:
+      type: string
+      enum: [physical, digital, consultation]
+    ProductInput:
+      type: object
+      required: [type, title, price]
+      properties:
+        type: { $ref: '#/components/schemas/ProductType' }
+        title: { type: string, maxLength: 120 }
+        description: { type: string, maxLength: 2000 }
+        price: { $ref: '#/components/schemas/Money' }
+        image_url: { type: [string, 'null'], format: uri }
+        payment_methods:
+          type: array
+          items: { type: string, enum: [stripe, kaspi] }
+          minItems: 1
+        digital_file_key: { type: [string, 'null'], description: 'S3 key, digital only' }
+        duration_minutes: { type: [integer, 'null'], minimum: 15, maximum: 240, description: 'consultation only' }
+        stock: { type: [integer, 'null'], minimum: 0, description: 'physical only; null = unlimited' }
+        active: { type: boolean, default: true }
+    Product:
+      allOf:
+        - $ref: '#/components/schemas/ProductInput'
+        - type: object
+          required: [id, position]
+          properties:
+            id: { type: string, format: uuid }
+            position: { type: integer }
+    Availability:
+      type: object
+      required: [timezone, weekly]
+      properties:
+        timezone: { type: string, default: Asia/Almaty }
+        weekly:
+          type: array
+          items:
+            type: object
+            required: [weekday, start, end]
+            properties:
+              weekday: { type: integer, minimum: 1, maximum: 7 }
+              start: { type: string, pattern: '^\d{2}:\d{2}$' }
+              end: { type: string, pattern: '^\d{2}:\d{2}$' }
+    Slot:
+      type: object
+      required: [start, end]
+      properties:
+        start: { type: string, format: date-time }
+        end: { type: string, format: date-time }
+
+    PublicLink:
+      type: object
+      required: [id, title, url]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string }
+        url: { type: string, format: uri }
+        icon: { type: [string, 'null'] }
+    PublicProduct:
+      type: object
+      required: [id, type, title, price, payment_methods]
+      properties:
+        id: { type: string, format: uuid }
+        type: { $ref: '#/components/schemas/ProductType' }
+        title: { type: string }
+        description: { type: string }
+        price: { $ref: '#/components/schemas/Money' }
+        image_url: { type: [string, 'null'] }
+        payment_methods:
+          type: array
+          items: { type: string, enum: [stripe, kaspi] }
+        in_stock: { type: boolean }
+    PublicPage:
+      type: object
+      required: [handle, title, links, products, show_badge]
+      properties:
+        handle: { $ref: '#/components/schemas/Handle' }
+        title: { type: string }
+        bio: { type: string }
+        avatar_url: { type: [string, 'null'] }
+        default_locale: { $ref: '#/components/schemas/Locale' }
+        theme: { $ref: '#/components/schemas/Theme' }
+        contacts: { $ref: '#/components/schemas/ContactButtons' }
+        links:
+          type: array
+          items: { $ref: '#/components/schemas/PublicLink' }
+        products:
+          type: array
+          items: { $ref: '#/components/schemas/PublicProduct' }
+        lead_magnet:
+          type: [object, 'null']
+          properties:
+            title: { type: string }
+            collect: { type: string, enum: [email, phone, both] }
+        show_badge: { type: boolean, description: 'Growth loop: Made with Silteme' }
+
+    ClickEventInput:
+      type: object
+      required: [kind, session_id]
+      properties:
+        kind: { type: string, enum: [view, link_click, product_click, contact_click] }
+        target_id: { type: [string, 'null'], format: uuid }
+        session_id: { type: string, maxLength: 64 }
+        utm:
+          type: object
+          properties:
+            source: { type: string, maxLength: 64 }
+            medium: { type: string, maxLength: 64 }
+            campaign: { type: string, maxLength: 64 }
+        referrer: { type: [string, 'null'], maxLength: 512 }
+
+    LeadInput:
+      type: object
+      required: [consent]
+      properties:
+        email: { type: [string, 'null'], format: email }
+        phone: { type: [string, 'null'], pattern: '^\+7\d{10}$' }
+        name: { type: [string, 'null'], maxLength: 80 }
+        consent: { type: boolean, const: true }
+        utm_source: { type: [string, 'null'] }
+    LeadAck:
+      type: object
+      required: [id]
+      properties:
+        id: { type: string, format: uuid }
+        magnet_sent: { type: boolean }
+    Lead:
+      type: object
+      required: [id, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: [string, 'null'] }
+        phone: { type: [string, 'null'] }
+        name: { type: [string, 'null'] }
+        utm_source: { type: [string, 'null'] }
+        created_at: { type: string, format: date-time }
+
+    CheckoutInput:
+      type: object
+      required: [product_id, quantity, payment_method, buyer]
+      properties:
+        product_id: { type: string, format: uuid }
+        quantity: { type: integer, minimum: 1, maximum: 50, default: 1 }
+        payment_method: { type: string, enum: [stripe, kaspi] }
+        slot_start: { type: [string, 'null'], format: date-time, description: 'consultation only' }
+        buyer:
+          type: object
+          required: [name, phone]
+          properties:
+            name: { type: string, maxLength: 80 }
+            phone: { type: string, pattern: '^\+7\d{10}$' }
+            email: { type: [string, 'null'], format: email }
+            address: { type: [string, 'null'], maxLength: 300 }
+            comment: { type: [string, 'null'], maxLength: 500 }
+        utm_source: { type: [string, 'null'] }
+    CheckoutResult:
+      type: object
+      required: [order_id, status, access_token, next_action]
+      properties:
+        order_id: { type: string, format: uuid }
+        status: { $ref: '#/components/schemas/OrderStatus' }
+        access_token: { type: string, description: 'Buyer token for GET /public/orders/{id}' }
+        next_action:
+          oneOf:
+            - type: object
+              required: [type, url]
+              properties:
+                type: { const: redirect }
+                url: { type: string, format: uri }
+            - type: object
+              required: [type, kaspi]
+              properties:
+                type: { const: kaspi_transfer }
+                kaspi: { $ref: '#/components/schemas/KaspiSettings' }
+                amount: { $ref: '#/components/schemas/Money' }
+                reference: { type: string, description: 'Short code buyer puts in transfer comment' }
+
+    OrderStatus:
+      type: string
+      enum: [pending, awaiting_confirmation, paid, fulfilled, cancelled, expired, failed]
+    PublicOrderStatus:
+      type: object
+      required: [order_id, status]
+      properties:
+        order_id: { type: string, format: uuid }
+        status: { $ref: '#/components/schemas/OrderStatus' }
+        download_url: { type: [string, 'null'], format: uri, description: 'Signed, short-lived; digital + paid only' }
+        booking:
+          type: [object, 'null']
+          properties:
+            start: { type: string, format: date-time }
+            end: { type: string, format: date-time }
+    Order:
+      type: object
+      required: [id, product_id, status, total, payment_method, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        product_id: { type: string, format: uuid }
+        product_title: { type: string }
+        quantity: { type: integer }
+        total: { $ref: '#/components/schemas/Money' }
+        payment_method: { type: string, enum: [stripe, kaspi] }
+        status: { $ref: '#/components/schemas/OrderStatus' }
+        buyer_name: { type: string }
+        buyer_phone_masked: { type: string, example: '+7 *** *** 12 34' }
+        buyer_phone:
+          type: [string, 'null']
+          description: 'Full E.164 phone, only on /me/orders* (owner-scoped) for one-tap WhatsApp. Never logged, never public.'
+        reference: { type: string }
+        utm_source: { type: [string, 'null'] }
+        slot_start: { type: [string, 'null'], format: date-time }
+        created_at: { type: string, format: date-time }
+        paid_at: { type: [string, 'null'], format: date-time }
+
+    AnalyticsSummary:
+      type: object
+      required: [views, clicks, orders, revenue, by_source]
+      properties:
+        views: { type: integer }
+        clicks: { type: integer }
+        orders: { type: integer }
+        revenue: { $ref: '#/components/schemas/Money' }
+        by_source:
+          type: array
+          items:
+            type: object
+            required: [source, views, clicks, orders]
+            properties:
+              source: { type: string }
+              views: { type: integer }
+              clicks: { type: integer }
+              orders: { type: integer }
+        top_targets:
+          type: array
+          items:
+            type: object
+            properties:
+              target_id: { type: string, format: uuid }
+              title: { type: string }
+              clicks: { type: integer }
+
+    PageDraft:
+      type: object
+      required: [bio, products]
+      properties:
+        bio:
+          type: object
+          additionalProperties: { type: string }
+          description: 'locale -> text'
+        products:
+          type: array
+          items:
+            type: object
+            properties:
+              title: { type: object, additionalProperties: { type: string } }
+              description: { type: object, additionalProperties: { type: string } }
+              suggested_price: { $ref: '#/components/schemas/Money' }
+        model: { type: string }
+        tokens_used: { type: integer }

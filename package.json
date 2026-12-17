@@ -1,0 +1,34 @@
+{
+  "name": "silteme",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "gen:api": "pnpm --filter @silteme/api-client gen",
+    "check:drift": "pnpm gen:api && git diff --exit-code -- packages/api-client/src",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "test": "pnpm -r test",
+    "test:int": "pnpm --filter @silteme/api test:int",
+    "test:contract": "pnpm --filter @silteme/api test:contract",
+    "test:e2e": "pnpm --filter @silteme/web test:e2e",
+    "build": "pnpm -r build",
+    "db:migrate": "pnpm --filter @silteme/api db:migrate",
+    "db:seed": "pnpm --filter @silteme/api db:seed",
+    "dev": "pnpm -r --parallel dev",
+    "deadcode": "knip --no-exit-code",
+    "complexity": "eslint . --rule \"complexity: [error, 15]\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "eslint": "^9.17.0",
+    "knip": "^5.41.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.1"
+  }
+}

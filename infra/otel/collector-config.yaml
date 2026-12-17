@@ -1,0 +1,112 @@
+# OpenTelemetry Collector Contrib config for Silteme (ADR-0004).
+# Pipeline: Ingress + web + api + worker (OTLP gRPC/HTTP) -> Collector -> Grafana LGTM (Tempo, Prometheus, Loki).
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+        cors:
+          allowed_origins:
+            - "http://localhost:3000"
+            - "https://dev.silteme.kz"
+            - "https://silteme.kz"
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 512
+    spike_limit_mib: 128
+
+  batch:
+    send_batch_size: 1024
+    timeout: 5s
+
+  # Defense-in-depth PII scrubbing before telemetry reaches Tempo or Loki (AGENTS.md).
+  attributes/redact_pii:
+    actions:
+      - key: http.request.header.authorization
+        action: delete
+      - key: http.request.header.cookie
+        action: delete
+      - key: http.request.header.stripe-signature
+        action: delete
+      - key: http.request.header.x-telegram-bot-api-secret-token
+        action: delete
+      - key: buyer.phone
+        action: hash
+      - key: buyer.email
+        action: hash
+      - key: enduser.phone
+        action: hash
+      - key: enduser.email
+        action: hash
+
+  resource/defaults:
+    attributes:
+      - key: service.namespace
+        value: silteme
+        action: upsert
+
+connectors:
+  # Auto-generates RED metrics (calls_total + duration_milliseconds_bucket) from every span.
+  spanmetrics:
+    histogram:
+      explicit:
+        buckets: [5ms, 15ms, 30ms, 50ms, 100ms, 150ms, 300ms, 500ms, 1s, 2.5s, 5s]
+    dimensions:
+      - name: http.request.method
+      - name: http.route
+      - name: http.response.status_code
+      - name: peer.service
+    metrics_flush_interval: 15s
+
+  # Service topology graph in Grafana Tempo.
+  servicegraph:
+    latency_histogram_buckets: [5ms, 15ms, 50ms, 150ms, 500ms, 1s, 5s]
+    dimensions:
+      - http.request.method
+      - peer.service
+
+exporters:
+  otlp/tempo:
+    endpoint: tempo:4317
+    tls:
+      insecure: true
+
+  otlphttp/prometheus:
+    endpoint: http://prometheus:9090/api/v1/otlp
+    tls:
+      insecure: true
+
+  otlphttp/loki:
+    endpoint: http://loki:3100/otlp
+    tls:
+      insecure: true
+
+  debug:
+    verbosity: basic
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+service:
+  extensions: [health_check]
+  telemetry:
+    metrics:
+      address: 0.0.0.0:8888
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, attributes/redact_pii, resource/defaults, batch]
+      exporters: [otlp/tempo, spanmetrics, servicegraph]
+    metrics:
+      receivers: [otlp, spanmetrics, servicegraph]
+      processors: [memory_limiter, resource/defaults, batch]
+      exporters: [otlphttp/prometheus]
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, attributes/redact_pii, resource/defaults, batch]
+      exporters: [otlphttp/loki]

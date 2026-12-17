@@ -1,0 +1,20 @@
+[I5] apps/api/src/jobs/handlers.ts:57
+    ? `<p><a href="${signedDownloadUrl(ctx, row.product.digitalFileKey, 86_400)}">Жүктеу / Скачать</a></p>`
+    → download URL path: signed, short TTL, paid-only?
+[IDEMP] apps/api/src/routes/me.ts:342
+    app.put('/me/products/order', async (req, reply) => {
+    → new mutating route: does it accept Idempotency-Key when retryable?
+[I4] apps/api/src/routes/me.ts:349
+    .update(products)
+    → page-affecting write: is invalidatePage() called?
+[I5] apps/api/src/routes/public.ts:93
+    ? signedDownloadUrl(ctx, product.digitalFileKey)
+    → download URL path: signed, short TTL, paid-only?
+[IDEMP] apps/api/src/routes/uploads.ts:37
+    app.post('/me/uploads', async (req, reply) => {
+    → new mutating route: does it accept Idempotency-Key when retryable?
+[I5] apps/api/src/services/orders.ts:251
+    export function signedDownloadUrl(ctx: AppContext, fileKey: string, ttlSec = 900): string {
+    → download URL path: signed, short TTL, paid-only?
+
+6 item(s) to justify in review (base origin/feat/42-storefront-redesign).

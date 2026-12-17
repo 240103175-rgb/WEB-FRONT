@@ -1,0 +1,39 @@
+# Grafana Unified Alerting contact points & notification policy (#31).
+# Mirrors Alertmanager fan-out: direct Telegram + read-only AI On-Call Responder webhook.
+apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: silteme-oncall-telegram
+    receivers:
+      - uid: silteme-tg-direct
+        type: telegram
+        settings:
+          bottoken: "${TELEGRAM_ONCALL_BOT_TOKEN}"
+          chatid: "${TELEGRAM_ONCALL_CHAT_ID}"
+          parse_mode: HTML
+        disableResolveMessage: false
+
+  - orgId: 1
+    name: silteme-ai-oncall-responder
+    receivers:
+      - uid: silteme-ai-webhook
+        type: webhook
+        settings:
+          url: "${ONCALL_WEBHOOK_URL:-http://oncall-responder:4100/webhook/grafana}"
+          httpMethod: POST
+          authorization_scheme: Bearer
+          authorization_credentials: "${ONCALL_WEBHOOK_SECRET}"
+        disableResolveMessage: false
+
+policies:
+  - orgId: 1
+    receiver: silteme-oncall-telegram
+    group_by: ["alertname", "service"]
+    group_wait: 15s
+    group_interval: 30s
+    repeat_interval: 1h
+    routes:
+      - receiver: silteme-ai-oncall-responder
+        continue: true
+        group_wait: 10s

@@ -1,0 +1,14 @@
+name: Task
+description: Any change to the repo (required — no issue, no credit)
+body:
+  - type: textarea
+    id: goal
+    attributes: {label: Goal, description: "What outcome, for whom"}
+    validations: {required: true}
+  - type: textarea
+    id: ac
+    attributes: {label: Acceptance criteria, description: "Given/When/Then or AC-x.y refs"}
+    validations: {required: true}
+  - type: textarea
+    id: notes
+    attributes: {label: Notes / links}

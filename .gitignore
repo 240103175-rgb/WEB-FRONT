@@ -12,3 +12,14 @@ coverage/
 load-testing/results/
 playwright-report/
 test-results/
+.data/
+*.tsbuildinfo
+orchestrator/.state/
+__pycache__/
+.venv/
+.claude/launch.json
+.next-e2e/
+
+# Orchestrator run state (live traces are exported to docs/agents/runs/)
+orchestrator/.runs/
+orchestrator/.runs-dry/
