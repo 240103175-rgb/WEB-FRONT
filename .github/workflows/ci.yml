@@ -44,10 +44,37 @@ jobs:
         run: pnpm test:contract
       - name: Contract drift gate (generated client must match openapi.yaml)
         run: pnpm check:drift
+      - name: AI golden-set eval (mock gateway, AC-7.1)
+        run: pnpm eval:ai --out "$RUNNER_TEMP/ai-eval.md" && cat "$RUNNER_TEMP/ai-eval.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Complexity ceiling
         run: pnpm complexity
       - name: Dead code report
         run: pnpm deadcode
+
+  # Live Gemini eval before promoting a prompt/model change: PRs labelled `ai-agent`, or run by hand.
+  ai-evals-live:
+    name: AI golden-set eval (live Gemini)
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'ai-agent')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EXTERNAL_APIS_MODE: live
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Skip notice (no GEMINI_API_KEY secret)
+        if: env.GEMINI_API_KEY == ''
+        run: echo "::notice::GEMINI_API_KEY secret is not set; live AI eval skipped."
+      - name: Live eval (gate >= 90 % pass, 0 invented prices, p95 <= 15 s)
+        if: env.GEMINI_API_KEY != ''
+        run: pnpm eval:ai --mode live --out "$RUNNER_TEMP/ai-eval-live.md" && cat "$RUNNER_TEMP/ai-eval-live.md" >> "$GITHUB_STEP_SUMMARY"
 
   e2e:
     name: e2e (Playwright, Pixel 7)

@@ -2,7 +2,7 @@
   "$schema": "https://unpkg.com/knip@5/schema.json",
   "workspaces": {
     "apps/api": {
-      "entry": ["src/server.ts", "src/scripts/*.ts", "test/**/*.ts"],
+      "entry": ["src/server.ts", "src/scripts/*.ts", "test/**/*.ts", "evals/**/run.ts"],
       "project": ["src/**/*.ts"]
     },
     "apps/worker": { "entry": ["src/main.ts"], "project": ["src/**/*.ts"] },
