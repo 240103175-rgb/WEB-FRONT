@@ -11,7 +11,7 @@ Rows that are installed but not yet used say so. Nothing here is back-filled.
 | 1 | gstack `office-hours` | garrytan/gstack | wedge / ICP pressure test with the founder | installed — needs a founder session (interactive) |
 | 2 | gstack `plan-ceo-review` | garrytan/gstack | scope challenge of PRD | installed |
 | 3 | gstack `plan-design-review` | garrytan/gstack | UX review of storefront + checkout | installed |
-| 4 | gstack `plan-eng-review` | garrytan/gstack | architecture review of new subsystems | installed |
+| 4 | gstack `plan-eng-review` | garrytan/gstack | architecture review of new subsystems | **used** on #24 (runner profile, degraded mode): [orchestrator-eng-review.md](reviews/orchestrator-eng-review.md). Led to the complexity refactor of `cli.ts`, `git.test.ts`, and tasks T1–T4 |
 | 5 | gstack `review` | garrytan/gstack | pre-merge diff review | installed |
 | 6 | gstack `qa` | garrytan/gstack | browser QA of dev env | installed |
 | 7 | gstack `ci-audit` | garrytan/gstack | GitHub Actions speed / cost / safety | installed |

@@ -11,7 +11,11 @@ const { parse } = require('yaml');
 
 const METHODS = ['get', 'post', 'put', 'patch', 'delete'];
 // `*` = Fastify wildcard, documented in the spec as a single {param}
-const norm = (p) => p.replace(/\{[^}]+\}/g, ':p').replace(/:[A-Za-z_]+/g, ':p').replace(/\*/g, ':p');
+const norm = (p) =>
+  p
+    .replace(/\{[^}]+\}/g, ':p')
+    .replace(/:[A-Za-z_]+/g, ':p')
+    .replace(/\*/g, ':p');
 
 const spec = parse(readFileSync(path.join(root, 'docs/specs/openapi.yaml'), 'utf8'));
 const specOps = new Set();

@@ -15,7 +15,6 @@ export default tseslint.config(
       '**/test-results/**',
       '**/playwright-report/**',
       'load-testing/**',
-      'orchestrator/**',
       'infra/**',
     ],
   },
@@ -36,7 +35,12 @@ export default tseslint.config(
   },
   {
     // Agent skill / orchestrator CLIs print their report to stdout by design.
-    files: ['.agents/**/scripts/**/*.mjs', 'scripts/**/*.mjs', 'orchestrator/**/*.mjs'],
+    files: [
+      '.agents/**/scripts/**/*.mjs',
+      'scripts/**/*.mjs',
+      'orchestrator/**/*.mjs',
+      'orchestrator/src/cli.ts',
+    ],
     rules: { 'no-console': 'off' },
   },
 );
