@@ -84,11 +84,11 @@ For Postgres + Redis instead of PGlite: `cp .env.example .env` (never commit `.e
 
 ## Team
 
-Members on GitHub: [@Kulynym](https://github.com/Kulynym) (Maksat), [@zhantooo](https://github.com/zhantooo) (Zhantore). Role assignment below is still to be confirmed by the team.
+Members on GitHub: [@Kulynym](https://github.com/Kulynym) (Maksat), [@zhantooo](https://github.com/zhantooo) (Zhantore), [@Darkknight307](https://github.com/Darkknight307) (Zhankeldi).
 
 | Role | Member |
 | --- | --- |
-| Product & Growth Lead | TBD |
-| AI & Agent Systems Engineer | TBD |
-| Full-Stack & API Lead | TBD |
-| Platform, SRE & Load Lead | TBD |
+| Product & Growth Lead | Maksat Kuanyshbek |
+| AI & Agent Systems Engineer | Zhantore Armanuly |
+| Full-Stack & API Lead | Zhankeldi Baikey |
+| Platform, SRE & Load Lead (infra / QA) | Sardorbek Ergashov |
