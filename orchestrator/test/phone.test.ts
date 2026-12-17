@@ -174,7 +174,7 @@ describe('gemini transcriber', () => {
     expect(calls.map((c) => c.url)).toEqual([
       'https://api.telegram.org/botT/getFile',
       'https://api.telegram.org/file/botT/voice/file_1.oga',
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent',
     ]);
     expect(JSON.parse(calls[2]!.body!).contents[0].parts[1].inline_data).toEqual({
       mime_type: 'audio/ogg',

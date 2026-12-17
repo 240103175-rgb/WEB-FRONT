@@ -22,7 +22,7 @@
     "db:migrate": "pnpm --filter @silteme/api db:migrate",
     "db:seed": "pnpm --filter @silteme/api db:seed",
     "dev": "pnpm -r --parallel dev",
-    "deadcode": "knip --no-exit-code",
+    "deadcode": "knip",
     "complexity": "eslint . --rule \"complexity: [error, 15]\""
   },
   "devDependencies": {

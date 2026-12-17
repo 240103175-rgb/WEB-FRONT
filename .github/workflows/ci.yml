@@ -48,7 +48,7 @@ jobs:
         run: pnpm eval:ai --out "$RUNNER_TEMP/ai-eval.md" && cat "$RUNNER_TEMP/ai-eval.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Complexity ceiling
         run: pnpm complexity
-      - name: Dead code report
+      - name: Dead code gate (knip, blocking)
         run: pnpm deadcode
 
   # Live Gemini eval before promoting a prompt/model change: PRs labelled `ai-agent`, or run by hand.

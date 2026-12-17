@@ -20,7 +20,7 @@ const Env = z.object({
   RESEND_API_KEY: z.string().default('re_mock'),
   EMAIL_FROM: z.string().default('Silteme <no-reply@silteme.kz>'),
   GEMINI_API_KEY: z.string().default('mock'),
-  GEMINI_MODEL: z.string().default('gemini-2.0-flash'),
+  GEMINI_MODEL: z.string().default('gemini-3.1-flash-lite'),
   // Object storage (S3 or S3-compatible). Without S3_BUCKET the local-disk mock is used.
   S3_BUCKET: z.string().optional(),
   S3_REGION: z.string().default('eu-central-1'),

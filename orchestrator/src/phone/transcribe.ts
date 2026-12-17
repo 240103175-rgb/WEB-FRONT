@@ -23,7 +23,7 @@ export function geminiTranscriber(cfg: TranscribeConfig) {
     if (!audio.ok) throw new Error(`voice download failed: ${audio.status}`);
     const b64 = Buffer.from(await audio.arrayBuffer()).toString('base64');
 
-    const model = cfg.model ?? 'gemini-2.0-flash';
+    const model = cfg.model ?? 'gemini-3.1-flash-lite';
     const res = await f(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-goog-api-key': cfg.geminiKey },

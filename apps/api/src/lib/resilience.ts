@@ -61,15 +61,6 @@ export function createPolicy(name: string, opts: PolicyOptions = {}): Resilient 
   };
 }
 
-export class UpstreamUnavailable extends Error {
-  constructor(
-    public readonly upstream: string,
-    cause?: unknown,
-  ) {
-    super(`${upstream} unavailable`, { cause });
-  }
-}
-
 // Errors that mean "the database is unreachable right now", not "this request is wrong".
 // Found in the 2026-12-17 game day (docs/infra/postmortem-01.md): they surfaced as 500 + "unhandled error".
 const DB_UNAVAILABLE_CODES = new Set([
