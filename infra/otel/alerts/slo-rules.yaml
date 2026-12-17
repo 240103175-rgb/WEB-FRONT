@@ -7,11 +7,12 @@ groups:
       - alert: SiltemeHighErrorRate
         expr: |
           (
-            sum(rate(silteme_http_requests_total{status_class="5xx"}[2m]))
+            sum(rate(silteme_http_requests_total{status_class="5xx", http_response_status_code!="503"}[2m]))
             /
             clamp_min(sum(rate(silteme_http_requests_total[2m])), 1e-6)
           ) > 0.01
           and sum(rate(silteme_http_requests_total[2m])) > 0.1
+          # 503 = dependency outage (Retry-After), paged separately by SiltemeDatabaseUnavailable (postmortem-01).
         for: 1m
         labels:
           severity: critical
@@ -101,6 +102,33 @@ groups:
         annotations:
           summary: "Circuit breaker OPEN for upstream {{ $labels.upstream }}"
           description: "External dependency {{ $labels.upstream }} circuit breaker is open. Verify graceful degradation (e.g., Kaspi fallback if Stripe)."
+
+      # Postmortem-02: a breaker that never half-opens is silent to every 5xx alert (buyers get a valid 409).
+      - alert: SiltemeExternalBreakerStuck
+        # "open for 10 minutes" lives in the expression, so `for` stays within the 2-minute paging SLA (#31).
+        expr: min_over_time((max by (upstream) (silteme_circuit_breaker_open))[10m:30s]) >= 1
+        for: 1m
+        labels:
+          severity: critical
+          service: silteme-api
+          slo: external_resilience
+          runbook: RB-09
+        annotations:
+          summary: "Circuit breaker for {{ $labels.upstream }} open for 10+ minutes"
+          description: "Card payments (or another upstream) have been off for 10 minutes. Check the provider status page, egress from the pods, then RB-09."
+
+      # Postmortem-01: the database is unreachable; writes answer 503 + Retry-After, reads come from cache.
+      - alert: SiltemeDatabaseUnavailable
+        expr: sum(rate(silteme_db_unavailable_total[2m])) > 0
+        for: 1m
+        labels:
+          severity: critical
+          service: postgres
+          slo: availability
+          runbook: RB-08
+        annotations:
+          summary: "API cannot reach the database"
+          description: "{{ $value | printf \"%.2f\" }} requests/s answered 503 'database unavailable'. Do not restart API pods (RB-08)."
 
       - alert: SiltemeQueueFailuresHigh
         expr: sum by (job) (rate(silteme_queue_jobs_total{outcome="failed"}[2m])) > 0.1
