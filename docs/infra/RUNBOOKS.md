@@ -54,3 +54,11 @@ Learned in [postmortem-01](postmortem-01.md).
 3. **Do not** restart the API pods: they are healthy and will reconnect by themselves. Restarting only drops the in-memory page cache that keeps reads alive.
 4. **After recovery:** verify `select count(*), count(distinct idempotency_key) from orders where created_at > now() - interval '1 hour'` gives equal numbers (no duplicates).
 5. **Data loss?** Follow the PITR runbook in [backup-restore-drill.md](backup-restore-drill.md).
+
+## RB-09 — Card payments unavailable (Stripe breaker open)
+Learned in [postmortem-02](postmortem-02.md).
+1. **Symptoms:** checkout with `payment_method=stripe` returns `409` with `fallback: ["kaspi"]`; metric `silteme_circuit_breaker_open{upstream="stripe"}` = 1; no 5xx.
+2. **Check:** <https://status.stripe.com>, then `silteme_external_api_duration_ms{upstream="stripe"}` and error counts: timeouts (black hole) or fast 5xx?
+3. **Buyers are not blocked:** Kaspi transfer still works. Tell sellers in the Telegram channel if it lasts > 15 min.
+4. **Recovery is automatic:** 30 s after the breaker opens, the next card checkout is a trial call; one success closes the breaker. If it stays open while Stripe is healthy, check egress/DNS from the pods (`kubectl exec … -- curl -sI https://api.stripe.com`). Restarting pods also resets the breaker.
+5. **After:** reconcile orders left `failed` by the fallback (`select count(*) from orders where status='failed' and payment_method='stripe' and created_at > now() - interval '1 hour'`); buyers may have paid by Kaspi instead.

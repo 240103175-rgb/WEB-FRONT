@@ -17,11 +17,14 @@ const { values: a } = parseArgs({
     rps: { type: 'string', default: '20' },
     handle: { type: 'string', default: 'loadtest_0001' },
     out: { type: 'string', default: 'timeline.json' },
+    payment: { type: 'string', default: 'kaspi' }, // kaspi | stripe (stripe exercises the external provider path)
+    'write-timeout': { type: 'string', default: '5000' },
   },
 });
 const API = a.api;
 const SECONDS = Number(a.seconds);
 const RPS = Number(a.rps);
+const WRITE_TIMEOUT = Number(a['write-timeout']);
 
 const page = await (await fetch(`${API}/v1/public/pages/${a.handle}`)).json();
 const product = page.products.find((p) => p.type !== 'consultation');
@@ -33,7 +36,7 @@ const keys = [];
 const sec = () => Math.floor((Date.now() - t0) / 1000);
 const bucket = (s) => {
   if (!buckets.has(s))
-    buckets.set(s, { read_ok: 0, read_err: 0, write_ok: 0, write_err: 0, ready: null, lat: [], codes: {} });
+    buckets.set(s, { read_ok: 0, read_err: 0, write_ok: 0, write_err: 0, ready: null, lat: [], wlat: [], codes: {}, fallback: 0 });
   return buckets.get(s);
 };
 
@@ -41,7 +44,7 @@ async function timed(fn) {
   const t = performance.now();
   try {
     const r = await fn();
-    return { status: r.status, ms: performance.now() - t };
+    return { status: r.status, ms: performance.now() - t, fallback: r.fallback };
   } catch {
     return { status: 0, ms: performance.now() - t }; // connection refused / reset
   }
@@ -63,14 +66,19 @@ async function write() {
       body: JSON.stringify({
         product_id: product.id,
         quantity: 1,
-        payment_method: 'kaspi',
+        payment_method: a.payment,
         buyer: { name: 'Chaos Probe', phone: '+77000000000' },
         utm_source: 'chaos',
       }),
-      signal: AbortSignal.timeout(5000),
+      signal: AbortSignal.timeout(WRITE_TIMEOUT),
+    }).then(async (res) => {
+      if (res.status === 409) res.fallback = JSON.stringify(await res.json()).includes('kaspi');
+      return res;
     }),
   );
   const b = bucket(sec());
+  b.wlat.push(r.ms);
+  if (r.fallback) b.fallback++;
   b.codes[r.status] = (b.codes[r.status] ?? 0) + 1;
   r.status === 201 ? b.write_ok++ : b.write_err++;
   keys.push({ idempotency_key: key, at: sec(), status: r.status }); // failed keys too: a timed-out write may still commit
@@ -101,6 +109,7 @@ const timeline = [...buckets.entries()]
   .sort(([x], [y]) => x - y)
   .map(([s, b]) => {
     const lat = b.lat.sort((x, y) => x - y);
+    const wlat = b.wlat.sort((x, y) => x - y);
     return {
       s,
       read_ok: b.read_ok,
@@ -110,6 +119,8 @@ const timeline = [...buckets.entries()]
       write_codes: b.codes,
       ready: b.ready,
       p95_ms: lat.length ? Math.round(lat[Math.floor(lat.length * 0.95)] ?? lat.at(-1)) : null,
+      write_fallback_kaspi: b.fallback,
+      write_max_ms: wlat.length ? Math.round(wlat.at(-1)) : null,
     };
   });
 writeFileSync(a.out, JSON.stringify({ api: API, rps: RPS, seconds: SECONDS, product_id: product.id, timeline, keys }, null, 1));
