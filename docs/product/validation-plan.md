@@ -2,7 +2,7 @@
 
 | # | Method (req. §1.4) | Plan | Owner | Evidence file |
 |---|---|---|---|---|
-| 1 | Anti-wrapper / kill-the-prompt | Show ChatGPT can write a bio, but can't host a cached page, take Kaspi/Stripe orders, notify Telegram, attribute UTM | Product | `anti-wrapper.md` |
+| 1 | Anti-wrapper / kill-the-prompt | Show ChatGPT can write a bio, but can't host a cached page, take Kaspi/Stripe orders, notify Telegram, attribute UTM | Product | [`anti-wrapper.md`](anti-wrapper.md) ✅ written 2026-12-17 |
 | 2 | Fake-door landing with pricing | Landing on silteme.kz with Free/Pro/Business; "Reserve Pro for 990 ₸" button → Stripe test-to-live checkout; track clicks | Growth | `fake-door.md` |
 | 3 | Concierge pilot (5 users) | We build pages by hand for 5 sellers, forward their orders to Telegram manually for 2 days | Product | `concierge-pilot.md` |
 | 5 | 100 cold DMs | DM 100 IG sellers (template A/B), measure reply rate → interview → signup | Growth | `cold-outreach.md` |
