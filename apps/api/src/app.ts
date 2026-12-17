@@ -1,5 +1,5 @@
 import cors from '@fastify/cors';
-import Fastify, { type FastifyInstance } from 'fastify';
+import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify';
 import { context, trace } from '@opentelemetry/api';
 import type { AppContext } from './context.js';
 import {
@@ -8,11 +8,12 @@ import {
   formatTraceparent,
   newSpanContext,
   parseTraceparent,
+  recordDbUnavailable,
   recordHttpRequest,
   trackActiveHttp,
 } from './lib/metrics.js';
 import { ProblemError } from './lib/problem.js';
-import { isDbUnavailable, withDeadline } from './lib/resilience.js';
+import { createDbGate, isDbUnavailable, withDeadline } from './lib/resilience.js';
 import { authRoutes } from './routes/auth.js';
 import { uploadRoutes } from './routes/uploads.js';
 import { meRoutes } from './routes/me.js';
@@ -28,6 +29,7 @@ declare module 'fastify' {
 }
 
 const PROBE_ROUTES = new Set(['/healthz', '/readyz']);
+const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 function activeTraceId(): string | undefined {
   return currentTraceMeta().trace_id;
@@ -120,23 +122,36 @@ export async function buildApp(ctx: AppContext, opts: { logger?: boolean } = {})
     context.with(extractContextFromCarrier(carrier), () => done());
   });
 
+  // A dependency outage, not a bug: tell clients to retry (same Idempotency-Key) instead of a 500.
+  const dbGate = createDbGate();
+  const sendDbUnavailable = (req: FastifyRequest, reply: FastifyReply, retryAfterSec: number) =>
+    reply
+      .status(503)
+      .header('Retry-After', String(retryAfterSec))
+      .type('application/problem+json')
+      .send({
+        type: 'about:blank',
+        title: 'Service Unavailable',
+        status: 503,
+        detail: 'Temporarily unavailable. Retry with the same Idempotency-Key.',
+        trace_id: req.traceMeta?.traceId ?? activeTraceId(),
+      });
+
+  // While the DB is known to be down, writes fail fast (no 5 s hang in the driver's reconnect queue).
+  app.addHook('onRequest', async (req, reply) => {
+    if (SAFE_METHODS.has(req.method) || !dbGate.shouldReject()) return;
+    recordDbUnavailable('fast_fail');
+    return sendDbUnavailable(req, reply, 2);
+  });
+
   app.setErrorHandler((error, req, reply) => {
     const err = error as Error & { statusCode?: number };
     const isProblem = err instanceof ProblemError;
     if (!isProblem && isDbUnavailable(err)) {
-      // A dependency outage, not a bug: tell clients to retry (same Idempotency-Key) instead of a 500.
+      dbGate.markDown();
+      recordDbUnavailable('error');
       req.log.warn({ code: (err as { code?: string }).code }, 'database unavailable');
-      void reply
-        .status(503)
-        .header('Retry-After', '5')
-        .type('application/problem+json')
-        .send({
-          type: 'about:blank',
-          title: 'Service Unavailable',
-          status: 503,
-          detail: 'Temporarily unavailable. Retry with the same Idempotency-Key.',
-          trace_id: req.traceMeta?.traceId ?? activeTraceId(),
-        });
+      void sendDbUnavailable(req, reply, 5);
       return;
     }
     const status = isProblem ? err.status : (err.statusCode ?? 500);
@@ -170,6 +185,7 @@ export async function buildApp(ctx: AppContext, opts: { logger?: boolean } = {})
   app.addHook('onResponse', async (req, reply) => {
     trackActiveHttp(-1);
     const route = req.routeOptions?.url ?? 'unmatched';
+    if (!SAFE_METHODS.has(req.method) && reply.statusCode < 500) dbGate.markUp();
     if (PROBE_ROUTES.has(route)) return;
     const durationMs = req.otelStartMs !== undefined ? performance.now() - req.otelStartMs : 0;
     recordHttpRequest(req.method, route, reply.statusCode, durationMs);
@@ -180,8 +196,10 @@ export async function buildApp(ctx: AppContext, opts: { logger?: boolean } = {})
   app.get('/readyz', async (_req, reply) => {
     try {
       await withDeadline(ctx.database.query('SELECT 1'), 1000);
+      dbGate.markUp();
       return { ok: true };
     } catch {
+      dbGate.markDown();
       return reply.status(503).send({ ok: false });
     }
   });
