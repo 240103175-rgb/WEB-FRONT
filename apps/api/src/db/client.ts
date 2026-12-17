@@ -1,7 +1,7 @@
 // One Drizzle facade over two drivers:
 //  * `postgres://…`  → postgres-js (prod/dev, through PgBouncer in transaction mode → prepare:false)
 //  * `pglite://dir` or `pglite://memory` → in-process Postgres (WASM) for tests and zero-Docker local dev.
-import { readdir, readFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { PgDatabase, PgQueryResultHKT } from 'drizzle-orm/pg-core';
@@ -27,6 +27,7 @@ export async function createDatabase(url: string): Promise<Database> {
     const { PGlite } = await import('@electric-sql/pglite');
     const { drizzle } = await import('drizzle-orm/pglite');
     const target = url.slice('pglite://'.length);
+    if (target && target !== 'memory') await mkdir(target, { recursive: true });
     const client = target === 'memory' || target === '' ? new PGlite() : new PGlite(target);
     const db = drizzle(client, { schema, logger }) as unknown as Db;
     return {

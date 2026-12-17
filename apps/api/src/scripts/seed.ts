@@ -79,7 +79,45 @@ async function seedPage(handle: string, tgId: number) {
   });
 }
 
+async function seedSiltemeFakeDoor() {
+  // Fake-door (validation method #2): landing "Reserve Pro" leads to a real checkout on our own page.
+  const creatorId = uuidv7();
+  const pageId = uuidv7();
+  await db
+    .insert(creators)
+    .values({ id: creatorId, telegramUserId: 2, displayName: 'Silteme' })
+    .onConflictDoNothing();
+  const ins = await db
+    .insert(pages)
+    .values({
+      id: pageId,
+      creatorId,
+      handle: 'silteme',
+      title: 'Silteme Pro — early access',
+      bio: 'Pro тарифін 990 ₸-ге брондаңыз · Забронируйте Pro за 990 ₸ (зачтём в первый месяц)',
+      theme: { preset: 'minimal', accent_color: '#0E8A6E' },
+      contacts: { telegram_username: 'silteme_support' },
+      kaspi: { enabled: true, pay_link: 'https://kaspi.kz/pay/silteme', recipient_name: 'Silteme' },
+      published: true,
+    })
+    .onConflictDoNothing()
+    .returning({ id: pages.id });
+  if (!ins.length) return;
+  await db.insert(products).values({
+    id: uuidv7(),
+    pageId,
+    type: 'digital',
+    title: 'Pro early access (депозит)',
+    description: '990 ₸ → 1-ші айға есептеледі',
+    priceMinor: 99000,
+    currency: 'KZT',
+    paymentMethods: ['kaspi', 'stripe'],
+    position: 0,
+  });
+}
+
 await seedPage('demo', 1);
+await seedSiltemeFakeDoor();
 for (let i = 1; i <= N; i++) await seedPage(`loadtest_${String(i).padStart(4, '0')}`, 1000 + i);
 console.warn(JSON.stringify({ msg: 'seeded', pages: N + 1 }));
 await rt.close();
