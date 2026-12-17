@@ -87,3 +87,15 @@ variable "environments" {
   type        = list(string)
   default     = ["dev", "prod"]
 }
+
+variable "enable_rds_proxy" {
+  description = "RDS Proxy for pooling. AWS Free-plan accounts cannot create it; set false to use the in-cluster PgBouncer (Helm value pgbouncer.enabled)."
+  type        = bool
+  default     = true
+}
+
+variable "db_backup_retention_days" {
+  description = "Automated RDS backup retention. Free-plan accounts allow at most 1 day."
+  type        = number
+  default     = 7
+}

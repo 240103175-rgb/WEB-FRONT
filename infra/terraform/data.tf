@@ -52,8 +52,8 @@ resource "aws_db_instance" "pg" {
   db_subnet_group_name         = module.vpc.database_subnet_group_name
   vpc_security_group_ids       = [aws_security_group.db.id]
   parameter_group_name         = aws_db_parameter_group.pg.name
-  multi_az                     = false # flip to true for prod after the load tests (doubles cost)
-  backup_retention_period      = 7     # automated daily backups; restore drill in docs/infra/backup-restore-drill.md
+  multi_az                     = false                        # flip to true for prod after the load tests (doubles cost)
+  backup_retention_period      = var.db_backup_retention_days # automated daily backups; restore drill in docs/infra/backup-restore-drill.md
   backup_window                = "20:00-21:00"
   copy_tags_to_snapshot        = true
   deletion_protection          = true
@@ -73,7 +73,8 @@ resource "aws_secretsmanager_secret_version" "db" {
 }
 
 resource "aws_iam_role" "rds_proxy" {
-  name = "${var.name}-rds-proxy"
+  count = var.enable_rds_proxy ? 1 : 0
+  name  = "${var.name}-rds-proxy"
   assume_role_policy = jsonencode({
     Version   = "2012-10-17"
     Statement = [{ Effect = "Allow", Principal = { Service = "rds.amazonaws.com" }, Action = "sts:AssumeRole" }]
@@ -81,7 +82,8 @@ resource "aws_iam_role" "rds_proxy" {
 }
 
 resource "aws_iam_role_policy" "rds_proxy" {
-  role = aws_iam_role.rds_proxy.id
+  count = var.enable_rds_proxy ? 1 : 0
+  role  = aws_iam_role.rds_proxy[0].id
   policy = jsonencode({
     Version   = "2012-10-17"
     Statement = [{ Effect = "Allow", Action = ["secretsmanager:GetSecretValue"], Resource = aws_secretsmanager_secret.db.arn }]
@@ -89,9 +91,10 @@ resource "aws_iam_role_policy" "rds_proxy" {
 }
 
 resource "aws_db_proxy" "pg" {
+  count                  = var.enable_rds_proxy ? 1 : 0
   name                   = var.name
   engine_family          = "POSTGRESQL"
-  role_arn               = aws_iam_role.rds_proxy.arn
+  role_arn               = aws_iam_role.rds_proxy[0].arn
   vpc_subnet_ids         = module.vpc.private_subnets
   vpc_security_group_ids = [aws_security_group.db.id]
   require_tls            = true
@@ -104,7 +107,8 @@ resource "aws_db_proxy" "pg" {
 }
 
 resource "aws_db_proxy_default_target_group" "pg" {
-  db_proxy_name = aws_db_proxy.pg.name
+  count         = var.enable_rds_proxy ? 1 : 0
+  db_proxy_name = aws_db_proxy.pg[0].name
   connection_pool_config {
     max_connections_percent      = 90
     max_idle_connections_percent = 30
@@ -113,8 +117,9 @@ resource "aws_db_proxy_default_target_group" "pg" {
 }
 
 resource "aws_db_proxy_target" "pg" {
-  db_proxy_name          = aws_db_proxy.pg.name
-  target_group_name      = aws_db_proxy_default_target_group.pg.name
+  count                  = var.enable_rds_proxy ? 1 : 0
+  db_proxy_name          = aws_db_proxy.pg[0].name
+  target_group_name      = aws_db_proxy_default_target_group.pg[0].name
   db_instance_identifier = aws_db_instance.pg.identifier
 }
 
@@ -198,6 +203,10 @@ resource "random_bytes" "pii_key" {
   length   = 32
 }
 
+locals {
+  db_name = { for e in var.environments : e => e == "prod" ? "silteme" : "silteme_${e}" }
+}
+
 resource "aws_secretsmanager_secret" "app" {
   for_each = toset(var.environments)
   name     = "${var.name}/${each.key}/app"
@@ -207,7 +216,10 @@ resource "aws_secretsmanager_secret_version" "app" {
   for_each  = toset(var.environments)
   secret_id = aws_secretsmanager_secret.app[each.key].id
   secret_string = jsonencode({
-    DATABASE_URL            = "postgres://${aws_db_instance.pg.username}:${random_password.db.result}@${aws_db_proxy.pg.endpoint}:5432/${each.key == "prod" ? "silteme" : "silteme_${each.key}"}?sslmode=require"
+    # App traffic goes through the pooler: RDS Proxy, or the in-cluster PgBouncer when the account cannot use RDS Proxy.
+    DATABASE_URL = var.enable_rds_proxy ? "postgres://${aws_db_instance.pg.username}:${random_password.db.result}@${aws_db_proxy.pg[0].endpoint}:5432/${local.db_name[each.key]}?sslmode=require" : "postgres://${aws_db_instance.pg.username}:${random_password.db.result}@silteme-pgbouncer:5432/${local.db_name[each.key]}?sslmode=disable"
+    # Direct connection: migrations (pre-upgrade Job) and PgBouncer's upstream.
+    DB_DIRECT_URL           = "postgres://${aws_db_instance.pg.username}:${random_password.db.result}@${aws_db_instance.pg.address}:5432/${local.db_name[each.key]}?sslmode=require"
     REDIS_URL               = "rediss://${aws_elasticache_replication_group.redis.primary_endpoint_address}:6379/${each.key == "prod" ? 0 : 1}"
     JWT_SECRET              = random_password.app["${each.key}/JWT_SECRET"].result
     TELEGRAM_WEBHOOK_SECRET = random_password.app["${each.key}/TELEGRAM_WEBHOOK_SECRET"].result

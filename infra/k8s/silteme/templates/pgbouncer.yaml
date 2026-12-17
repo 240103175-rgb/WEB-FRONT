@@ -1,0 +1,102 @@
+{{- if .Values.pgbouncer.enabled }}
+{{- $c := dict "root" . "component" "pgbouncer" -}}
+# In-cluster connection pooler, used when the account cannot run RDS Proxy (AWS Free plan, #70).
+# Transaction pooling: the API already disables prepared statements (apps/api/src/db/client.ts).
+# Upstream = DB_DIRECT_URL from Secrets Manager (query string stripped: the entrypoint parses the URL itself).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-pgbouncer
+  labels: {{- include "silteme.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.pgbouncer.replicas }}
+  selector:
+    matchLabels: {{- include "silteme.selector" $c | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "silteme.selector" $c | nindent 8 }}
+        {{- include "silteme.labels" . | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 70
+        runAsGroup: 70
+        fsGroup: 70
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: pgbouncer
+          image: {{ .Values.pgbouncer.image }}
+          command: [/bin/sh, -c]
+          args:
+            - 'export DATABASE_URL="${DB_DIRECT_URL%%\?*}"; exec /entrypoint.sh /usr/bin/pgbouncer /etc/pgbouncer/pgbouncer.ini'
+          env:
+            - name: DB_DIRECT_URL
+              valueFrom: { secretKeyRef: { name: {{ .Release.Name }}-secrets, key: DB_DIRECT_URL } }
+            - { name: POOL_MODE, value: transaction }
+            - { name: AUTH_TYPE, value: scram-sha-256 }
+            - { name: SERVER_TLS_SSLMODE, value: require }
+            - { name: MAX_CLIENT_CONN, value: {{ .Values.pgbouncer.maxClientConn | quote }} }
+            - { name: DEFAULT_POOL_SIZE, value: {{ .Values.pgbouncer.defaultPoolSize | quote }} }
+            - { name: IGNORE_STARTUP_PARAMETERS, value: "extra_float_digits,options" }
+          ports:
+            - { name: pg, containerPort: 5432 }
+          startupProbe:
+            tcpSocket: { port: pg }
+            periodSeconds: 2
+            failureThreshold: 30
+          readinessProbe:
+            tcpSocket: { port: pg }
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket: { port: pg }
+            periodSeconds: 15
+          resources: {{- toYaml .Values.pgbouncer.resources | nindent 12 }}
+          securityContext: {{- toYaml .Values.containerSecurityContext | nindent 12 }}
+          volumeMounts:
+            - { name: etc, mountPath: /etc/pgbouncer }
+            - { name: run, mountPath: /var/run/pgbouncer }
+            - { name: log, mountPath: /var/log/pgbouncer }
+      volumes:
+        - { name: etc, emptyDir: {} }
+        - { name: run, emptyDir: {} }
+        - { name: log, emptyDir: {} }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-pgbouncer
+  labels: {{- include "silteme.labels" . | nindent 4 }}
+spec:
+  selector: {{- include "silteme.selector" $c | nindent 4 }}
+  ports:
+    - { name: pg, port: 5432, targetPort: pg }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .Release.Name }}-pgbouncer
+  labels: {{- include "silteme.labels" . | nindent 4 }}
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels: {{- include "silteme.selector" $c | nindent 6 }}
+---
+# Only this release's pods (api, worker) may open connections to the pooler.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-allow-pgbouncer
+  labels: {{- include "silteme.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "silteme.selector" $c | nindent 6 }}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app.kubernetes.io/instance: {{ .Release.Name }} }
+      ports:
+        - { port: 5432, protocol: TCP }
+{{- end }}

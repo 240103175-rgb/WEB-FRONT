@@ -20,7 +20,7 @@ output "ingress_lb_hostname" {
   value = data.aws_lb.ingress.dns_name
 }
 output "rds_proxy_endpoint" {
-  value = aws_db_proxy.pg.endpoint
+  value = var.enable_rds_proxy ? aws_db_proxy.pg[0].endpoint : "in-cluster PgBouncer (silteme-pgbouncer)"
 }
 output "AWS_PLAN_ROLE_ARN" {
   value = aws_iam_role.github_plan.arn

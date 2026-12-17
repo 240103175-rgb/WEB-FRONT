@@ -1,0 +1,10 @@
+# Course demo sizing on an AWS Free-plan account (copy to course.auto.tfvars). Only free-tier EC2 types launch; no RDS Proxy.
+node_instance_types = ["m7i-flex.large"]
+node_capacity_type  = "ON_DEMAND"
+node_min            = 2
+node_max            = 4
+db_instance_class   = "db.t4g.micro"
+redis_node_type     = "cache.t4g.micro"
+monthly_budget_usd  = 50
+enable_rds_proxy         = false
+db_backup_retention_days = 1
