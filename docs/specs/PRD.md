@@ -68,9 +68,9 @@ Custom domains, multi-seller teams, inventory sync with Kaspi Magazin, courses/v
 Every public page shows "Made with Silteme — create yours" (free tier) → visitor signup with `ref=@handle` → referrer gets 1 free Pro month.
 
 ### 6.1 404 page "Create your page" CTA (#94)
-A visitor who lands on a missing or unpublished `/@handle` is a prospect: they were looking for a creator page, so offer them their own. The 404 view (`apps/web/components/NotFoundView.tsx`) gets a second button, **primary** style, labelled «Өз бетіңді жаса · Создать свою страницу», linking to `/login` (seller sign-up / sign-in). The existing «Silteme» button stays, in **outline** style, and keeps linking to `/`.
+A visitor who lands on any 404, including a missing or unpublished `/@handle`, is a prospect: they were looking for a creator page, so offer them their own. The shared 404 view (`apps/web/components/NotFoundView.tsx`, used by both `app/not-found.tsx` and `app/p/[handle]/not-found.tsx`) gets a second button, **primary** style, labelled «Өз бетіңді жаса · Создать свою страницу», linking to `/login` (seller sign-up / sign-in). The existing «Silteme» button stays, in **outline** style, and keeps linking to `/`.
 * The 404 is rendered on the server before any locale is known, so the label is bilingual (kk · ru) in one string, like the rest of the view.
-* No API, data model or cache change; `openapi.yaml` is untouched. The 404 stays fully static (no client JS needed for the CTA).
+* No API, data model or cache change; `openapi.yaml` is untouched. The CTA is a plain server-rendered link (no client JS, no `?next=`/redirect parameter, no handle in the URL), and the 404 status code is unchanged.
 * Covered by a Playwright E2E test (AC-10.x). Metric: share of new sign-ups whose first visit was a 404 (tracked later via F6 attribution; out of scope here).
 
 ## 7. Non-functional
