@@ -1,0 +1,3 @@
+=== Silteme Load Summary — Tier 50K (full) ===
+Latency p95: 4960.3ms (SLO 300ms) | Public page p95: 3918.0ms (SLO 150ms)
+5xx error rate: 0.00% | 409 slot conflicts (expected): 0 | 429 rate-limited: 1413

@@ -1,11 +1,61 @@
 # Load-test report
 
-> **Environment: local, single machine. NOT the production cluster.** Run on 2026-12-17 (#33).
-> Every number below comes from `k6 --summary-export`. Raw evidence is in
-> [`evidence/2026-12-17-local/`](evidence/2026-12-17-local/): `summary.json`, CPU and DB samples, and the
-> output of the custom `load-test-bottleneck-analyzer` skill for every run.
-> The cluster run (EKS, HPA, CDN in front) is still to do once the infra in #27/#28 is applied. Re-run with
-> `TIER=ALL API_URL=… ./load-testing/run-tier.sh`.
+Two runs on 2026-12-17 (#33):
+1. **[Cluster run on AWS EKS](#cluster-run-aws-eks-prod-2026-12-17)**: the production stack on `silteme.org.kz`. This is the run that counts for capacity.
+2. **[Local single-machine run](#local-run-single-machine)**: the earlier baseline, kept for the per-process sizing numbers.
+
+Every number comes from `k6 --summary-export`. Raw evidence for the cluster run is in
+[`evidence/2026-12-17-eks/`](evidence/2026-12-17-eks/), and for the local run in [`evidence/2026-12-17-local/`](evidence/2026-12-17-local/).
+
+## Cluster run (AWS EKS, prod, 2026-12-17)
+
+| | |
+| --- | --- |
+| Cluster | EKS 1.33, eu-central-1. **2 × m7i-flex.large** at the start, scaled to **4 × m7i-flex.large** (8 vCPU, 32 GiB) for the measured run (see bottleneck 1). AWS Free plan, on-demand |
+| App | Helm release `silteme` in `silteme-prod`, image `83f4c42e1597` (includes the #77 job-id fix). API HPA min 2 / max 30 at 65 % CPU, web min 2, worker min 1. `EXTERNAL_APIS_MODE=mock` |
+| Data | RDS PostgreSQL 16 `db.t4g.micro` behind in-cluster **PgBouncer** (transaction pooling, 2 replicas), ElastiCache Redis `cache.t4g.micro`. `SEED_PAGES=100` (101 pages) |
+| Load generator | k6 v1.4.2 in a pod inside the cluster (`loadtest` namespace, PSS `restricted`, 1 vCPU / 3 GiB limit), **so the numbers measure the cluster, not a home uplink**. From a laptop in Almaty, TCP connect alone was 0.6–1.0 s, which made laptop results meaningless. The k6 `hosts` override did not keep traffic in-cluster: nginx saw the **NAT gateway IP**, so requests went out of the VPC and back in through the public endpoint. Each request therefore includes a NAT + public load-balancer hop |
+| Rate limits | App limits raised to 1 000 000/min. The k6 source IPs (VPC CIDR + NAT IP) were whitelisted in the ingress `limit-rps` for the test only. The leads endpoint keeps its hard-coded 10/min/IP, which is the ~1–4 % "failed requests" in every row |
+| Stages | ramp 20 s, hold 60 s, cool-down 10 s, all 4 personas (visitor 60 / creator 25 / power 10 / async 5), protocol VUs only |
+
+| Tier | Profile | Max VUs | RPS | p50 | p95 | p99 | Public page p95 | Checkout p95 | 5xx | Failed req | Checks | Iterations / dropped | SLO |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1K | origin | 9 | 18 | 21 ms | 40 ms | 65 ms | 37 ms | 120 ms | 0.00 % | 4.10 % | 100.0 % | 339 / 0 | ✅ |
+| 5K | origin | 27 | 18 | 22 ms | 44 ms | 72 ms | 48 ms | 64 ms | 0.00 % | 4.57 % | 100.0 % | 340 / 0 | ✅ |
+| 10K | origin | 51 | 18 | 24 ms | 48 ms | 88 ms | 44 ms | 91 ms | 0.00 % | 4.21 % | 100.0 % | 337 / 0 | ✅ |
+| 25K | origin | 128 | 24 | 23 ms | 46 ms | 69 ms | 45 ms | 105 ms | 0.00 % | 3.05 % | 100.0 % | 489 / 0 | ✅ |
+| 50K | origin | 253 | 34 | 22 ms | 47 ms | 70 ms | 45 ms | 84 ms | 0.00 % | 2.44 % | 100.0 % | 714 / 0 | ✅ |
+| 75K | origin | 376 | 47 | 21 ms | 44 ms | 64 ms | 43 ms | 71 ms | 0.00 % | 1.53 % | 100.0 % | 1 013 / 0 | ✅ |
+| 100K | origin | 504 | 64 | 21 ms | 43 ms | 63 ms | 43 ms | 72 ms | 0.00 % | 1.13 % | 100.0 % | 1 323 / 0 | ✅ |
+| 1K | full | 11 | 68 | 20 ms | 36 ms | 53 ms | 27 ms | 62 ms | 0.00 % | 0.97 % | 100.0 % | 1 471 / 2 | ✅ |
+| 5K | full | 45 | 310 | 22 ms | 51 ms | 103 ms | 39 ms | 123 ms | 0.00 % | 1.04 % | 100.0 % | 6 731 / 28 | ✅ |
+| 10K | full | 127 | 567 | 33 ms | 259 ms | 760 ms | 208 ms | 1 107 ms | 0.00 % | 1.28 % | 100.0 % | 12 502 / 1028 | ❌ |
+| 25K | full | 315 | 627 | 207 ms | 1 458 ms | 3 772 ms | 1 263 ms | 7 187 ms | 0.00 % | 2.12 % | 100.0 % | 15 327 / 18456 | ❌ |
+| 50K | full | 628 | 547 | 127 ms | 4 960 ms | 10 384 ms | 3 918 ms | 14 584 ms | 0.00 % | 2.70 % | 100.0 % | 14 482 / 52946 | ❌ |
+| 75K | full | 939 | 345 | 67 ms | 13 693 ms | 27 099 ms | 10 855 ms | 30 015 ms | 0.73 % | 3.85 % | 99.0 % | 10 513 / 90569 | ❌ |
+| 100K | full | 1253 | 511 | 20 ms | 14 331 ms | 30 017 ms | 12 147 ms | 30 020 ms | 46.82 % | 48.39 % | 46.3 % | 23 834 / 110956 | ❌ |
+
+**Reading the table**
+- **`origin` (CDN in front, the production plan): all 7 tiers pass, 1K → 100K.** p95 stays at 40–48 ms, public page p95 37–48 ms, 0 % 5xx, 0 dropped iterations. At 100K DAU the origin only sees ~64 RPS.
+- **`full` (no CDN, every request hits the origin): passes at 1K and 5K (310 RPS, p95 51 ms). Breaks at 10K** (567 RPS: public page p95 208 ms > 150 ms SLO, 1 028 dropped iterations). From 25K up, throughput plateaus at **~550–630 RPS** while latency climbs to seconds. That is the saturation point of this 8-vCPU cluster.
+- At 75K/100K `full`, **5xx appear (0.7 % → 47 %)**. Of the 24 235 nginx 503s, only 34 came from the API. The rest have no upstream (`upstream_response_time 0.000`): nginx's per-IP `limit-connections: 50` returned them, because ~1 250 VUs shared one NAT IP ([`nginx-5xx-after-full-100K.txt`](evidence/2026-12-17-eks/nginx-5xx-after-full-100K.txt)). That is a harness artifact. The seconds-long latency before that point is real saturation.
+
+### Bottlenecks found on the cluster
+| # | Symptom | Root cause (evidence) | Fix | Before → after |
+|---|---|---|---|---|
+| 1 | First full-profile run on 2 nodes: HPA wanted **11 API replicas**, 9 stuck `Pending` ("0/2 nodes: Insufficient cpu"). Nodes at 83–95 % CPU | **No node capacity and no cluster autoscaler.** CPU *requests* were 96–98 % allocated even at idle (actual use 4–8 %) ([`two-node-hpa-pending.txt`](evidence/2026-12-17-eks/two-node-hpa-pending.txt)) | Node group scaled 2 → 4 (`aws eks update-nodegroup-config`; the module ignores `desired_size` drift). Next: Cluster Autoscaler or Karpenter, and right-size requests | Scheduling capacity 2 → **10 API replicas** running; full 5K passes |
+| 2 | Even on 4 nodes, `full` ≥ 10K saturates at ~600 RPS; HPA again shows pending pods ([`cluster-samples.txt`](evidence/2026-12-17-eks/cluster-samples.txt)) | 8 vCPU are shared by API, web, worker, PgBouncer, ingress, the LGTM stack and the k6 pod itself. The local run measured ~1 450 RPS per API process on a full desktop core; an m7i-flex vCPU under contention gives much less | **Keep the CDN in front** (the `origin` profile holds 100K with p95 48 ms). Without a CDN, 10K+ DAU needs more nodes. Run k6 from a separate machine for a clean ceiling | Open: budget-bound on the Free plan |
+| 3 | ~40 % of requests through the NLB timed out; in-cluster k6 got `dial: i/o timeout` | The node SG allowed node-to-node only on 53 and 1025–65535, while ingress-nginx listens on 80/443 (#79) | SG rule 80–443 node-to-node + `externalTrafficPolicy: Local` (PR #80, applied with Terraform) | 3–5/8 → **8/8** per NLB IP; in-cluster 30/30 |
+| 4 | Lead capture returned **500** in the first smoke on real Redis | BullMQ rejects `:` in custom job ids; unit tests used `InlineQueue` (#77) | Regression test first (5/5 red), then `toBullJobId()` (PR #78, merged) | smoke checks 93.5 % → **100 %** |
+| 5 | Full-profile errors were 47–93 % in the first 4-node attempt | Test harness: nginx `limit-rps 30` per IP hit the NAT gateway IP, which was not whitelisted ([`summaries-full-nat-rate-limited/`](evidence/2026-12-17-eks/summaries-full-nat-rate-limited/)) | Whitelisted the NAT IP for the test | Checks 8.7–96 % → **99–100 %** (until 100K) |
+
+After the test, the ingress whitelist and app rate limits go back to the `values-prod.yaml` defaults.
+
+---
+
+## Local run (single machine)
+
+> **Environment: local, single machine. NOT the production cluster.** Kept as the per-process baseline.
 
 ## Setup
 | | |
