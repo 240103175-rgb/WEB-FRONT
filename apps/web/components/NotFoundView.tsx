@@ -16,9 +16,15 @@ export function NotFoundView() {
         <br />
         Страница не найдена или ещё не опубликована.
       </p>
-      <Link href="/" className={buttonVariants({ variant: 'outline' })}>
-        Silteme
-      </Link>
+      <div className="flex w-full flex-col gap-3">
+        {/* #94: a 404 visitor was looking for a creator page — offer them their own. Plain fixed link, no redirect param. */}
+        <Link href="/login" className={buttonVariants()} data-variant="primary">
+          Өз бетіңді жаса · Создать свою страницу
+        </Link>
+        <Link href="/" className={buttonVariants({ variant: 'outline' })} data-variant="outline">
+          Silteme
+        </Link>
+      </div>
     </main>
   );
 }

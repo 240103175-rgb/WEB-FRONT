@@ -38,3 +38,10 @@ Each criterion maps to an automated test. IDs are referenced from issues and PRs
 * **AC-9.2** `/me/orders*` returns the buyer's full phone in `buyer_phone` to the owning seller only (one-tap WhatsApp); public order status and other sellers never see it; it is never logged. *(integration)*
 * **AC-9.3** `PUT /me/products/order` reorders the caller's products, ignores foreign ids, and invalidates the public page cache. *(integration)*
 * **AC-9.4** `POST /me/uploads` signs only jpeg/png/webp ≤ 5 MB or pdf ≤ 20 MB; the storage policy enforces type and size; private PDFs are unreachable without a signed URL; a product can reference only its own seller's file (else 403). *(integration + unit SigV4 vector)*
+
+## F10 404 page CTA (#94)
+* **AC-10.1** Given no creator with the valid but unused handle `nosuch_<random>` exists (it matches `^[a-z0-9_.]{3,30}$`, so the API answers "not found" rather than 422), When a visitor opens `/@nosuch_<random>`, Then the response status is 404 and the 404 view («Бет табылмады») is shown. The same view, with the CTA, is shown with status 404 for a route that is not a handle, e.g. `/definitely-not-a-route`. *(e2e)*
+* **AC-10.2** Given the 404 view is shown, Then a link with the accessible name «Өз бетіңді жаса · Создать свою страницу» is visible and its `href` is `/login`. *(e2e)*
+* **AC-10.3** Given the 404 view is shown, When the visitor clicks «Өз бетіңді жаса · Создать свою страницу», Then the browser navigates to `/login` and the login page renders. *(e2e)*
+* **AC-10.4** Given the 404 view is shown, Then the CTA uses the button `primary` (default) variant, and the «Silteme» link is still visible, still uses the `outline` variant and still has `href="/"`; the CTA comes before «Silteme» in DOM/tab order. *(e2e, via `data-variant`)*
+* **AC-10.5** The CTA label contains both a Kazakh and a Russian part; no new string is English-only. The 404 view makes no client-side API request: the browser sends nothing to the API origin. (The server-side `/@handle` lookup that decides the 404 is unchanged; `openapi.yaml` is untouched.) *(review + e2e network check)*
