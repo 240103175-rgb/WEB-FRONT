@@ -1,4 +1,5 @@
 // Every external call goes through a named policy: timeout → retry (exp backoff + jitter) → circuit breaker.
+import { SpanKind } from '@opentelemetry/api';
 import {
   ConsecutiveBreaker,
   ExponentialBackoff,
@@ -10,6 +11,7 @@ import {
   wrap,
   CircuitState,
 } from 'cockatiel';
+import { recordExternalCall, withSpan } from './metrics.js';
 
 export interface PolicyOptions {
   timeoutMs?: number;
@@ -39,7 +41,22 @@ export function createPolicy(name: string, opts: PolicyOptions = {}): Resilient 
   const policy = wrap(breaker, retryPolicy, timeoutPolicy);
   return {
     name,
-    execute: (fn) => policy.execute(({ signal }) => fn(signal)),
+    execute: (fn) =>
+      withSpan(
+        `external.${name}`,
+        { kind: SpanKind.CLIENT, attributes: { 'peer.service': name } },
+        async () => {
+          const t0 = performance.now();
+          try {
+            const out = await policy.execute(({ signal }) => fn(signal));
+            recordExternalCall(name, 'ok', performance.now() - t0, breaker.state === CircuitState.Open);
+            return out;
+          } catch (err) {
+            recordExternalCall(name, 'error', performance.now() - t0, breaker.state === CircuitState.Open);
+            throw err;
+          }
+        },
+      ),
     isOpen: () => breaker.state === CircuitState.Open,
   };
 }

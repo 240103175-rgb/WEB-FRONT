@@ -7,6 +7,7 @@ import { SELLER_ACTIONS } from '../domain/orderState.js';
 import { verifyStripeSignature } from '../integrations/stripe.js';
 import { safeEqual } from '../lib/crypto.js';
 import { uuidv7 } from '../lib/ids.js';
+import { recordWebhook } from '../lib/metrics.js';
 import { ProblemError, unauthorized } from '../lib/problem.js';
 import { applyEvent } from '../services/orders.js';
 
@@ -58,6 +59,7 @@ export async function webhookRoutes(app: FastifyInstance, ctx: AppContext) {
     const sig = req.headers['stripe-signature'];
     const secret = ctx.cfg.STRIPE_WEBHOOK_SECRET;
     if (!verifyStripeSignature(req.rawBody ?? '', typeof sig === 'string' ? sig : undefined, secret)) {
+      recordWebhook('stripe', 'invalid_sig');
       throw new ProblemError(400, 'Bad signature'); // AC-3.2
     }
     const evt = req.body as StripeEvent;
@@ -74,16 +76,22 @@ export async function webhookRoutes(app: FastifyInstance, ctx: AppContext) {
       })
       .onConflictDoNothing()
       .returning({ id: paymentEvents.id });
-    if (!inserted.length) return reply.send({ received: true, duplicate: true }); // AC-3.3
+    if (!inserted.length) {
+      recordWebhook('stripe', 'duplicate');
+      return reply.send({ received: true, duplicate: true }); // AC-3.3
+    }
     const event = STRIPE_EVENTS[evt.type];
     if (orderId && event) await applyEvent(ctx, orderId, { type: event });
+    recordWebhook('stripe', 'processed');
     return reply.send({ received: true });
   });
 
   app.post('/webhooks/telegram', async (req, reply) => {
     const secret = req.headers['x-telegram-bot-api-secret-token'];
-    if (typeof secret !== 'string' || !safeEqual(secret, ctx.cfg.TELEGRAM_WEBHOOK_SECRET))
+    if (typeof secret !== 'string' || !safeEqual(secret, ctx.cfg.TELEGRAM_WEBHOOK_SECRET)) {
+      recordWebhook('telegram', 'invalid_sig');
       throw unauthorized();
+    }
     const u = req.body as TgUpdate;
     if (u.message?.text?.startsWith('/start') && u.message.from) {
       // Link the seller's chat so order notifications can reach them.
@@ -97,6 +105,7 @@ export async function webhookRoutes(app: FastifyInstance, ctx: AppContext) {
       );
     }
     if (u.callback_query) await handleCallback(ctx, u.callback_query);
+    recordWebhook('telegram', 'processed');
     return reply.send({ ok: true });
   });
 }

@@ -1,7 +1,16 @@
 import cors from '@fastify/cors';
 import Fastify, { type FastifyInstance } from 'fastify';
-import { trace } from '@opentelemetry/api';
+import { context, trace } from '@opentelemetry/api';
 import type { AppContext } from './context.js';
+import {
+  currentTraceMeta,
+  extractContextFromCarrier,
+  formatTraceparent,
+  newSpanContext,
+  parseTraceparent,
+  recordHttpRequest,
+  trackActiveHttp,
+} from './lib/metrics.js';
 import { ProblemError } from './lib/problem.js';
 import { authRoutes } from './routes/auth.js';
 import { uploadRoutes } from './routes/uploads.js';
@@ -12,12 +21,34 @@ import { webhookRoutes } from './routes/webhooks.js';
 declare module 'fastify' {
   interface FastifyRequest {
     rawBody?: string;
+    otelStartMs?: number;
+    traceMeta?: { traceId: string; spanId: string; traceparent: string };
   }
 }
 
-function traceId(): string | undefined {
-  const span = trace.getActiveSpan();
-  return span?.spanContext().traceId;
+const PROBE_ROUTES = new Set(['/healthz', '/readyz']);
+
+function activeTraceId(): string | undefined {
+  return currentTraceMeta().trace_id;
+}
+
+function resolveTraceMeta(headerVal: string | string[] | undefined) {
+  const active = trace.getActiveSpan()?.spanContext();
+  if (active && !/^0+$/.test(active.traceId)) {
+    return {
+      traceId: active.traceId,
+      spanId: active.spanId,
+      traceparent: formatTraceparent(active),
+    };
+  }
+  const raw = Array.isArray(headerVal) ? headerVal[0] : headerVal;
+  const incoming = parseTraceparent(raw);
+  const sc = incoming ? newSpanContext(incoming.traceId) : newSpanContext();
+  return {
+    traceId: sc.traceId,
+    spanId: sc.spanId,
+    traceparent: formatTraceparent(sc),
+  };
 }
 
 export async function buildApp(ctx: AppContext, opts: { logger?: boolean } = {}): Promise<FastifyInstance> {
@@ -25,6 +56,7 @@ export async function buildApp(ctx: AppContext, opts: { logger?: boolean } = {})
     logger: opts.logger
       ? {
           level: ctx.cfg.LOG_LEVEL,
+          base: { service: 'silteme-api' },
           // Structured JSON logs; never log PII or secrets (AGENTS.md).
           redact: {
             paths: [
@@ -33,10 +65,14 @@ export async function buildApp(ctx: AppContext, opts: { logger?: boolean } = {})
               'req.headers["stripe-signature"]',
               'req.headers["x-telegram-bot-api-secret-token"]',
               'req.query.token',
+              'buyer.phone',
+              'buyer.email',
+              'phone',
+              'email',
             ],
             censor: '[redacted]',
           },
-          mixin: () => ({ trace_id: traceId() }),
+          mixin: () => currentTraceMeta(),
         }
       : false,
     bodyLimit: 256 * 1024,
@@ -68,8 +104,19 @@ export async function buildApp(ctx: AppContext, opts: { logger?: boolean } = {})
   await app.register(cors, {
     origin: [ctx.cfg.APP_URL, ...ctx.cfg.CORS_EXTRA_ORIGINS.split(',').filter(Boolean)],
     methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key', 'traceparent', 'tracestate'],
+    exposedHeaders: ['traceparent', 'traceparent-id'],
     maxAge: 600,
+  });
+
+  app.addHook('onRequest', (req, _reply, done) => {
+    req.otelStartMs = performance.now();
+    trackActiveHttp(1);
+    const meta = resolveTraceMeta(req.headers.traceparent);
+    req.traceMeta = meta;
+    req.log = req.log.child({ trace_id: meta.traceId, span_id: meta.spanId });
+    const carrier = { traceparent: meta.traceparent };
+    context.with(extractContextFromCarrier(carrier), () => done());
   });
 
   app.setErrorHandler((error, req, reply) => {
@@ -83,7 +130,7 @@ export async function buildApp(ctx: AppContext, opts: { logger?: boolean } = {})
       status,
       detail: isProblem ? err.detail : undefined,
       errors: isProblem ? err.errors : undefined,
-      trace_id: traceId(),
+      trace_id: req.traceMeta?.traceId ?? activeTraceId(),
       ...(isProblem ? err.extra : {}),
     };
     void reply.status(status).type('application/problem+json').send(body);
@@ -95,10 +142,20 @@ export async function buildApp(ctx: AppContext, opts: { logger?: boolean } = {})
       .send({ type: 'about:blank', title: 'Not Found', status: 404 });
   });
 
-  app.addHook('onSend', async (_req, reply) => {
+  app.addHook('onSend', async (req, reply) => {
     reply.header('X-Content-Type-Options', 'nosniff');
-    const t = traceId();
+    const meta = req.traceMeta;
+    const t = meta?.traceId ?? activeTraceId();
     if (t) reply.header('traceparent-id', t);
+    if (meta?.traceparent) reply.header('traceparent', meta.traceparent);
+  });
+
+  app.addHook('onResponse', async (req, reply) => {
+    trackActiveHttp(-1);
+    const route = req.routeOptions?.url ?? 'unmatched';
+    if (PROBE_ROUTES.has(route)) return;
+    const durationMs = req.otelStartMs !== undefined ? performance.now() - req.otelStartMs : 0;
+    recordHttpRequest(req.method, route, reply.statusCode, durationMs);
   });
 
   // Probes: liveness is process-only; readiness checks the DB (never a load-test target).

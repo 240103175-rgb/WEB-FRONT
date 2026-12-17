@@ -40,6 +40,7 @@ export default tseslint.config(
       'scripts/**/*.mjs',
       'orchestrator/**/*.mjs',
       'orchestrator/src/cli.ts',
+      'orchestrator/src/oncall/cli.ts',
     ],
     rules: { 'no-console': 'off' },
   },
