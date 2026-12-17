@@ -40,12 +40,14 @@ export async function createRuntime(
     pii: new Pii(cfg.PII_ENC_KEY),
     async revalidateWeb(handle) {
       if (!cfg.WEB_REVALIDATE_URL) return;
-      await fetch(cfg.WEB_REVALIDATE_URL, {
+      const res = await fetch(cfg.WEB_REVALIDATE_URL, {
         method: 'POST',
         signal: AbortSignal.timeout(2000),
         headers: { 'Content-Type': 'application/json', 'x-revalidate-secret': cfg.WEB_REVALIDATE_SECRET },
         body: JSON.stringify({ tag: `page:${handle}` }),
       });
+      // A 401 (secret mismatch) or 5xx must count as a failure, not silently succeed.
+      if (!res.ok) throw new Error(`web revalidate returned ${res.status}`);
     },
   };
   return {

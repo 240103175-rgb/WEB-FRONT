@@ -19,6 +19,7 @@ permissions:
 jobs:
   guard:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Prod deploys only from main
         run: test "${{ github.ref }}" = "refs/heads/main"

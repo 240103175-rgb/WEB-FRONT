@@ -60,12 +60,3 @@ export function createPolicy(name: string, opts: PolicyOptions = {}): Resilient 
     isOpen: () => breaker.state === CircuitState.Open,
   };
 }
-
-export class UpstreamUnavailable extends Error {
-  constructor(
-    public readonly upstream: string,
-    cause?: unknown,
-  ) {
-    super(`${upstream} unavailable`, { cause });
-  }
-}

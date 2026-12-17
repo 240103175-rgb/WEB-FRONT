@@ -1,11 +1,25 @@
 {
   "$schema": "https://unpkg.com/knip@5/schema.json",
+  "ignoreExportsUsedInFile": true,
   "workspaces": {
+    ".": {
+      "entry": [".agents/skills/*/scripts/*.mjs", "load-testing/*.{js,mjs}", "presentation/build-pdf.mjs"],
+      "project": [".agents/skills/*/scripts/*.mjs", "load-testing/**/*.{js,mjs}", "presentation/*.mjs"],
+      "ignoreDependencies": ["k6", "yaml"]
+    },
     "apps/api": {
-      "entry": ["src/server.ts", "src/scripts/*.ts", "test/**/*.ts", "evals/**/run.ts"],
+      "entry": ["src/scripts/*.ts", "test/**/*.ts", "evals/**/run.ts"],
       "project": ["src/**/*.ts"]
     },
-    "apps/worker": { "entry": ["src/main.ts"], "project": ["src/**/*.ts"] },
-    "packages/api-client": { "entry": ["src/index.ts"] }
+    "apps/worker": {
+      "project": ["src/**/*.ts"]
+    },
+    "orchestrator": {
+      "entry": ["test/**/*.ts"],
+      "project": ["src/**/*.ts"]
+    },
+    "packages/api-client": {
+      "ignore": ["src/schema.ts"]
+    }
   }
 }

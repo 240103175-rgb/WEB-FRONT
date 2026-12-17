@@ -164,7 +164,7 @@ export class LocalGitReader implements GitReader {
 export class GeminiTriageModel implements TriageModel {
   constructor(
     private readonly apiKey: string,
-    private readonly model = 'gemini-2.0-flash',
+    private readonly model = 'gemini-3.1-flash-lite',
   ) {}
 
   async triage(packet: EvidencePacket, baseline: TriageReport): Promise<TriageReport> {
