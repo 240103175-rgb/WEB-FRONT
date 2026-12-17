@@ -8,6 +8,7 @@ import { runVisitor } from './personas/visitor.js';
 const cfg = loadSuiteConfig({ ...__ENV, TIER: '1K', RAMP: '5s', HOLD: '15s', COOLDOWN: '5s' });
 
 export const options = {
+  ...(__ENV.HOSTS_JSON ? { hosts: JSON.parse(__ENV.HOSTS_JSON) } : {}),
   vus: 2,
   iterations: 6,
   thresholds: {

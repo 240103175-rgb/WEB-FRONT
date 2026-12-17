@@ -1,0 +1,78 @@
+# 2-node cluster under LOAD_PROFILE=full (21:10-21:25 +05). HPA wanted more API pods than fit.
+491:ip-10-40-16-39.eu-central-1.compute.internal   1634m   84%   2873Mi   40%   
+492:ip-10-40-63-42.eu-central-1.compute.internal   1388m   71%   3959Mi   55%   
+494:silteme-api cpu: 307%/65%, memory: 52%/80% 2
+504:ip-10-40-16-39.eu-central-1.compute.internal   1632m   84%   2877Mi   40%   
+505:ip-10-40-63-42.eu-central-1.compute.internal   1490m   77%   3949Mi   55%   
+507:silteme-api cpu: 310%/65%, memory: 57%/80% 2
+517:ip-10-40-16-39.eu-central-1.compute.internal   1700m   88%   3061Mi   43%   
+518:ip-10-40-63-42.eu-central-1.compute.internal   1252m   64%   3519Mi   49%   
+520:silteme-api cpu: 313%/65%, memory: 57%/80% 2
+530:ip-10-40-16-39.eu-central-1.compute.internal   1847m   95%   3019Mi   42%   
+531:ip-10-40-63-42.eu-central-1.compute.internal   1261m   65%   3506Mi   49%   
+533:silteme-api cpu: 91%/65%, memory: 46%/80% 2
+544:ip-10-40-16-39.eu-central-1.compute.internal   776m   40%   2395Mi   33%   
+545:ip-10-40-63-42.eu-central-1.compute.internal   856m   44%   3457Mi   48%   
+547:silteme-api cpu: 1%/65%, memory: 34%/80% 2
+558:ip-10-40-16-39.eu-central-1.compute.internal   138m   7%    2376Mi   33%   
+559:ip-10-40-63-42.eu-central-1.compute.internal   105m   5%    3428Mi   48%   
+561:silteme-api cpu: 1%/65%, memory: 33%/80% 2
+572:ip-10-40-16-39.eu-central-1.compute.internal   98m    5%    2371Mi   33%   
+573:ip-10-40-63-42.eu-central-1.compute.internal   100m   5%    3432Mi   48%   
+575:silteme-api cpu: 0%/65%, memory: 33%/80% 2
+586:ip-10-40-16-39.eu-central-1.compute.internal   110m   5%    2270Mi   31%   
+587:ip-10-40-63-42.eu-central-1.compute.internal   97m    5%    3419Mi   48%   
+589:silteme-api cpu: 0%/65%, memory: 33%/80% 2
+600:ip-10-40-16-39.eu-central-1.compute.internal   109m   5%    2273Mi   32%   
+601:ip-10-40-63-42.eu-central-1.compute.internal   98m    5%    3426Mi   48%   
+611:ip-10-40-16-39.eu-central-1.compute.internal   93m   4%    2271Mi   31%   
+612:ip-10-40-63-42.eu-central-1.compute.internal   94m   4%    3424Mi   48%   
+614:silteme-api cpu: 0%/65%, memory: 33%/80% 2
+618:silteme-api cpu: 0%/65%, memory: 33%/80% 2
+629:ip-10-40-16-39.eu-central-1.compute.internal   96m   4%    2221Mi   31%   
+630:ip-10-40-63-42.eu-central-1.compute.internal   84m   4%    3421Mi   48%   
+632:silteme-api cpu: 0%/65%, memory: 33%/80% 2
+643:ip-10-40-16-39.eu-central-1.compute.internal   94m    4%    2221Mi   31%   
+644:ip-10-40-63-42.eu-central-1.compute.internal   110m   5%    3429Mi   48%   
+654:ip-10-40-16-39.eu-central-1.compute.internal   96m    4%    2223Mi   31%   
+655:ip-10-40-63-42.eu-central-1.compute.internal   102m   5%    3423Mi   48%   
+657:silteme-api cpu: 1%/65%, memory: 33%/80% 2
+668:ip-10-40-16-39.eu-central-1.compute.internal   100m   5%    2224Mi   31%   
+669:ip-10-40-63-42.eu-central-1.compute.internal   95m    4%    3428Mi   48%   
+671:silteme-api cpu: 0%/65%, memory: 33%/80% 2
+682:ip-10-40-16-39.eu-central-1.compute.internal   96m   4%    2238Mi   31%   
+683:ip-10-40-63-42.eu-central-1.compute.internal   85m   4%    3426Mi   48%   
+685:silteme-api cpu: 0%/65%, memory: 33%/80% 2
+696:ip-10-40-16-39.eu-central-1.compute.internal   124m   6%    2231Mi   31%   
+697:ip-10-40-63-42.eu-central-1.compute.internal   106m   5%    3425Mi   48%   
+699:silteme-api cpu: 0%/65%, memory: 33%/80% 2
+710:ip-10-40-16-39.eu-central-1.compute.internal   95m    4%    2232Mi   31%   
+711:ip-10-40-63-42.eu-central-1.compute.internal   102m   5%    3427Mi   48%   
+713:silteme-api cpu: 0%/65%, memory: 33%/80% 2
+724:ip-10-40-16-39.eu-central-1.compute.internal    88m         4%          2233Mi      31%         
+725:ip-10-40-63-42.eu-central-1.compute.internal    112m        5%          3423Mi      48%         
+726:ip-10-40-82-189.eu-central-1.compute.internal   <unknown>   <unknown>   <unknown>   <unknown>   
+727:ip-10-40-88-179.eu-central-1.compute.internal   <unknown>   <unknown>   <unknown>   <unknown>   
+729:silteme-api cpu: 0%/65%, memory: 33%/80% 2
+740:ip-10-40-16-39.eu-central-1.compute.internal    96m         4%          2232Mi      31%         
+741:ip-10-40-63-42.eu-central-1.compute.internal    107m        5%          3433Mi      48%         
+742:ip-10-40-82-189.eu-central-1.compute.internal   <unknown>   <unknown>   <unknown>   <unknown>   
+743:ip-10-40-88-179.eu-central-1.compute.internal   <unknown>   <unknown>   <unknown>   <unknown>   
+745:silteme-api cpu: 0%/65%, memory: 33%/80% 2
+
+# kubectl get events (FailedScheduling)
+21m         Normal    SuccessfulRescale   horizontalpodautoscaler/silteme-api                 New size: 4; reason: cpu resource utilization (percentage of request) above target
+20m         Normal    SuccessfulRescale   horizontalpodautoscaler/silteme-api                 New size: 8; reason: cpu resource utilization (percentage of request) above target
+18m         Normal    SuccessfulRescale   horizontalpodautoscaler/silteme-api                 New size: 11; reason: cpu resource utilization (percentage of request) above target
+16m         Normal    SuccessfulRescale   horizontalpodautoscaler/silteme-worker              New size: 2; reason: cpu resource utilization (percentage of request) above target
+13m         Warning   FailedScheduling    pod/silteme-worker-6d6dcbd9f4-5dhm6                 0/2 nodes are available: 2 Insufficient cpu. preemption: 0/2 nodes are available: 2 No preemption victims found for incoming pod.
+5m36s       Warning   FailedScheduling    pod/silteme-api-64fb98c867-jlltr                    0/2 nodes are available: 2 Insufficient cpu. preemption: 0/2 nodes are available: 2 No preemption victims found for incoming pod.
+5m36s       Warning   FailedScheduling    pod/silteme-api-64fb98c867-jrdzw                    0/2 nodes are available: 2 Insufficient cpu. preemption: 0/2 nodes are available: 2 No preemption victims found for incoming pod.
+5m36s       Warning   FailedScheduling    pod/silteme-api-64fb98c867-ffwt5                    0/2 nodes are available: 2 Insufficient cpu. preemption: 0/2 nodes are available: 2 No preemption victims found for incoming pod.
+5m36s       Warning   FailedScheduling    pod/silteme-api-64fb98c867-c8n7t                    0/2 nodes are available: 2 Insufficient cpu. preemption: 0/2 nodes are available: 2 No preemption victims found for incoming pod.
+5m36s       Warning   FailedScheduling    pod/silteme-api-64fb98c867-9kvvd                    0/2 nodes are available: 2 Insufficient cpu. preemption: 0/2 nodes are available: 2 No preemption victims found for incoming pod.
+5m36s       Warning   FailedScheduling    pod/silteme-api-64fb98c867-8tljx                    0/2 nodes are available: 2 Insufficient cpu. preemption: 0/2 nodes are available: 2 No preemption victims found for incoming pod.
+5m36s       Warning   FailedScheduling    pod/silteme-api-64fb98c867-k4dn9                    0/2 nodes are available: 2 Insufficient cpu. preemption: 0/2 nodes are available: 2 No preemption victims found for incoming pod.
+5m36s       Warning   FailedScheduling    pod/silteme-api-64fb98c867-gbhcf                    0/2 nodes are available: 2 Insufficient cpu. preemption: 0/2 nodes are available: 2 No preemption victims found for incoming pod.
+5m36s       Warning   FailedScheduling    pod/silteme-api-64fb98c867-hsjdt                    0/2 nodes are available: 2 Insufficient cpu. preemption: 0/2 nodes are available: 2 No preemption victims found for incoming pod.
+5m26s       Normal    SuccessfulRescale   horizontalpodautoscaler/silteme-api                 New size: 2; reason: All metrics below target

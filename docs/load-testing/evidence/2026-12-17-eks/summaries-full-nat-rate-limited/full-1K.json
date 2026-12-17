@@ -1,0 +1,440 @@
+{
+    "root_group": {
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "visitor:public_page": {
+                "name": "visitor:public_page",
+                "path": "::visitor:public_page",
+                "id": "b358846fd83c9bc9d9c60f659ddcbfcb",
+                "groups": {},
+                "checks": {
+                        "public page 200": {
+                            "name": "public page 200",
+                            "path": "::visitor:public_page::public page 200",
+                            "id": "711f496d0e2bbd1c2f6b3e81d1b48a88",
+                            "passes": 826,
+                            "fails": 17
+                        }
+                    }
+            },
+            "visitor:beacons": {
+                "path": "::visitor:beacons",
+                "id": "45a3a26316a529ea79b9314309c906d3",
+                "groups": {},
+                "checks": {
+                        "view beacon 202": {
+                            "id": "67c7f7a6d4cbfec960a8bafcab823c99",
+                            "passes": 796,
+                            "fails": 30,
+                            "name": "view beacon 202",
+                            "path": "::visitor:beacons::view beacon 202"
+                        }
+                    },
+                "name": "visitor:beacons"
+            },
+            "creator:dashboard_read": {
+                "path": "::creator:dashboard_read",
+                "id": "d3549d25f3798fc98ee32d3b49c4bd6e",
+                "groups": {},
+                "checks": {
+                        "me/page 200": {
+                            "name": "me/page 200",
+                            "path": "::creator:dashboard_read::me/page 200",
+                            "id": "cd667b245f99fd8a8a78b26168d2012e",
+                            "passes": 380,
+                            "fails": 4
+                        },
+                        "me/links 200": {
+                            "id": "787e20ab4408923db5394e482b4dc31a",
+                            "passes": 344,
+                            "fails": 40,
+                            "name": "me/links 200",
+                            "path": "::creator:dashboard_read::me/links 200"
+                        }
+                    },
+                "name": "creator:dashboard_read"
+            },
+            "power:analytics_ranges": {
+                "name": "power:analytics_ranges",
+                "path": "::power:analytics_ranges",
+                "id": "bca954244f073f782f18e91f1fb76b18",
+                "groups": {},
+                "checks": {
+                        "analytics 7d 200": {
+                            "fails": 0,
+                            "name": "analytics 7d 200",
+                            "path": "::power:analytics_ranges::analytics 7d 200",
+                            "id": "5f5ba0337a2440dffedd3d8f84c6f9da",
+                            "passes": 160
+                        },
+                        "analytics 30d 200": {
+                            "name": "analytics 30d 200",
+                            "path": "::power:analytics_ranges::analytics 30d 200",
+                            "id": "d73eef755dac660bb4a5f0be62309084",
+                            "passes": 160,
+                            "fails": 0
+                        },
+                        "analytics 90d 200": {
+                            "fails": 0,
+                            "name": "analytics 90d 200",
+                            "path": "::power:analytics_ranges::analytics 90d 200",
+                            "id": "c071ca387434d25a2dbb9d39385a108b",
+                            "passes": 160
+                        }
+                    }
+            },
+            "async:stripe_webhook": {
+                "name": "async:stripe_webhook",
+                "path": "::async:stripe_webhook",
+                "id": "17ccf7f173bf5b3376bd222ece1e64c0",
+                "groups": {},
+                "checks": {
+                        "stripe webhook 200": {
+                            "name": "stripe webhook 200",
+                            "path": "::async:stripe_webhook::stripe webhook 200",
+                            "id": "9592e10b6a45272cac113f35a850fc56",
+                            "passes": 84,
+                            "fails": 1
+                        },
+                        "stripe duplicate deduped": {
+                            "name": "stripe duplicate deduped",
+                            "path": "::async:stripe_webhook::stripe duplicate deduped",
+                            "id": "fe6f5272eeee2a676d5dd105e693c14c",
+                            "passes": 19,
+                            "fails": 3
+                        }
+                    }
+            },
+            "creator:mutate_link": {
+                "groups": {},
+                "checks": {
+                        "link created 201": {
+                            "name": "link created 201",
+                            "path": "::creator:mutate_link::link created 201",
+                            "id": "1302d66346371921c0798d90f29c0a2e",
+                            "passes": 365,
+                            "fails": 19
+                        },
+                        "link deleted 204": {
+                            "name": "link deleted 204",
+                            "path": "::creator:mutate_link::link deleted 204",
+                            "id": "1f3c00fb976d420f4a845a2e4919ae7d",
+                            "passes": 338,
+                            "fails": 27
+                        }
+                    },
+                "name": "creator:mutate_link",
+                "path": "::creator:mutate_link",
+                "id": "3282285702dcdcf1b41b187fe4716cf5"
+            },
+            "async:telegram_webhook": {
+                "name": "async:telegram_webhook",
+                "path": "::async:telegram_webhook",
+                "id": "ff4e229d5f52ca88b20ea7292185d213",
+                "groups": {},
+                "checks": {
+                        "telegram webhook 200": {
+                            "name": "telegram webhook 200",
+                            "path": "::async:telegram_webhook::telegram webhook 200",
+                            "id": "b3f4e0539e880e4865b141caa923ccc0",
+                            "passes": 78,
+                            "fails": 7
+                        }
+                    }
+            },
+            "async:lead_capture": {
+                "name": "async:lead_capture",
+                "path": "::async:lead_capture",
+                "id": "8a1feddff7eec1d2a7ec451f428ff458",
+                "groups": {},
+                "checks": {
+                        "lead captured 201 or 429": {
+                            "passes": 85,
+                            "fails": 0,
+                            "name": "lead captured 201 or 429",
+                            "path": "::async:lead_capture::lead captured 201 or 429",
+                            "id": "2cb56577f1606cf081b1e6a70657a23b"
+                        }
+                    }
+            },
+            "creator:analytics": {
+                "path": "::creator:analytics",
+                "id": "cc591efc1645e9061345d87f4f2816c0",
+                "groups": {},
+                "checks": {
+                        "analytics 200": {
+                            "name": "analytics 200",
+                            "path": "::creator:analytics::analytics 200",
+                            "id": "157c05bfb21d623434b111cc9434fa7a",
+                            "passes": 343,
+                            "fails": 41
+                        }
+                    },
+                "name": "creator:analytics"
+            },
+            "power:orders_pagination": {
+                "path": "::power:orders_pagination",
+                "id": "32e9f27c1f64eac32ab74d048b4d99f7",
+                "groups": {},
+                "checks": {
+                        "orders page 200": {
+                            "path": "::power:orders_pagination::orders page 200",
+                            "id": "6c6f58265023cd19316961a0683c591d",
+                            "passes": 480,
+                            "fails": 0,
+                            "name": "orders page 200"
+                        }
+                    },
+                "name": "power:orders_pagination"
+            },
+            "power:leads_list": {
+                "name": "power:leads_list",
+                "path": "::power:leads_list",
+                "id": "8299fcc95e0b29c8dce269e3f38340f7",
+                "groups": {},
+                "checks": {
+                        "leads 200": {
+                            "passes": 160,
+                            "fails": 0,
+                            "name": "leads 200",
+                            "path": "::power:leads_list::leads 200",
+                            "id": "e6c17b51981ecf4821e2ccaef99a345d"
+                        }
+                    }
+            },
+            "visitor:checkout": {
+                "name": "visitor:checkout",
+                "path": "::visitor:checkout",
+                "id": "22e696a84ac53ff75dabb1344debc747",
+                "groups": {},
+                "checks": {
+                        "checkout 201": {
+                            "id": "975921591cf672a17bddcd4c53b226f1",
+                            "passes": 112,
+                            "fails": 8,
+                            "name": "checkout 201",
+                            "path": "::visitor:checkout::checkout 201"
+                        },
+                        "order status 200": {
+                            "id": "f3076cf22de3a294c1e685688c12cc32",
+                            "passes": 112,
+                            "fails": 0,
+                            "name": "order status 200",
+                            "path": "::visitor:checkout::order status 200"
+                        }
+                    }
+            },
+            "visitor:slots": {
+                "checks": {
+                    "slots 200": {
+                        "name": "slots 200",
+                        "path": "::visitor:slots::slots 200",
+                        "id": "37054431e822c479c6c5f983f44e9761",
+                        "passes": 76,
+                        "fails": 6
+                    }
+                },
+                "name": "visitor:slots",
+                "path": "::visitor:slots",
+                "id": "d34dd9b67b28b51a6d056fff6e3c9fad",
+                "groups": {}
+            }
+        },
+        "checks": {},
+        "name": ""
+    },
+    "metrics": {
+        "iteration_duration": {
+            "med": 189.919166,
+            "p(90)": 270.38395310000004,
+            "p(95)": 281.57901340000006,
+            "p(99)": 338.7693761499998,
+            "max": 769.768134,
+            "avg": 193.62563520176624,
+            "min": 12.234099
+        },
+        "vus_max": {
+            "value": 12,
+            "min": 9,
+            "max": 12
+        },
+        "http_req_sending": {
+            "p(95)": 0.12381869999999999,
+            "p(99)": 0.1441888,
+            "max": 0.925743,
+            "avg": 0.07120778010471207,
+            "min": 0.020131,
+            "med": 0.0676735,
+            "p(90)": 0.10828560000000007
+        },
+        "silteme_public_page_duration": {
+            "med": 17.952963,
+            "p(90)": 25.710145800000003,
+            "p(95)": 28.3501487,
+            "p(99)": 40.07193808000004,
+            "max": 73.611426,
+            "avg": 19.328964358244363,
+            "min": 11.971611,
+            "thresholds": {
+                "p(95)<150": false
+            }
+        },
+        "data_received": {
+            "count": 10564002,
+            "rate": 117038.65750608464
+        },
+        "checks": {
+            "passes": 5078,
+            "fails": 203,
+            "value": 0.9615603105472449
+        },
+        "silteme_webhook_duration": {
+            "max": 32.838507,
+            "avg": 17.425278329411764,
+            "min": 10.358957,
+            "med": 16.8683,
+            "p(90)": 19.998128400000002,
+            "p(95)": 22.829841999999996,
+            "p(99)": 29.179463639999987
+        },
+        "http_req_duration": {
+            "med": 20.718631000000002,
+            "p(90)": 31.2996598,
+            "p(95)": 37.6409954,
+            "p(99)": 63.93851635000002,
+            "max": 429.556467,
+            "avg": 23.23036893177355,
+            "min": 8.678006,
+            "thresholds": {
+                "p(95)<300": false
+            }
+        },
+        "http_req_tls_handshaking": {
+            "max": 11.887228,
+            "avg": 0.01598220860602094,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0
+        },
+        "http_req_waiting": {
+            "p(90)": 31.1789902,
+            "p(95)": 37.5197978,
+            "p(99)": 63.736327000000074,
+            "max": 429.387447,
+            "avg": 23.07840762352751,
+            "min": 8.462478,
+            "med": 20.573096999999997
+        },
+        "http_req_blocked": {
+            "avg": 0.024779241492146487,
+            "min": 0.000156,
+            "med": 0.000338,
+            "p(90)": 0.000464,
+            "p(95)": 0.000524,
+            "p(99)": 0.000709,
+            "max": 24.260329
+        },
+        "http_reqs": {
+            "count": 6112,
+            "rate": 67.7148939083114
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(95)": 38.26491100000002,
+            "p(99)": 64.70118138000015,
+            "max": 429.556467,
+            "avg": 23.74041938015526,
+            "min": 9.72746,
+            "med": 21.047516,
+            "p(90)": 31.638722
+        },
+        "iterations": {
+            "count": 1472,
+            "rate": 16.308299056451958
+        },
+        "silteme_rate_limited_429": {
+            "count": 317,
+            "rate": 3.5120453810429826
+        },
+        "silteme_server_errors_5xx": {
+            "passes": 0,
+            "fails": 6112,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_receiving": {
+            "max": 21.383055,
+            "avg": 0.08075352814136108,
+            "min": 0.016086,
+            "med": 0.0543065,
+            "p(90)": 0.10473070000000002,
+            "p(95)": 0.14767865,
+            "p(99)": 0.4619177900000008
+        },
+        "http_req_failed": {
+            "passes": 317,
+            "fails": 5795,
+            "value": 0.051865183246073296
+        },
+        "silteme_checkout_duration": {
+            "avg": 50.999414125,
+            "min": 12.760458,
+            "med": 45.8626385,
+            "p(90)": 63.6982184,
+            "p(95)": 75.82106805,
+            "p(99)": 180.6295300200002,
+            "max": 274.30835,
+            "thresholds": {
+                "p(95)<800": false
+            }
+        },
+        "vus": {
+            "value": 0,
+            "min": 0,
+            "max": 6
+        },
+        "silteme_webhook_duplicates": {
+            "count": 19,
+            "rate": 0.21050114271235543
+        },
+        "dropped_iterations": {
+            "count": 3,
+            "rate": 0.03323702253352981
+        },
+        "silteme_analytics_duration": {
+            "med": 25.726602,
+            "p(90)": 34.0133133,
+            "p(95)": 40.168378600000004,
+            "p(99)": 107.22580619000004,
+            "max": 316.582423,
+            "avg": 28.727124459490742,
+            "min": 9.0204
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 4.159297,
+            "avg": 0.006357100458115182,
+            "min": 0
+        },
+        "group_duration": {
+            "max": 497.332603,
+            "avg": 38.0572499630122,
+            "min": 8.866709,
+            "med": 34.4407095,
+            "p(90)": 65.59889930000001,
+            "p(95)": 75.39257309999996,
+            "p(99)": 104.82154613999946
+        },
+        "data_sent": {
+            "count": 775749,
+            "rate": 8594.528997787738
+        }
+    }
+}

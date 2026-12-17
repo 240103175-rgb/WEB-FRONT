@@ -1,0 +1,3 @@
+=== Silteme Load Summary — Tier 75K (origin) ===
+Latency p95: 44.1ms (SLO 300ms) | Public page p95: 43.2ms (SLO 150ms)
+5xx error rate: 0.00% | 409 slot conflicts (expected): 0 | 429 rate-limited: 65
