@@ -53,7 +53,7 @@ spec:
             periodSeconds: 10
             failureThreshold: 3
           readinessProbe:
-            httpGet: { path: /readyz, port: http }   # checks the DB; pod leaves the Service if Postgres is unreachable
+            httpGet: { path: /readyz, port: http }   # process + DB ping for the write gate; stays 200 on a DB outage (#86), deep check: /healthz/db
             periodSeconds: 5
             failureThreshold: 2
           lifecycle:

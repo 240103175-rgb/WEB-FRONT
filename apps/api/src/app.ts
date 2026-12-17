@@ -28,7 +28,7 @@ declare module 'fastify' {
   }
 }
 
-const PROBE_ROUTES = new Set(['/healthz', '/readyz']);
+const PROBE_ROUTES = new Set(['/healthz', '/readyz', '/healthz/db']);
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 function activeTraceId(): string | undefined {
@@ -191,18 +191,25 @@ export async function buildApp(ctx: AppContext, opts: { logger?: boolean } = {})
     recordHttpRequest(req.method, route, reply.statusCode, durationMs);
   });
 
-  // Probes: liveness is process-only; readiness checks the DB (never a load-test target).
-  app.get('/healthz', async () => ({ ok: true }));
-  app.get('/readyz', async (_req, reply) => {
+  // Probes (never a load-test target). Liveness is process-only. #86: readiness must NOT fail on the
+  // shared DB — every replica loses it at once, the Service empties and cached public reads die too.
+  // Readiness still pings the DB to drive the write gate (writes fail fast with 503 + Retry-After);
+  // /healthz/db is the deep check for alerts and dashboards.
+  const pingDb = async () => {
     try {
       await withDeadline(ctx.database.query('SELECT 1'), 1000);
       dbGate.markUp();
-      return { ok: true };
+      return true;
     } catch {
       dbGate.markDown();
-      return reply.status(503).send({ ok: false });
+      return false;
     }
-  });
+  };
+  app.get('/healthz', async () => ({ ok: true }));
+  app.get('/readyz', async () => ({ ok: true, db: (await pingDb()) ? 'up' : 'down' }));
+  app.get('/healthz/db', async (_req, reply) =>
+    (await pingDb()) ? { ok: true } : reply.status(503).send({ ok: false }),
+  );
 
   await app.register(
     async (v1) => {

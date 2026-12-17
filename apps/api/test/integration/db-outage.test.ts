@@ -94,16 +94,23 @@ describe('API during a database outage', () => {
     expect(ok.statusCode).toBe(201);
   });
 
-  it('readyz answers 503 within ~1 s when the DB socket hangs; healthz stays 200', async () => {
+  it('#86: readyz stays 200 when the DB hangs (pods keep serving cached reads); /healthz/db reports 503', async () => {
+    const s = await sellerWithProduct(env);
     const restore = breakDb();
     const t = Date.now();
     const ready = await env.app.inject({ method: 'GET', url: '/readyz' });
     const ms = Date.now() - t;
+    const deep = await env.app.inject({ method: 'GET', url: '/healthz/db' });
     const live = await env.app.inject({ method: 'GET', url: '/healthz' });
+    const write = await env.app.inject(checkoutReq(s.productId, 'readyz-86-0001'));
     restore();
     await env.app.inject({ method: 'GET', url: '/readyz' }); // reopen the write gate for later tests
-    expect(ready.statusCode).toBe(503);
+    expect(ready.statusCode).toBe(200); // one shared DB outage must not empty the Service of every pod
+    expect(ready.json()).toMatchObject({ ok: true, db: 'down' });
     expect(ms).toBeLessThan(2000);
+    expect(deep.statusCode).toBe(503); // alerts / dashboards still see the outage
     expect(live.statusCode).toBe(200);
+    expect(write.statusCode).toBe(503); // writes still fail fast and retryable
+    expect(write.headers['retry-after']).toBe('2');
   });
 });
