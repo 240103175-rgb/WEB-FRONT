@@ -30,7 +30,7 @@ function gateway(): { ai: AiGateway; model: string } {
   if (mode === 'mock') return { ai: new MockGemini(), model: 'mock-gemini' };
   const key = process.env.GEMINI_API_KEY;
   if (!key || key === 'mock') throw new Error('live mode needs GEMINI_API_KEY');
-  const model = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
   return { ai: new LiveGemini(key, model), model };
 }
 

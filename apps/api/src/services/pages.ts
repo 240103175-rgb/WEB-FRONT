@@ -2,7 +2,7 @@
 import { and, asc, eq, isNull, sql } from 'drizzle-orm';
 import type { AppContext } from '../context.js';
 import { links, pages, products } from '../db/schema.js';
-import { recordCacheOutcome, withSpan } from '../lib/metrics.js';
+import { recordCacheOutcome, recordExternalCall, withSpan } from '../lib/metrics.js';
 
 type PageRow = typeof pages.$inferSelect;
 
@@ -110,5 +110,29 @@ export async function invalidatePage(ctx: AppContext, pageId: string): Promise<v
   if (!row) return;
   const h = row.handle.toLowerCase();
   await ctx.cache.del(vKey(h), pKey(h, row.version - 1));
-  void ctx.revalidateWeb(h).catch(() => undefined);
+  void revalidate(ctx, h);
+}
+
+/**
+ * Fire-and-forget ISR revalidation (invariant 4). The write has already committed and the
+ * Redis cache is dropped, so a failure only leaves the CDN copy stale until its s-maxage
+ * expires. It must still be visible: one structured log line and an error metric (E-1).
+ */
+async function revalidate(ctx: AppContext, handle: string): Promise<void> {
+  const started = performance.now();
+  try {
+    await ctx.revalidateWeb(handle);
+    recordExternalCall('web-revalidate', 'ok', performance.now() - started, false);
+  } catch (err) {
+    recordExternalCall('web-revalidate', 'error', performance.now() - started, false);
+    console.error(
+      JSON.stringify({
+        level: 'error',
+        event: 'isr_revalidate_failed',
+        handle,
+        tag: `page:${handle}`,
+        error: err instanceof Error ? err.message : String(err),
+      }),
+    );
+  }
 }

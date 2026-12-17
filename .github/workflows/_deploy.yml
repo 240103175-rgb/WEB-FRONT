@@ -21,6 +21,7 @@ jobs:
   build:
     name: build + push (${{ matrix.app }})
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     environment: ${{ inputs.environment }}
     if: vars.AWS_ROLE_ARN != ''
     strategy:
@@ -59,6 +60,7 @@ jobs:
   rollout:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     environment:
       name: ${{ inputs.environment }}
       url: ${{ inputs.base_url }}

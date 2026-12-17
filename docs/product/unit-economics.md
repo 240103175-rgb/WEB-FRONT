@@ -42,9 +42,11 @@ yet, so every **assumption** is marked and is to be replaced by fake-door, CusDe
   - At 1K: about 18 months, which is not viable without the cheaper infra in point 1.
 
 ## Risk found while costing
-`GEMINI_MODEL` defaults to `gemini-2.0-flash` (`apps/api/src/config.ts:23`). Current Gemini pricing lists the 3.x
-Flash and Flash-Lite families. Before any live AI run, set `GEMINI_MODEL` to a current Flash-Lite id and run
-`pnpm eval:ai --mode live`. The golden-set gate exists for exactly this model change.
+`GEMINI_MODEL` defaulted to `gemini-2.0-flash`. Google's
+[deprecations page](https://ai.google.dev/gemini-api/docs/deprecations) lists that model with a shutdown date of
+2026-06-01. **Fixed in #61:** the default is now `gemini-3.1-flash-lite` (GA), the model priced above. That applies to the API, the eval
+runner and the orchestrator. Before the first live AI run, run `pnpm eval:ai --mode live`. The golden-set gate exists for exactly this
+model change.
 
 ## Sources
 - FX: [National Bank of Kazakhstan, official rates](https://nationalbank.kz/en/exchangerates/ezhednevnye-oficialnye-rynochnye-kursy-valyut?date=26.11.2026) (USD 467.52, 2026-12-16)
