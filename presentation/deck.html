@@ -1,0 +1,1919 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, initial-scale=1.0" />
+    <title>Silteme — Final Project Defense</title>
+    <style>
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #f7f5f0;
+        --card: #ffffff;
+        --border: #e4dfd4;
+        --ink: #0f172a;
+        --muted: #475569;
+        --brand: #0e8a6e;
+        --brand-soft: #e6f5f0;
+        --amber: #b45309;
+        --amber-soft: #fef3c7;
+        --red: #b91c1c;
+        --red-soft: #fee2e2;
+        --navy: #0f172a;
+      }
+      body {
+        font-family:
+          'Inter',
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        background: #ddd;
+        color: var(--ink);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .slide {
+        width: 1280px;
+        height: 720px;
+        background: var(--bg);
+        position: relative;
+        overflow: hidden;
+        padding: 44px 56px 52px 56px;
+        display: flex;
+        flex-direction: column;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .slide.dark {
+        background: linear-gradient(135deg, #0b1220 0%, #111f2e 55%, #0c2e28 100%);
+        color: #f8fafc;
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 13px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: var(--brand-soft);
+        color: var(--brand);
+      }
+      .dark .pill {
+        background: rgba(14, 138, 110, 0.24);
+        color: #5eead4;
+        border: 1px solid rgba(94, 234, 212, 0.28);
+      }
+      .slide-num {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .dark .slide-num {
+        color: #94a3b8;
+      }
+      h1 {
+        font-size: 56px;
+        font-weight: 800;
+        line-height: 1.06;
+        letter-spacing: -0.03em;
+      }
+      h2 {
+        font-size: 31px;
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin-bottom: 8px;
+      }
+      .subtitle {
+        font-size: 16px;
+        color: var(--muted);
+        margin-bottom: 20px;
+        line-height: 1.4;
+      }
+      .dark .subtitle {
+        color: #cbd5e1;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        flex: 1;
+        min-height: 0;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        flex: 1;
+        min-height: 0;
+      }
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .grid-60-40 {
+        display: grid;
+        grid-template-columns: 1.35fr 1fr;
+        gap: 20px;
+        flex: 1;
+        min-height: 0;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .card.accent {
+        background: var(--brand-soft);
+        border-color: #b7e4d8;
+      }
+      .card.dark-card {
+        background: var(--navy);
+        color: #f8fafc;
+        border-color: #1e293b;
+      }
+      .card h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .card.dark-card h3 {
+        color: #5eead4;
+      }
+      .card p,
+      .card li {
+        font-size: 13.5px;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+      .card.dark-card p,
+      .card.dark-card li {
+        color: #cbd5e1;
+      }
+      ul {
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
+      }
+      th {
+        text-align: left;
+        padding: 8px 10px;
+        background: #f1ede4;
+        font-weight: 700;
+        color: var(--ink);
+        border-bottom: 1px solid var(--border);
+      }
+      td {
+        padding: 7px 10px;
+        border-bottom: 1px solid #eee9df;
+        color: #334155;
+        vertical-align: top;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .b-green {
+        background: var(--brand-soft);
+        color: var(--brand);
+      }
+      .b-amber {
+        background: var(--amber-soft);
+        color: var(--amber);
+      }
+      .b-red {
+        background: var(--red-soft);
+        color: var(--red);
+      }
+      .b-slate {
+        background: #e2e8f0;
+        color: #334155;
+      }
+      .kpi-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+      .kpi {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 16px;
+      }
+      .kpi .val {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--brand);
+        letter-spacing: -0.02em;
+      }
+      .kpi .lbl {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 2px;
+        font-weight: 600;
+      }
+      .mono {
+        font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+        font-size: 11.5px;
+      }
+      .codebox {
+        background: #0f172a;
+        color: #e2e8f0;
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11.5px;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        overflow: hidden;
+      }
+      .footer {
+        position: absolute;
+        bottom: 18px;
+        left: 56px;
+        right: 56px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 11.5px;
+        color: #64748b;
+        border-top: 1px solid var(--border);
+        padding-top: 8px;
+      }
+      .dark .footer {
+        border-top-color: rgba(255, 255, 255, 0.12);
+        color: #94a3b8;
+      }
+      .brand-mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 18px;
+      }
+      .brand-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: var(--brand);
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 18px;
+      }
+      .shot-wrap {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .shot-wrap img {
+        max-width: 100%;
+        max-height: 410px;
+        object-fit: contain;
+        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+      }
+      .shot-cap {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .cover-grid {
+        display: grid;
+        grid-template-columns: 1.35fr 0.9fr;
+        gap: 36px;
+        flex: 1;
+        align-items: center;
+      }
+      .cover-card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 18px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .cover-stat {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .cover-stat:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .cover-stat strong {
+        font-size: 22px;
+        color: #5eead4;
+      }
+      .cover-stat span {
+        font-size: 13px;
+        color: #cbd5e1;
+      }
+      svg text {
+        font-family:
+          'Inter',
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- SLIDE 1: COVER -->
+    <section class="slide dark">
+      <div class="topbar">
+        <div class="brand-mark">
+          <span class="brand-icon">S</span>
+          <span>Silteme</span>
+        </div>
+        <span class="pill">Track B #19 · Final Project Defense (7 min)</span>
+      </div>
+
+      <div class="cover-grid">
+        <div style="display: flex; flex-direction: column; gap: 20px">
+          <h1>One link in bio<br />that actually <span style="color: #5eead4">sells</span>.</h1>
+          <p class="subtitle" style="font-size: 19px; max-width: 660px; margin-bottom: 4px">
+            <strong>Silteme</strong> (<em>Сілтеме</em>) is a Kazakhstan-localized creator-commerce hub:
+            sub-150ms cached storefronts in <strong>KK / RU</strong>, ₸ pricing,
+            <strong>Kaspi-first</strong> checkout + Stripe fallback, and Telegram seller order workflows.
+          </p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px">
+            <span class="pill">1. Product (30%)</span>
+            <span class="pill">2. Architecture &amp; AI Pipeline (40%)</span>
+            <span class="pill">3. Kaspi Checkout Demo</span>
+            <span class="pill">4. OTel, On-Call &amp; Load (30%)</span>
+          </div>
+        </div>
+
+        <div class="cover-card">
+          <div
+            style="
+              font-size: 12px;
+              text-transform: uppercase;
+              letter-spacing: 0.08em;
+              color: #94a3b8;
+              font-weight: 700;
+            "
+          >
+            Verified Engineering Baseline
+          </div>
+          <div class="cover-stat">
+            <span>OpenAPI 3.1 Contract Coverage</span>
+            <strong>32 / 32 ops</strong>
+          </div>
+          <div class="cover-stat">
+            <span>Automated Tests Passing</span>
+            <strong>110+ tests</strong>
+          </div>
+          <div class="cover-stat">
+            <span>Vendored + Custom Agent Skills</span>
+            <strong>13 + 3</strong>
+          </div>
+          <div class="cover-stat">
+            <span>Load Suite Scale (Little's Law)</span>
+            <strong>1K → 100K</strong>
+          </div>
+          <div class="cover-stat">
+            <span>Alert → AI On-Call SLA</span>
+            <strong>&lt; 2 min</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Repository: github.com/Kulynym/WEB-FRONT</span>
+        <span>Silteme · Creator-Commerce Hub for Kazakhstan · Dec 2026</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PART 1 — PROBLEM & ICP -->
+    <section class="slide">
+      <div class="topbar">
+        <span class="pill">Part 1 · Product (30%)</span>
+        <span class="slide-num">02 / 12</span>
+      </div>
+      <h2>The Problem: KZ Instagram Sellers Run Stores Inside DMs</h2>
+      <p class="subtitle">
+        Micro-sellers in Kazakhstan lose orders to repetitive chat replies and manual Kaspi screenshot
+        reconciliation.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Four Testable Product Hypotheses (PRD §1)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 48px">ID</th>
+                <th>Friction</th>
+                <th>Observable Pain</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>H1</strong></td>
+                <td>DM Overload</td>
+                <td>Dozens of daily <em>"қанша тұрады? / цена?"</em> messages; dropped leads.</td>
+              </tr>
+              <tr>
+                <td><strong>H2</strong></td>
+                <td>Kaspi Matching</td>
+                <td>Manual phone transfers + screenshot matching cause fulfillment errors.</td>
+              </tr>
+              <tr>
+                <td><strong>H3</strong></td>
+                <td>Global Tool Gap</td>
+                <td>Taplink/Linktree/Stan lack native KK UI, ₸, Kaspi QR/Gold, and Telegram orders.</td>
+              </tr>
+              <tr>
+                <td><strong>H4</strong></td>
+                <td>Blind Traffic</td>
+                <td>No UTM attribution from Reels/Stories to actual paid orders.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <div class="card accent">
+            <h3>Target Customers (ICP)</h3>
+            <ul>
+              <li>
+                <strong>Primary:</strong> KZ Instagram micro-sellers (handmade, cosmetics, bakeries, apparel)
+                — <strong>1K–50K followers</strong>, 5–100 orders/mo via DM + Kaspi.
+              </li>
+              <li>
+                <strong>Secondary:</strong> Independent experts, tutors &amp; bloggers selling
+                <strong>PDF guides</strong> and
+                <strong>paid consultations</strong> (<code>Asia/Almaty</code>).
+              </li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Upfront Kill / Pivot Discipline</h3>
+            <ul>
+              <li>
+                &lt; 6 / 15 Mom Test interviews cite concrete H1/H2 pain → <strong>pivot ICP</strong> to
+                experts.
+              </li>
+              <li>
+                0 real commitments (pilot / intro / deposit) after 15 interviews →
+                <strong>pivot wedge</strong>.
+              </li>
+              <li>
+                0 ₸ spent &amp; &lt; 1h/wk pain on Taplink + Kaspi → <strong>cut checkout</strong>, keep page
+                + UTM.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Source: docs/specs/PRD.md · docs/product/cusdev-script.md</span>
+        <span>Silteme Defense Deck</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: PART 1 — POSITIONING, PRICING & HONEST VALIDATION -->
+    <section class="slide">
+      <div class="topbar">
+        <span class="pill">Part 1 · Product (30%)</span>
+        <span class="slide-num">03 / 12</span>
+      </div>
+      <h2>KZ Wedge, Pricing Model &amp; Honest Validation Status</h2>
+      <p class="subtitle">
+        Localized commerce workflows beat generic wrappers; validation assets are built and ready for live
+        seller outreach.
+      </p>
+
+      <div class="grid-60-40">
+        <div class="card">
+          <h3>Competitive Teardown &amp; Anti-Wrapper Proof</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Taplink</th>
+                <th>Linktree</th>
+                <th>Stan Store</th>
+                <th style="background: #d1fae5; color: #065f46">Silteme</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pricing</strong></td>
+                <td>USD / RUB</td>
+                <td>USD</td>
+                <td>$29–$99/mo</td>
+                <td><strong>0 / 2 490 / 6 990 ₸</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Kazakh + RU UI</strong></td>
+                <td>RU only</td>
+                <td>EN-first</td>
+                <td>EN only</td>
+                <td><strong>Native KK + RU</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Kaspi Checkout</strong></td>
+                <td>Manual URL</td>
+                <td>No</td>
+                <td>No</td>
+                <td><strong>QR + Gold + TG confirm</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Telegram Orders</strong></td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+                <td><strong>Inline confirm &amp; ship</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Slot Booking</strong></td>
+                <td>Add-on</td>
+                <td>No</td>
+                <td>Yes (USD)</td>
+                <td><strong>DB unique-indexed</strong></td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin-top: 4px">
+            <strong>Why not a ChatGPT wrapper?</strong> An LLM writes bio copy, but cannot serve sub-150ms
+            cached pages, enforce idempotent Kaspi/Stripe state machines, prevent double-booked slots, issue
+            signed S3 PDFs, or attribute UTM clicks to revenue.
+          </p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <div class="card">
+            <h3>Pricing &amp; Growth Loop</h3>
+            <ul>
+              <li>
+                <strong>Free (0 ₸):</strong> 5 links, 3 products, viral <em>"Made with Silteme"</em> badge
+                (<code>?ref=@handle</code> → 1 free Pro month).
+              </li>
+              <li>
+                <strong>Pro (2 490 ₸/mo):</strong> Unlimited products, TG orders, attribution, no badge.
+              </li>
+              <li><strong>Business (6 990 ₸/mo):</strong> Booking, lead magnets, AI builder, exports.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-color: #fde68a; background: #fffbeb">
+            <h3>Validation Status (Zero Fabricated Data)</h3>
+            <ul>
+              <li>
+                <span class="badge b-green">Built</span> Fake-door Reserve-Pro page (<code>/@silteme</code>,
+                990 ₸) &amp; Mom Test script.
+              </li>
+              <li>
+                <span class="badge b-amber">Pending human field work</span> 15 Mom Test interviews (#3), 100
+                cold DMs &amp; 5-seller pilot (#6).
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Source: presentation/product-info.md · docs/product/validation-plan.md</span>
+        <span>Silteme Defense Deck</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: PART 2 — ARCHITECTURE & CACHING HOT PATH -->
+    <section class="slide">
+      <div class="topbar">
+        <span class="pill">Part 2 · Architecture &amp; AI Pipeline (40%)</span>
+        <span class="slide-num">04 / 12</span>
+      </div>
+      <h2>System Architecture &amp; 3-Layer Public Storefront Hot Path</h2>
+      <p class="subtitle">
+        Designed so Instagram Reels spikes hit edge/Redis cache (0 Postgres reads), while checkout &amp;
+        booking stay ACID-safe.
+      </p>
+
+      <div class="card" style="padding: 14px 18px; margin-bottom: 14px">
+        <svg viewBox="0 0 1130 235" width="100%" height="225">
+          <defs>
+            <marker
+              id="arr"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto-start-reverse"
+            >
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+            </marker>
+            <marker
+              id="arrG"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto-start-reverse"
+            >
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E8A6E" />
+            </marker>
+          </defs>
+          <!-- Edge -->
+          <rect x="8" y="34" width="130" height="68" rx="12" fill="#0F172A" />
+          <text x="73" y="62" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">
+            Buyer / Seller
+          </text>
+          <text x="73" y="82" text-anchor="middle" fill="#94A3B8" font-size="11">IG Bio / Dashboard</text>
+
+          <rect
+            x="172"
+            y="34"
+            width="150"
+            height="68"
+            rx="12"
+            fill="#E6F5F0"
+            stroke="#0E8A6E"
+            stroke-width="1.5"
+          />
+          <text x="247" y="61" text-anchor="middle" fill="#065F46" font-size="13" font-weight="700">
+            Cloudflare Edge
+          </text>
+          <text x="247" y="81" text-anchor="middle" fill="#0E8A6E" font-size="11">CDN s-maxage=60 · WAF</text>
+
+          <!-- K8s box -->
+          <rect
+            x="352"
+            y="8"
+            width="520"
+            height="218"
+            rx="16"
+            fill="#F8FAFC"
+            stroke="#CBD5E1"
+            stroke-dasharray="5 4"
+            stroke-width="1.5"
+          />
+          <text x="370" y="28" fill="#475569" font-size="11.5" font-weight="700">
+            Kubernetes (silteme-prod / dev) · NGINX Ingress (TLS + OTel traceparent)
+          </text>
+
+          <rect
+            x="370"
+            y="42"
+            width="142"
+            height="64"
+            rx="10"
+            fill="#fff"
+            stroke="#CBD5E1"
+            stroke-width="1.5"
+          />
+          <text x="441" y="68" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="700">
+            apps/web
+          </text>
+          <text x="441" y="86" text-anchor="middle" fill="#475569" font-size="11">
+            Next.js 15 ISR · KK/RU
+          </text>
+
+          <rect
+            x="546"
+            y="42"
+            width="148"
+            height="64"
+            rx="10"
+            fill="#fff"
+            stroke="#0E8A6E"
+            stroke-width="1.8"
+          />
+          <text x="620" y="68" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="700">
+            apps/api
+          </text>
+          <text x="620" y="86" text-anchor="middle" fill="#475569" font-size="11">
+            Fastify 5 · OpenAPI 3.1
+          </text>
+
+          <rect
+            x="726"
+            y="42"
+            width="130"
+            height="64"
+            rx="10"
+            fill="#fff"
+            stroke="#CBD5E1"
+            stroke-width="1.5"
+          />
+          <text x="791" y="68" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="700">
+            apps/worker
+          </text>
+          <text x="791" y="86" text-anchor="middle" fill="#475569" font-size="11">BullMQ · No HTTP</text>
+
+          <rect
+            x="370"
+            y="138"
+            width="142"
+            height="68"
+            rx="10"
+            fill="#FEF3C7"
+            stroke="#F59E0B"
+            stroke-width="1.4"
+          />
+          <text x="441" y="164" text-anchor="middle" fill="#92400E" font-size="12.5" font-weight="700">
+            OTel Collector
+          </text>
+          <text x="441" y="183" text-anchor="middle" fill="#B45309" font-size="10.5">
+            PII scrub · spanmetrics
+          </text>
+
+          <rect
+            x="546"
+            y="138"
+            width="148"
+            height="68"
+            rx="10"
+            fill="#EFF6FF"
+            stroke="#3B82F6"
+            stroke-width="1.4"
+          />
+          <text x="620" y="164" text-anchor="middle" fill="#1E3A8A" font-size="12.5" font-weight="700">
+            PgBouncer → PG 16
+          </text>
+          <text x="620" y="183" text-anchor="middle" fill="#1D4ED8" font-size="10.5">
+            ACID · UUIDv7 · tiyn
+          </text>
+
+          <rect
+            x="726"
+            y="138"
+            width="130"
+            height="68"
+            rx="10"
+            fill="#FEF2F2"
+            stroke="#EF4444"
+            stroke-width="1.4"
+          />
+          <text x="791" y="164" text-anchor="middle" fill="#991B1B" font-size="12.5" font-weight="700">
+            Redis
+          </text>
+          <text x="791" y="183" text-anchor="middle" fill="#B91C1C" font-size="10.5">
+            page:v{n} · Streams
+          </text>
+
+          <!-- Right column: External + LGTM -->
+          <rect
+            x="908"
+            y="34"
+            width="212"
+            height="80"
+            rx="12"
+            fill="#fff"
+            stroke="#CBD5E1"
+            stroke-width="1.5"
+          />
+          <text x="1014" y="58" text-anchor="middle" fill="#0F172A" font-size="12.5" font-weight="700">
+            External APIs (cockatiel)
+          </text>
+          <text x="1014" y="77" text-anchor="middle" fill="#475569" font-size="11">
+            Stripe · Telegram · Resend
+          </text>
+          <text x="1014" y="95" text-anchor="middle" fill="#475569" font-size="11">
+            Gemini AI · S3 Presigned
+          </text>
+
+          <rect x="908" y="136" width="212" height="80" rx="12" fill="#0F172A" />
+          <text x="1014" y="162" text-anchor="middle" fill="#5EEAD4" font-size="12.5" font-weight="700">
+            Grafana LGTM + AI On-Call
+          </text>
+          <text x="1014" y="181" text-anchor="middle" fill="#CBD5E1" font-size="11">
+            Prometheus · Loki · Tempo
+          </text>
+          <text x="1014" y="199" text-anchor="middle" fill="#94A3B8" font-size="10.5">
+            Alertmanager → Telegram &lt;2m
+          </text>
+
+          <!-- Arrows -->
+          <line x1="138" y1="68" x2="170" y2="68" stroke="#0E8A6E" stroke-width="2" marker-end="url(#arrG)" />
+          <line x1="322" y1="68" x2="368" y2="68" stroke="#0E8A6E" stroke-width="2" marker-end="url(#arrG)" />
+          <line
+            x1="512"
+            y1="74"
+            x2="544"
+            y2="74"
+            stroke="#475569"
+            stroke-width="1.8"
+            marker-end="url(#arr)"
+          />
+          <line
+            x1="620"
+            y1="106"
+            x2="620"
+            y2="136"
+            stroke="#475569"
+            stroke-width="1.8"
+            marker-end="url(#arr)"
+          />
+          <line
+            x1="694"
+            y1="90"
+            x2="734"
+            y2="136"
+            stroke="#475569"
+            stroke-width="1.8"
+            marker-end="url(#arr)"
+          />
+          <line
+            x1="791"
+            y1="138"
+            x2="791"
+            y2="108"
+            stroke="#475569"
+            stroke-width="1.8"
+            marker-end="url(#arr)"
+          />
+          <line
+            x1="856"
+            y1="74"
+            x2="906"
+            y2="74"
+            stroke="#475569"
+            stroke-width="1.8"
+            marker-end="url(#arr)"
+          />
+          <path
+            d="M 441 206 L 441 222 L 892 222 L 892 176 L 906 176"
+            fill="none"
+            stroke="#D97706"
+            stroke-width="1.6"
+            stroke-dasharray="4 3"
+            marker-end="url(#arr)"
+          />
+          <line
+            x1="560"
+            y1="106"
+            x2="480"
+            y2="136"
+            stroke="#D97706"
+            stroke-width="1.4"
+            stroke-dasharray="3 3"
+            marker-end="url(#arr)"
+          />
+        </svg>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Cache Invalidation (I4)</h3>
+          <p>
+            Every seller write atomically bumps <code>pages.version</code>, deletes
+            <code>page:{handle}:v{n-1}</code>, and calls Next.js <code>revalidateTag</code>. Public cache hits
+            touch <strong>0 Postgres rows</strong>.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Async Click Attribution</h3>
+          <p>
+            <code>navigator.sendBeacon</code> posts to <code>/events</code> (<code>202</code> in ms) → Redis
+            Stream <code>XADD clicks</code> → Worker flushes every 5s into <code>click_daily</code>
+            O(days) rollups.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Strict Folder Boundaries</h3>
+          <p>
+            <code>apps/web</code> never imports DB/secrets. <code>apps/worker</code> never serves HTTP.
+            <code>apps/api</code> never blocks requests on Telegram/Resend. Enforced in
+            <code>AGENTS.md</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Source: docs/specs/ARCHITECTURE.md · docs/adr/0001–0004</span>
+        <span>Silteme Defense Deck</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: PART 2 — SPEC-FIRST, INVARIANTS & RESILIENCE -->
+    <section class="slide">
+      <div class="topbar">
+        <span class="pill">Part 2 · Architecture &amp; AI Pipeline (40%)</span>
+        <span class="slide-num">05 / 12</span>
+      </div>
+      <h2>Spec-First Engineering, Invariants &amp; Resilience</h2>
+      <p class="subtitle">
+        Single source of truth in <code>openapi.yaml</code>, DB-enforced safety invariants, and 110+ automated
+        tests.
+      </p>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="val">32 / 32</div>
+          <div class="lbl">OpenAPI ops = API handlers (0 drift)</div>
+        </div>
+        <div class="kpi">
+          <div class="val">77</div>
+          <div class="lbl">API unit (32) + int (42) + contract (3)</div>
+        </div>
+        <div class="kpi">
+          <div class="val">39</div>
+          <div class="lbl">Orchestrator (23) + Web (10) + E2E (6)</div>
+        </div>
+        <div class="kpi">
+          <div class="val">≤ 15</div>
+          <div class="lbl">ESLint cyclomatic complexity ceiling</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>5 Tested Domain Invariants (AGENTS.md)</h3>
+          <ul>
+            <li>
+              <strong>I1 State Machine:</strong> <code>paid</code> only via verified Stripe webhook or
+              authenticated seller Kaspi confirm — never a buyer redirect.
+            </li>
+            <li>
+              <strong>I2 Idempotency:</strong> <code>Idempotency-Key</code> on checkout/leads/transitions +
+              unique <code>payment_events(provider, event_id)</code>.
+            </li>
+            <li>
+              <strong>I3 No Double-Booking:</strong> Postgres partial unique index
+              <code>bookings(product_id, slot_start) WHERE status &lt;&gt; 'cancelled'</code> → 1× 201, 1×
+              409.
+            </li>
+            <li><strong>I4 Zero-DB Cache Hit:</strong> Asserted in integration tests via query counter.</li>
+            <li>
+              <strong>I5 Security &amp; Money:</strong> Integer <strong>tiyn</strong> (never floats),
+              AES-256-GCM PII, signed S3 downloads for <code>paid</code> orders only, zero PII in logs.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>External API Resilience (<code>cockatiel</code>)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>API</th>
+                <th>Timeout</th>
+                <th>Retry</th>
+                <th>Breaker / Degradation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Stripe</strong></td>
+                <td>5 s</td>
+                <td>3× exp+jitter</td>
+                <td>Breaker open → hide card, <strong>Kaspi still works</strong> (AC-3.6)</td>
+              </tr>
+              <tr>
+                <td><strong>Telegram</strong></td>
+                <td>5 s</td>
+                <td>BullMQ 5×</td>
+                <td>Queued in Redis; orders visible in CRM</td>
+              </tr>
+              <tr>
+                <td><strong>Resend</strong></td>
+                <td>5 s</td>
+                <td>BullMQ 5×</td>
+                <td>Lead persisted; email retried async</td>
+              </tr>
+              <tr>
+                <td><strong>Gemini</strong></td>
+                <td>15 s</td>
+                <td>1×</td>
+                <td>503 Problem JSON → manual form fallback</td>
+              </tr>
+              <tr>
+                <td><strong>S3 / R2</strong></td>
+                <td>5 s</td>
+                <td>Presigned</td>
+                <td>MIME/size enforced; local mock if unset</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin-top: 2px">
+            <code>EXTERNAL_APIS_MODE=mock</code> swaps all gateways for deterministic fakes in CI &amp; load
+            tests.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Source: presentation/dev-info.md · apps/api/test/ · docs/specs/ACCEPTANCE.md</span>
+        <span>Silteme Defense Deck</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: PART 2 — AI DELIVERY PIPELINE & SKILLS -->
+    <section class="slide">
+      <div class="topbar">
+        <span class="pill">Part 2 · Architecture &amp; AI Pipeline (40%)</span>
+        <span class="slide-num">06 / 12</span>
+      </div>
+      <h2>Autonomous AI Delivery Pipeline &amp; Skills Ecosystem</h2>
+      <p class="subtitle">
+        Durable state-graph orchestrator with isolated git worktrees, hard token/$ budgets, and human
+        production gate.
+      </p>
+
+      <div class="card" style="padding: 14px 18px; margin-bottom: 14px">
+        <svg viewBox="0 0 1130 148" width="100%" height="138">
+          <defs>
+            <marker
+              id="a2"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto"
+            >
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E8A6E" />
+            </marker>
+            <marker
+              id="aRed"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto"
+            >
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626" />
+            </marker>
+          </defs>
+          <!-- Nodes -->
+          <rect
+            x="6"
+            y="22"
+            width="124"
+            height="62"
+            rx="10"
+            fill="#E6F5F0"
+            stroke="#0E8A6E"
+            stroke-width="1.5"
+          />
+          <text x="68" y="48" text-anchor="middle" fill="#065F46" font-size="12.5" font-weight="700">
+            1. Intake
+          </text>
+          <text x="68" y="66" text-anchor="middle" fill="#0E8A6E" font-size="10.5">Read-only gate</text>
+
+          <rect
+            x="158"
+            y="22"
+            width="120"
+            height="62"
+            rx="10"
+            fill="#fff"
+            stroke="#CBD5E1"
+            stroke-width="1.5"
+          />
+          <text x="218" y="48" text-anchor="middle" fill="#0F172A" font-size="12.5" font-weight="700">
+            2. PM
+          </text>
+          <text x="218" y="66" text-anchor="middle" fill="#475569" font-size="10.5">Issue + Spec</text>
+
+          <rect
+            x="306"
+            y="22"
+            width="128"
+            height="62"
+            rx="10"
+            fill="#E6F5F0"
+            stroke="#0E8A6E"
+            stroke-width="1.5"
+          />
+          <text x="370" y="48" text-anchor="middle" fill="#065F46" font-size="12.5" font-weight="700">
+            3. Eng Review
+          </text>
+          <text x="370" y="66" text-anchor="middle" fill="#0E8A6E" font-size="10.5">Read-only plan</text>
+
+          <rect x="462" y="22" width="134" height="62" rx="10" fill="#0F172A" />
+          <text x="529" y="48" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">
+            4. Dev Agent
+          </text>
+          <text x="529" y="66" text-anchor="middle" fill="#5EEAD4" font-size="10.5">git worktree · TDD</text>
+
+          <rect x="624" y="22" width="144" height="62" rx="10" fill="#0F172A" />
+          <text x="696" y="48" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">
+            5. QA + Red-Team
+          </text>
+          <text x="696" y="66" text-anchor="middle" fill="#5EEAD4" font-size="10.5">All gates + sec</text>
+
+          <rect
+            x="796"
+            y="22"
+            width="136"
+            height="62"
+            rx="10"
+            fill="#fff"
+            stroke="#CBD5E1"
+            stroke-width="1.5"
+          />
+          <text x="864" y="48" text-anchor="middle" fill="#0F172A" font-size="12.5" font-weight="700">
+            6. Deploy Dev
+          </text>
+          <text x="864" y="66" text-anchor="middle" fill="#475569" font-size="10.5">PR + Preview URL</text>
+
+          <rect
+            x="960"
+            y="22"
+            width="162"
+            height="62"
+            rx="10"
+            fill="#FEF3C7"
+            stroke="#D97706"
+            stroke-width="1.6"
+          />
+          <text x="1041" y="48" text-anchor="middle" fill="#92400E" font-size="12.5" font-weight="700">
+            7. Human Gate → Prod
+          </text>
+          <text x="1041" y="66" text-anchor="middle" fill="#B45309" font-size="10.5">
+            PR merged + /approve
+          </text>
+
+          <!-- Forward arrows -->
+          <line x1="130" y1="53" x2="156" y2="53" stroke="#0E8A6E" stroke-width="2" marker-end="url(#a2)" />
+          <line x1="278" y1="53" x2="304" y2="53" stroke="#0E8A6E" stroke-width="2" marker-end="url(#a2)" />
+          <line x1="434" y1="53" x2="460" y2="53" stroke="#0E8A6E" stroke-width="2" marker-end="url(#a2)" />
+          <line x1="596" y1="53" x2="622" y2="53" stroke="#0E8A6E" stroke-width="2" marker-end="url(#a2)" />
+          <line x1="768" y1="53" x2="794" y2="53" stroke="#0E8A6E" stroke-width="2" marker-end="url(#a2)" />
+          <line x1="932" y1="53" x2="958" y2="53" stroke="#0E8A6E" stroke-width="2" marker-end="url(#a2)" />
+
+          <!-- Loop back arrow -->
+          <path
+            d="M 696 84 L 696 118 L 529 118 L 529 86"
+            fill="none"
+            stroke="#DC2626"
+            stroke-width="1.8"
+            marker-end="url(#aRed)"
+          />
+          <text x="612" y="135" text-anchor="middle" fill="#B91C1C" font-size="11" font-weight="700">
+            Fail → Retry (max 3 loops, 400k tokens, $3 hard cap → escalate to human)
+          </text>
+        </svg>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>13 Vendored GitHub Skills + 3 Custom Skills</h3>
+          <ul>
+            <li>
+              <strong>10 gstack + 3 Anthropic skills</strong> pinned with commit SHAs in
+              <code>SKILLS_INVENTORY.md</code> (<code>plan-eng-review</code> run on #24).
+            </li>
+            <li>
+              <strong>Custom #1 <code>contract-drift-auditor</code>:</strong> caught 2 undocumented routes on
+              #44; 32/32 green.
+            </li>
+            <li>
+              <strong>Custom #2 <code>payment-invariants-reviewer</code>:</strong> audited #44 payment &amp;
+              download paths.
+            </li>
+            <li>
+              <strong>Custom #3 <code>load-test-bottleneck-analyzer</code>:</strong> wired into
+              <code>load-testing/run-tier.sh</code>.
+            </li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Orchestrator Guarantees (17 Automated Tests)</h3>
+          <ul>
+            <li>
+              <strong>Crash-safe durability:</strong> atomic <code>state.json</code> + append-only
+              <code>events.jsonl</code>; zero duplicate PRs on retry.
+            </li>
+            <li>
+              <strong>Least privilege:</strong> read-only <code>plan</code> mode for intake/eng/red-team; no
+              shell interpolation; blocks <code>.env</code>/keys &amp; <code>main</code> push.
+            </li>
+            <li>
+              <strong>FinOps:</strong> <code>orch report</code> computes true <code>$/feature</code> including
+              rejected runs. <em>(First live run pending #29 dev workflow.)</em>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Source: docs/agents/ORCHESTRATOR.md · docs/agents/SKILLS_INVENTORY.md</span>
+        <span>Silteme Defense Deck</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: PART 3 — FEATURE DEMO UI SHOWCASE -->
+    <section class="slide">
+      <div class="topbar">
+        <span class="pill">Part 3 · 1 Feature Demo (Storefront + Kaspi Checkout)</span>
+        <span class="slide-num">07 / 12</span>
+      </div>
+      <h2>Live Product UI: KZ Landing, Storefront &amp; Checkout Sheet</h2>
+      <p class="subtitle">
+        Real Playwright-captured screenshots from <code>apps/web</code> — mobile-first Kazakh/Russian UX with
+        ₸ formatting.
+      </p>
+
+      <div
+        style="display: grid; grid-template-columns: 1.5fr 0.85fr 0.85fr; gap: 18px; flex: 1; min-height: 0"
+      >
+        <div class="shot-wrap">
+          <img src="../docs/design/landing-desktop.png" alt="Silteme Landing Desktop" />
+          <div class="shot-cap">Landing Page — Bilingual KK/RU + Live Phone Preview</div>
+        </div>
+        <div class="shot-wrap">
+          <img src="../docs/design/storefront-mobile.png" alt="Silteme Mobile Storefront" />
+          <div class="shot-cap">Public Storefront <code>/@demo</code> (390px)</div>
+        </div>
+        <div class="shot-wrap">
+          <img src="../docs/design/checkout-sheet-mobile.png" alt="Silteme Checkout Bottom Sheet" />
+          <div class="shot-cap">Mobile Bottom-Sheet Kaspi Checkout</div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Source: docs/design/*.png · apps/web/components/storefront/</span>
+        <span>Silteme Defense Deck</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: PART 3 — KASPI CHECKOUT & TELEGRAM CONFIRM FLOW -->
+    <section class="slide">
+      <div class="topbar">
+        <span class="pill">Part 3 · 1 Feature Demo (Checkout + Kaspi + Telegram)</span>
+        <span class="slide-num">08 / 12</span>
+      </div>
+      <h2>End-to-End Demo Flow: Kaspi Transfer → Telegram Confirm</h2>
+      <p class="subtitle">
+        Zero funds held by Silteme; idempotent order state machine protects both buyer and seller from
+        double-confirm bugs.
+      </p>
+
+      <div class="grid-60-40">
+        <div class="card">
+          <h3>6-Step Verified Checkout Sequence</h3>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 38px">#</th>
+                <th style="width: 150px">Actor / API</th>
+                <th>Action &amp; Enforced Invariant</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1</strong></td>
+                <td>Buyer (IG bio)</td>
+                <td>Opens <code>/@aru_shop?utm_source=reels_12</code> (cached edge/Redis, 0 DB hits).</td>
+              </tr>
+              <tr>
+                <td><strong>2</strong></td>
+                <td><code>POST /public/checkout</code></td>
+                <td>
+                  Sends <code>Idempotency-Key</code>. Creates order in integer
+                  <strong>tiyn</strong> (<code>249000</code>), 6-char ref <code>SLT-4K9Q</code>, encrypts
+                  phone (AES-256-GCM).
+                </td>
+              </tr>
+              <tr>
+                <td><strong>3</strong></td>
+                <td>Kaspi Transfer UI</td>
+                <td>
+                  Shows seller's Kaspi QR/link + copyable Kaspi Gold <code>+7...</code> + reference code.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>4</strong></td>
+                <td><code>POST /mark-paid</code></td>
+                <td>
+                  Buyer taps <em>"Төледім / I paid"</em> → moves to
+                  <code>awaiting_confirmation</code> (<strong>never</strong> <code>paid</code> — I1).
+                </td>
+              </tr>
+              <tr>
+                <td><strong>5</strong></td>
+                <td>BullMQ → Telegram</td>
+                <td>
+                  Worker pushes order with masked phone + inline <strong>[Confirm] [Shipped]</strong> buttons
+                  (shared <code>trace_id</code>).
+                </td>
+              </tr>
+              <tr>
+                <td><strong>6</strong></td>
+                <td>Seller Callback</td>
+                <td>
+                  Verified owner taps <strong>[Confirm]</strong> → CAS <code>paid</code> → Resend receipt +
+                  signed S3 PDF link (if digital). Second tap safely says <em>"Already paid"</em>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <div class="card dark-card">
+            <h3>Order State Machine (CAS Guarded)</h3>
+            <div
+              style="
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 12px;
+                line-height: 1.75;
+                color: #e2e8f0;
+              "
+            >
+              <div>
+                <span style="color: #94a3b8">[*]</span> ──► <span style="color: #fde68a">pending</span>
+              </div>
+              <div>
+                <span style="color: #fde68a">pending</span> ──(buyer "I paid")──►
+                <span style="color: #93c5fd">awaiting_confirmation</span>
+              </div>
+              <div>
+                <span style="color: #93c5fd">awaiting_confirmation</span> ──(seller TG)──►
+                <span style="color: #5eead4">paid</span>
+              </div>
+              <div>
+                <span style="color: #fde68a">pending</span> ──(Stripe signed hook)──►
+                <span style="color: #5eead4">paid</span>
+              </div>
+              <div>
+                <span style="color: #5eead4">paid</span> ──(seller / auto digital)──►
+                <span style="color: #86efac">fulfilled</span>
+              </div>
+              <div>
+                <span style="color: #fde68a">pending</span> ──(TTL 30m/24h)──►
+                <span style="color: #fca5a5">expired</span> (restores stock/slot)
+              </div>
+            </div>
+          </div>
+
+          <div class="card accent">
+            <h3>Seller CRM &amp; Graceful Degradation</h3>
+            <ul>
+              <li>
+                Owner-only <code>/me/orders</code> decrypts buyer phone for one-tap WhatsApp follow-up; public
+                routes &amp; logs never expose it.
+              </li>
+              <li>
+                If Stripe is down (503), card option vanishes automatically and
+                <strong>Kaspi continues seamlessly</strong>.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span
+          >Source: apps/api/src/services/orders.ts · routes/webhooks.ts ·
+          test/integration/checkout.test.ts</span
+        >
+        <span>Silteme Defense Deck</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: PART 4 — OBSERVABILITY (OTEL + LGTM #30) -->
+    <section class="slide">
+      <div class="topbar">
+        <span class="pill">Part 4 · Infrastructure, Observability &amp; Load (30%)</span>
+        <span class="slide-num">09 / 12</span>
+      </div>
+      <h2>Full-Stack Observability: OpenTelemetry + Grafana LGTM (#30)</h2>
+      <p class="subtitle">
+        Single W3C <code>trace_id</code> flows from NGINX Ingress through Next.js, Fastify, Postgres/Redis,
+        BullMQ, Worker, and External APIs.
+      </p>
+
+      <div class="card" style="padding: 14px 18px; margin-bottom: 14px">
+        <svg viewBox="0 0 1130 118" width="100%" height="110">
+          <defs>
+            <marker
+              id="a3"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto"
+            >
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E8A6E" />
+            </marker>
+          </defs>
+          <rect x="6" y="18" width="150" height="74" rx="10" fill="#0F172A" />
+          <text x="81" y="47" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">
+            NGINX Ingress
+          </text>
+          <text x="81" y="67" text-anchor="middle" fill="#5EEAD4" font-size="10.5">traceparent injected</text>
+
+          <rect
+            x="186"
+            y="18"
+            width="150"
+            height="74"
+            rx="10"
+            fill="#fff"
+            stroke="#CBD5E1"
+            stroke-width="1.5"
+          />
+          <text x="261" y="47" text-anchor="middle" fill="#0F172A" font-size="12.5" font-weight="700">
+            Next.js Web
+          </text>
+          <text x="261" y="67" text-anchor="middle" fill="#475569" font-size="10.5">instrumentation.ts</text>
+
+          <rect
+            x="366"
+            y="18"
+            width="176"
+            height="74"
+            rx="10"
+            fill="#E6F5F0"
+            stroke="#0E8A6E"
+            stroke-width="1.8"
+          />
+          <text x="454" y="47" text-anchor="middle" fill="#065F46" font-size="12.5" font-weight="700">
+            Fastify API
+          </text>
+          <text x="454" y="67" text-anchor="middle" fill="#0E8A6E" font-size="10.5">
+            Pino JSON + RED metrics
+          </text>
+
+          <rect
+            x="572"
+            y="18"
+            width="164"
+            height="74"
+            rx="10"
+            fill="#fff"
+            stroke="#CBD5E1"
+            stroke-width="1.5"
+          />
+          <text x="654" y="47" text-anchor="middle" fill="#0F172A" font-size="12.5" font-weight="700">
+            BullMQ / Worker
+          </text>
+          <text x="654" y="67" text-anchor="middle" fill="#475569" font-size="10.5">
+            _otel carrier → child span
+          </text>
+
+          <rect
+            x="766"
+            y="18"
+            width="166"
+            height="74"
+            rx="10"
+            fill="#FEF3C7"
+            stroke="#D97706"
+            stroke-width="1.5"
+          />
+          <text x="849" y="47" text-anchor="middle" fill="#92400E" font-size="12.5" font-weight="700">
+            OTel Collector
+          </text>
+          <text x="849" y="67" text-anchor="middle" fill="#B45309" font-size="10.5">
+            PII scrub · spanmetrics
+          </text>
+
+          <rect x="962" y="18" width="162" height="74" rx="10" fill="#0F172A" />
+          <text x="1043" y="47" text-anchor="middle" fill="#5EEAD4" font-size="12.5" font-weight="700">
+            Grafana LGTM
+          </text>
+          <text x="1043" y="67" text-anchor="middle" fill="#CBD5E1" font-size="10.5">
+            Tempo · Prom · Loki
+          </text>
+
+          <line x1="156" y1="55" x2="184" y2="55" stroke="#0E8A6E" stroke-width="2" marker-end="url(#a3)" />
+          <line x1="336" y1="55" x2="364" y2="55" stroke="#0E8A6E" stroke-width="2" marker-end="url(#a3)" />
+          <line x1="542" y1="55" x2="570" y2="55" stroke="#0E8A6E" stroke-width="2" marker-end="url(#a3)" />
+          <line x1="736" y1="55" x2="764" y2="55" stroke="#0E8A6E" stroke-width="2" marker-end="url(#a3)" />
+          <line x1="932" y1="55" x2="960" y2="55" stroke="#0E8A6E" stroke-width="2" marker-end="url(#a3)" />
+        </svg>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>RED Dashboard (<code>silteme-red-api</code>)</h3>
+          <ul>
+            <li>RPS by <code>http.route</code> template (zero handle cardinality explosion).</li>
+            <li>5xx error rate vs 0.5% SLO &amp; public page p95 vs 150ms SLO.</li>
+            <li>p50 / p95 / p99 latency + external API breaker states.</li>
+            <li>Loki error logs with clickable <code>trace_id</code> → Tempo link.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>USE Dashboard (<code>silteme-use-infra</code>)</h3>
+          <ul>
+            <li>Pod CPU &amp; memory working set + HPA desired vs current replicas.</li>
+            <li>PgBouncer waiting clients &amp; active Postgres connections.</li>
+            <li>Redis public page cache hit ratio (target ≥ 95%).</li>
+            <li>BullMQ job throughput, failures &amp; processing p95.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Business &amp; SLO + PII Safety</h3>
+          <ul>
+            <li>99.5% availability gauge + Kaspi vs Stripe checkout breakdown.</li>
+            <li>
+              Double-layer PII scrubbing: Fastify Pino redact + Collector <code>attributes/redact_pii</code>.
+            </li>
+            <li>
+              Runnable locally via <code>docker compose -f infra/otel/docker-compose.lgtm.yml up</code>.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Source: infra/otel/ · apps/api/src/lib/metrics.ts · apps/worker/src/main.ts</span>
+        <span>Silteme Defense Deck</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: PART 4 — SLO ALERTS & AI ON-CALL RESPONDER (#31) -->
+    <section class="slide">
+      <div class="topbar">
+        <span class="pill">Part 4 · Infrastructure, Observability &amp; Load (30%)</span>
+        <span class="slide-num">10 / 12</span>
+      </div>
+      <h2>&lt; 2 min SLO Alerting &amp; Read-Only AI On-Call Responder (#31)</h2>
+      <p class="subtitle">
+        9 Prometheus SLO rules fan out to direct Telegram + a strictly read-only AI responder that builds a
+        grounded evidence packet.
+      </p>
+
+      <div class="grid-2">
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <div class="card">
+            <h3>End-to-End Alert Latency Budget (&lt; 120s SLA)</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Stage</th>
+                  <th>Config</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Prometheus eval</td>
+                  <td><code>evaluation_interval: 15s</code></td>
+                  <td>≤ 15 s</td>
+                </tr>
+                <tr>
+                  <td>Alert hold window</td>
+                  <td><code>for: 1m</code> (30s <code>ServiceDown</code>)</td>
+                  <td>≤ 60 s</td>
+                </tr>
+                <tr>
+                  <td>Alertmanager group</td>
+                  <td><code>group_wait: 10s–15s</code></td>
+                  <td>≤ 15 s</td>
+                </tr>
+                <tr>
+                  <td>Parallel read-only fetch</td>
+                  <td>Prom + Loki + Tempo + Git (4s cap)</td>
+                  <td>≤ 6 s</td>
+                </tr>
+                <tr>
+                  <td>Triage + Telegram send</td>
+                  <td>Gemini 8s timeout → heuristic fallback</td>
+                  <td>≤ 10 s</td>
+                </tr>
+                <tr style="background: #e6f5f0">
+                  <td><strong>Total Alert → Phone</strong></td>
+                  <td>
+                    <strong>Verified in <code>oncall.test.ts</code></strong>
+                  </td>
+                  <td><strong>~95–106 s</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card accent">
+            <h3>Strictly Read-Only Security</h3>
+            <ul>
+              <li>
+                Zero write/deploy/kubectl ports; timing-safe Bearer webhook auth; 5m fingerprint
+                deduplication.
+              </li>
+              <li>
+                <code>redactPii()</code> strips phones, emails, JWTs, Stripe/TG keys before LLM or Telegram.
+              </li>
+              <li>
+                Mapped to 7 operational runbooks <code>RB-01</code>–<code>RB-07</code>
+                (<code>docs/infra/RUNBOOKS.md</code>).
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="justify-content: space-between">
+          <h3>Real Verified Output (<code>oncall simulate</code> · 27ms)</h3>
+          <div class="codebox" style="flex: 1">
+            🚨 FIRING [WARNING] SiltemePublicPageSlowTTFB Service: silteme-api · Runbook: RB-02 · Collected:
+            27ms Suspected cause (high, heuristic, read-only): Public page latency elevated (p95=242ms) with
+            cache hit ratio 81.4%. Likely Redis cache miss storm or over-frequent version invalidation. Key
+            metrics: • http_5xx_rate_pct: 0.12 % • public_page_p95_ms: 242.00 ms (SLO &lt; 150ms) •
+            cache_hit_ratio_pct: 81.40 % (Target ≥ 95%) Recent commits / diff: • d0e6814 feat(observability):
+            OTel instrumentation... (touched apps/api/src/services/pages.ts) Trace IDs:
+            4bf92f3577b34da6a3ce929d0e0e4736 Logs scrubbed: buyer=+7***[redacted] Suggested mitigation (human
+            approval required): • Verify Redis memory/TTL (600s) or helm rollback
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span
+          >Source: infra/otel/alerts/slo-rules.yaml · orchestrator/src/oncall/ · docs/agents/ONCALL.md</span
+        >
+        <span>Silteme Defense Deck</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: PART 4 — HYBRID LOAD TESTING 1K -> 100K (#32) -->
+    <section class="slide">
+      <div class="topbar">
+        <span class="pill">Part 4 · Infrastructure, Observability &amp; Load (30%)</span>
+        <span class="slide-num">11 / 12</span>
+      </div>
+      <h2>Hybrid Load Testing Suite: 1K → 100K Users (#32)</h2>
+      <p class="subtitle">
+        k6 protocol arrival-rate VUs + <code>k6/browser</code> Chromium mobile VUs, grounded in Little's Law
+        (<code>L = λ × W</code>).
+      </p>
+
+      <div class="grid-60-40">
+        <div class="card">
+          <h3>Little's Law 7-Tier Matrix (Peak Hour = 15% DAU, W = 120s)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Peak/h</th>
+                <th>λ (users/s)</th>
+                <th>L = λW (VUs)</th>
+                <th>Origin RPS</th>
+                <th>Pre-CDN</th>
+                <th>Browser VUs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1K</strong></td>
+                <td>150</td>
+                <td>0.042</td>
+                <td>5.0</td>
+                <td>2 /s</td>
+                <td>18 /s</td>
+                <td>2</td>
+              </tr>
+              <tr>
+                <td><strong>5K</strong></td>
+                <td>750</td>
+                <td>0.208</td>
+                <td>25.0</td>
+                <td>2 /s</td>
+                <td>88 /s</td>
+                <td>5</td>
+              </tr>
+              <tr>
+                <td><strong>10K</strong></td>
+                <td>1 500</td>
+                <td>0.417</td>
+                <td>50.0</td>
+                <td>2 /s</td>
+                <td>175 /s</td>
+                <td>10</td>
+              </tr>
+              <tr>
+                <td><strong>25K</strong></td>
+                <td>3 750</td>
+                <td>1.042</td>
+                <td>125.0</td>
+                <td>5 /s</td>
+                <td>438 /s</td>
+                <td>15</td>
+              </tr>
+              <tr>
+                <td><strong>50K</strong></td>
+                <td>7 500</td>
+                <td>2.083</td>
+                <td>250.0</td>
+                <td>9 /s</td>
+                <td>875 /s</td>
+                <td>25</td>
+              </tr>
+              <tr>
+                <td><strong>75K</strong></td>
+                <td>11 250</td>
+                <td>3.125</td>
+                <td>375.0</td>
+                <td>13 /s</td>
+                <td>1 313 /s</td>
+                <td>35</td>
+              </tr>
+              <tr style="background: #e6f5f0">
+                <td><strong>100K</strong></td>
+                <td><strong>15 000</strong></td>
+                <td><strong>4.167</strong></td>
+                <td><strong>500.0</strong></td>
+                <td><strong>17 /s</strong></td>
+                <td><strong>1 750 /s</strong></td>
+                <td><strong>50</strong></td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin-top: 2px">
+            <strong>Guardrails:</strong> refuses <code>/health*</code> targets; requires
+            <code>EXTERNAL_APIS_MODE=mock</code>; <code>run-tier.sh</code> pipes every
+            <code>summary.json</code> into custom skill <code>load-test-bottleneck-analyzer</code>.
+          </p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <div class="card">
+            <h3>4 Weighted Personas (Configurable)</h3>
+            <ul>
+              <li>
+                <strong>60% Visitor/Buyer:</strong> <code>/@handle</code>, beacons, slots, 15% checkout
+                (tracks 409 separately from 5xx).
+              </li>
+              <li>
+                <strong>25% Creator:</strong> Signed TG login, link CRUD (invalidates Redis), analytics.
+              </li>
+              <li>
+                <strong>10% Power User:</strong> 7d/30d/90d analytics + cursor-paginated orders &amp; leads.
+              </li>
+              <li>
+                <strong>5% Async Heavy:</strong> Signed Stripe webhooks (fresh + dup), TG webhook, leads.
+              </li>
+            </ul>
+          </div>
+
+          <div class="card accent">
+            <h3>Hybrid Web Vitals + Honest Status</h3>
+            <ul>
+              <li>
+                <code>k6/browser</code> Chromium (<code>390×844</code> IG mobile): enforces
+                <strong>LCP &lt; 2.5s</strong>, <strong>FCP &lt; 1.8s</strong>,
+                <strong>INP &lt; 200ms</strong>.
+              </li>
+              <li>
+                <span class="badge b-amber">Pending cluster</span> Full 7-tier cluster run (#33) executes once
+                k8s is provisioned — zero fabricated numbers.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Source: load-testing/suite.js · docs/load-testing/PLAN.md · test-suite.mjs</span>
+        <span>Silteme Defense Deck</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: HONEST READINESS & NEXT MILESTONES -->
+    <section class="slide">
+      <div class="topbar">
+        <span class="pill">Summary · Honest Readiness &amp; Next Milestones</span>
+        <span class="slide-num">12 / 12</span>
+      </div>
+      <h2>Transparent Project Status &amp; Final Defense Checklist</h2>
+      <p class="subtitle">
+        Every artifact below distinguishes verified code/tests from field validation and cloud execution still
+        requiring human accounts.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Product (30%)</h3>
+          <ul>
+            <li>
+              <span class="badge b-green">Done</span> PRD, ICP, Kill/Pivot, Mom Test script, fake-door
+              <code>/@silteme</code>, Product Info Sheet.
+            </li>
+            <li>
+              <span class="badge b-amber">Owner Action</span> Execute 15 Mom Test interviews (#3) &amp;
+              synthesis (#4).
+            </li>
+            <li>
+              <span class="badge b-amber">Owner Action</span> 100 cold DMs + 5-seller concierge pilot (#6) +
+              live competitor price check (#7).
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Development (40%)</h3>
+          <ul>
+            <li>
+              <span class="badge b-green">Done</span> V1 Full-stack app (F1–F9), OpenAPI 3.1 + drift gate,
+              110+ tests, 13+3 skills, Orchestrator (#24), AI On-Call (#31), Load Suite (#32).
+            </li>
+            <li>
+              <span class="badge b-amber">Remaining</span> Phone-to-dev Telegram bot (#25), merge stacked PRs
+              to <code>main</code>, 1st live orchestrator run.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Infrastructure (30%)</h3>
+          <ul>
+            <li>
+              <span class="badge b-green">Done</span> OTel SDK + LGTM stack + RED/USE/SLO dashboards (#30),
+              SLO alerts &amp; runbooks (#31), k6 1K–100K suite (#32).
+            </li>
+            <li>
+              <span class="badge b-amber">Cloud Action</span> Buy <code>.kz</code> domain (#26),
+              Terraform/Helm/CI (#27–#29), run 7 load tiers (#33) &amp; 2× Chaos Game Days (#34).
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div
+        class="card dark-card"
+        style="
+          margin-top: 16px;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          padding: 16px 24px;
+        "
+      >
+        <div>
+          <div style="font-size: 16px; font-weight: 800; color: #5eead4">
+            Thank you — Ready for Q&amp;A &amp; Live Demo
+          </div>
+          <div style="font-size: 13px; color: #cbd5e1; margin-top: 3px">
+            Full evidence in repo: <code>presentation/{product,dev,infra}-info.md</code> ·
+            <code>docs/ROADMAP.md</code> · <code>github.com/Kulynym/WEB-FRONT</code>
+          </div>
+        </div>
+        <div class="brand-mark" style="color: #fff">
+          <span class="brand-icon">S</span>
+          <span>silteme.kz</span>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Silteme · Creator-Commerce Hub for Kazakhstan</span>
+        <span>12 / 12</span>
+      </div>
+    </section>
+  </body>
+</html>
