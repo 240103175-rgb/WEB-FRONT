@@ -23,6 +23,9 @@ resource "helm_release" "ingress_nginx" {
     controller = {
       replicaCount = 2
       service = {
+        # Local: the NLB only targets nodes running a controller pod (no kube-proxy hop to the other node,
+        # which dropped ~40% of connections) and the real client IP reaches the rate limiter.
+        externalTrafficPolicy = "Local"
         annotations = {
           "service.beta.kubernetes.io/aws-load-balancer-type"                              = "nlb"
           "service.beta.kubernetes.io/aws-load-balancer-cross-zone-load-balancing-enabled" = "true"

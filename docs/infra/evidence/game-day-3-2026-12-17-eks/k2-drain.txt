@@ -1,0 +1,5 @@
+node/ip-10-40-88-179.eu-central-1.compute.internal cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/aws-node-v5fpk, kube-system/eks-pod-identity-agent-7dzpf, kube-system/kube-proxy-tgg4l
+evicting pod silteme-prod/silteme-api-64fb98c867-jm4lx
+pod/silteme-api-64fb98c867-jm4lx evicted
+node/ip-10-40-88-179.eu-central-1.compute.internal drained
