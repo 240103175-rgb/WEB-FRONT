@@ -14,6 +14,6 @@ The budget guard worked as designed: it stopped the run and told the phone. But 
 **Change:** the bot now runs with `ORCH_MAX_TOKENS=4000000` (env, no code change); `maxUsd` stays at $3. Follow-up: count cache reads separately (or weight them by price) in `tokensOf()` so the token cap means fresh tokens.
 
 ## Honest gaps found by the live run (`run-…b7fdd9a9`)
-- **"Ready on dev" was reported, but nothing was deployed.** `deploy_dev` dispatched `deploy-dev.yml` (GitHub run at 18:14:09Z), and the workflow **skipped** because the repo has no AWS deploy variables yet (`AWS_ROLE_ARN`, `EKS_CLUSTER`, …). The node treats a successful dispatch as a successful deploy. Fix: wait for the workflow conclusion and escalate on `skipped`/`failure`.
-- The reply used the default `ORCH_DEV_URL` (`https://dev.silteme.kz`, the old placeholder domain). Set `ORCH_DEV_URL=https://dev.silteme.org.kz`.
+- **"Ready on dev" was reported, but nothing was deployed.** `deploy_dev` dispatched `deploy-dev.yml` (GitHub run at 18:14:09Z), and the workflow **skipped** because the repo has no AWS deploy variables yet (`AWS_ROLE_ARN`, `EKS_CLUSTER`, …). The node treats a successful dispatch as a successful deploy. **Fixed in PR #97 (#96)**: the node now waits for the workflow conclusion and escalates on `skipped`/`failure` (regression tests in `orchestrator/test/engine.test.ts`).
+- The reply used the default `ORCH_DEV_URL` (`https://dev.silteme.kz`, the old placeholder domain). PR #97 also makes `https://dev.silteme.org.kz` the default.
 - Prod approval (`/approve`) was **not** sent: with the same missing variables it would only dispatch a skipped workflow.
