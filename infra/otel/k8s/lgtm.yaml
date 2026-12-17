@@ -1,0 +1,77 @@
+# In-cluster Grafana LGTM (Loki, Grafana, Tempo, Prometheus) for the course cluster (#75).
+# One pod keeps cost at zero extra AWS services; Services named tempo / prometheus / loki match the
+# exporter endpoints in infra/otel/collector-config.yaml, so the collector config stays unchanged.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: observability
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lgtm
+  namespace: observability
+  labels: { app: lgtm }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: lgtm }
+  template:
+    metadata:
+      labels: { app: lgtm }
+    spec:
+      containers:
+        - name: lgtm
+          image: grafana/otel-lgtm:0.42.0
+          env:
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              valueFrom: { secretKeyRef: { name: grafana-admin, key: password } }
+            - { name: GF_AUTH_ANONYMOUS_ENABLED, value: "false" }
+          ports:
+            - { name: grafana, containerPort: 3000 }
+            - { name: tempo-otlp, containerPort: 4417 }
+            - { name: prometheus, containerPort: 9090 }
+            - { name: loki, containerPort: 3100 }
+          readinessProbe:
+            httpGet: { path: /api/health, port: grafana }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /api/health, port: grafana }
+            initialDelaySeconds: 60
+            periodSeconds: 20
+          startupProbe:
+            httpGet: { path: /api/health, port: grafana }
+            periodSeconds: 5
+            failureThreshold: 60
+          resources:
+            requests: { cpu: 250m, memory: 1Gi }
+            limits: { cpu: "1", memory: 2Gi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: grafana, namespace: observability }
+spec:
+  selector: { app: lgtm }
+  ports: [{ name: http, port: 3000, targetPort: grafana }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: tempo, namespace: observability }
+spec:
+  selector: { app: lgtm }
+  ports: [{ name: otlp-grpc, port: 4317, targetPort: tempo-otlp }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: prometheus, namespace: observability }
+spec:
+  selector: { app: lgtm }
+  ports: [{ name: http, port: 9090, targetPort: prometheus }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: loki, namespace: observability }
+spec:
+  selector: { app: lgtm }
+  ports: [{ name: http, port: 3100, targetPort: loki }]
