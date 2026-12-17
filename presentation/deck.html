@@ -443,7 +443,7 @@
     <section class="slide">
       <div class="topbar">
         <span class="pill">Part 1 · Product (30%)</span>
-        <span class="slide-num">02 / 12</span>
+        <span class="slide-num">02 / 13</span>
       </div>
       <h2>The Problem: KZ Instagram Sellers Run Stores Inside DMs</h2>
       <p class="subtitle">
@@ -533,7 +533,7 @@
     <section class="slide">
       <div class="topbar">
         <span class="pill">Part 1 · Product (30%)</span>
-        <span class="slide-num">03 / 12</span>
+        <span class="slide-num">03 / 13</span>
       </div>
       <h2>KZ Wedge, Pricing Model &amp; Honest Validation Status</h2>
       <p class="subtitle">
@@ -640,7 +640,7 @@
     <section class="slide">
       <div class="topbar">
         <span class="pill">Part 2 · Architecture &amp; AI Pipeline (40%)</span>
-        <span class="slide-num">04 / 12</span>
+        <span class="slide-num">04 / 13</span>
       </div>
       <h2>System Architecture &amp; 3-Layer Public Storefront Hot Path</h2>
       <p class="subtitle">
@@ -950,7 +950,7 @@
     <section class="slide">
       <div class="topbar">
         <span class="pill">Part 2 · Architecture &amp; AI Pipeline (40%)</span>
-        <span class="slide-num">05 / 12</span>
+        <span class="slide-num">05 / 13</span>
       </div>
       <h2>Spec-First Engineering, Invariants &amp; Resilience</h2>
       <p class="subtitle">
@@ -1063,7 +1063,7 @@
     <section class="slide">
       <div class="topbar">
         <span class="pill">Part 2 · Architecture &amp; AI Pipeline (40%)</span>
-        <span class="slide-num">06 / 12</span>
+        <span class="slide-num">06 / 13</span>
       </div>
       <h2>Autonomous AI Delivery Pipeline &amp; Skills Ecosystem</h2>
       <p class="subtitle">
@@ -1260,7 +1260,7 @@
     <section class="slide">
       <div class="topbar">
         <span class="pill">Part 3 · 1 Feature Demo (Storefront + Kaspi Checkout)</span>
-        <span class="slide-num">07 / 12</span>
+        <span class="slide-num">07 / 13</span>
       </div>
       <h2>Live Product UI: KZ Landing, Storefront &amp; Checkout Sheet</h2>
       <p class="subtitle">
@@ -1295,7 +1295,7 @@
     <section class="slide">
       <div class="topbar">
         <span class="pill">Part 3 · 1 Feature Demo (Checkout + Kaspi + Telegram)</span>
-        <span class="slide-num">08 / 12</span>
+        <span class="slide-num">08 / 13</span>
       </div>
       <h2>End-to-End Demo Flow: Kaspi Transfer → Telegram Confirm</h2>
       <p class="subtitle">
@@ -1430,7 +1430,7 @@
     <section class="slide">
       <div class="topbar">
         <span class="pill">Part 4 · Infrastructure, Observability &amp; Load (30%)</span>
-        <span class="slide-num">09 / 12</span>
+        <span class="slide-num">09 / 13</span>
       </div>
       <h2>Full-Stack Observability: OpenTelemetry + Grafana LGTM (#30)</h2>
       <p class="subtitle">
@@ -1584,7 +1584,7 @@
     <section class="slide">
       <div class="topbar">
         <span class="pill">Part 4 · Infrastructure, Observability &amp; Load (30%)</span>
-        <span class="slide-num">10 / 12</span>
+        <span class="slide-num">10 / 13</span>
       </div>
       <h2>&lt; 2 min SLO Alerting &amp; Read-Only AI On-Call Responder (#31)</h2>
       <p class="subtitle">
@@ -1686,7 +1686,7 @@
     <section class="slide">
       <div class="topbar">
         <span class="pill">Part 4 · Infrastructure, Observability &amp; Load (30%)</span>
-        <span class="slide-num">11 / 12</span>
+        <span class="slide-num">11 / 13</span>
       </div>
       <h2>Hybrid Load Testing Suite: 1K → 100K Users (#32)</h2>
       <p class="subtitle">
@@ -1811,8 +1811,8 @@
                 <strong>INP &lt; 200ms</strong>.
               </li>
               <li>
-                <span class="badge b-amber">Pending cluster</span> Full 7-tier cluster run (#33) executes once
-                k8s is provisioned — zero fabricated numbers.
+                <span class="badge b-green">Measured locally</span> 7 tiers + Web Vitals on one machine: next
+                slide. Cluster re-run (#33) once k8s is provisioned.
               </li>
             </ul>
           </div>
@@ -1825,11 +1825,129 @@
       </div>
     </section>
 
-    <!-- SLIDE 12: HONEST READINESS & NEXT MILESTONES -->
+    <!-- SLIDE 12: PART 4 — MEASURED RESULTS (LOCAL): LOAD, CHAOS, BACKUP -->
+    <section class="slide">
+      <div class="topbar">
+        <span class="pill">Part 4 · Infrastructure, Observability &amp; Load (30%)</span>
+        <span class="slide-num">12 / 13</span>
+      </div>
+      <h2>Measured, Not Promised: Load, Chaos &amp; Backup (local, 17 Dec)</h2>
+      <p class="subtitle">
+        One machine (Ryzen 5 5600, PostgreSQL 16, production API build). Every number links to raw evidence in
+        <code>docs/</code>. Cluster re-runs follow deploy.
+      </p>
+
+      <div class="grid-60-40">
+        <div class="card">
+          <h3>Load 1K → 100K (k6, no-CDN worst case)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Processes</th>
+                <th>RPS</th>
+                <th>p95</th>
+                <th>Dropped</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>10K</td>
+                <td>1</td>
+                <td>623</td>
+                <td>3.7 ms</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td>25K</td>
+                <td>1</td>
+                <td>1 449</td>
+                <td>240 ms</td>
+                <td>1 682</td>
+              </tr>
+              <tr>
+                <td><strong>50K</strong></td>
+                <td>1</td>
+                <td>1 800</td>
+                <td><strong>826 ms</strong></td>
+                <td>23 658</td>
+              </tr>
+              <tr>
+                <td><strong>50K</strong></td>
+                <td>4</td>
+                <td>3 113</td>
+                <td><strong>8.8 ms</strong></td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td>100K</td>
+                <td>4 / 8</td>
+                <td>4 600</td>
+                <td>~500 ms</td>
+                <td>machine limit</td>
+              </tr>
+            </tbody>
+          </table>
+          <ul>
+            <li>
+              <strong>Bottleneck:</strong> one Node event loop CPU-bound (DB idle, no SQL &gt; 200 ms) → fixed
+              by horizontal scale; bigger DB pool tested &amp; rejected. <strong>5xx = 0</strong> in every
+              run.
+            </li>
+            <li>
+              <strong>Web Vitals</strong> (real Chrome, mobile): LCP p95 <strong>0.68 s</strong> idle /
+              <strong>0.91 s</strong> under 25K load, INP p95 31 ms, CLS 0.007.
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3>2 Game Days → 4 Real Bugs Fixed</h3>
+            <ul>
+              <li>
+                <strong>DB crash:</strong> 500 + hung <code>/readyz</code> →
+                <strong>503 + Retry-After</strong>, readiness 1 s, fail-fast gate (hung writes
+                <strong>55 → 5</strong>). Replay 290/290, 0 duplicates.
+              </li>
+              <li>
+                <strong>Stripe 503:</strong> breaker never half-opened → card payments off until restart.
+                Fixed: back in <strong>1 s</strong> after recovery.
+              </li>
+              <li>
+                <strong>Stripe black hole:</strong> buyer waited <strong>20.6 s → 5.2 s</strong> before Kaspi
+                fallback.
+              </li>
+            </ul>
+          </div>
+
+          <div class="card accent">
+            <h3>Backup &amp; PITR Drill</h3>
+            <ul>
+              <li>
+                <code>TRUNCATE orders</code> by mistake → PITR (base backup + WAL) in <strong>4 s</strong>,
+                fingerprint identical, <strong>RPO 0</strong>. Dump-only would lose 250 orders.
+              </li>
+              <li>First restore attempt failed (escaped path): kept as evidence — that is why we drill.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span
+          >Source: docs/load-testing/REPORT.md · docs/infra/postmortem-01/02.md ·
+          backup-restore-drill.md</span
+        >
+        <span>Silteme Defense Deck</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: HONEST READINESS & NEXT MILESTONES -->
     <section class="slide">
       <div class="topbar">
         <span class="pill">Summary · Honest Readiness &amp; Next Milestones</span>
-        <span class="slide-num">12 / 12</span>
+        <span class="slide-num">13 / 13</span>
       </div>
       <h2>Transparent Project Status &amp; Final Defense Checklist</h2>
       <p class="subtitle">
@@ -1864,8 +1982,8 @@
               110+ tests, 13+3 skills, Orchestrator (#24), AI On-Call (#31), Load Suite (#32).
             </li>
             <li>
-              <span class="badge b-amber">Remaining</span> Phone-to-dev Telegram bot (#25), merge stacked PRs
-              to <code>main</code>, 1st live orchestrator run.
+              <span class="badge b-amber">Remaining</span> 1st live orchestrator run and phone → dev deploy
+              (needs the cluster).
             </li>
           </ul>
         </div>
@@ -1875,11 +1993,12 @@
           <ul>
             <li>
               <span class="badge b-green">Done</span> OTel SDK + LGTM stack + RED/USE/SLO dashboards (#30),
-              SLO alerts &amp; runbooks (#31), k6 1K–100K suite (#32).
+              SLO alerts &amp; runbooks (#31), k6 1K–100K suite (#32), local 7-tier run + Web Vitals (#33), 2
+              game days + PITR drill (#34).
             </li>
             <li>
               <span class="badge b-amber">Cloud Action</span> Buy <code>.kz</code> domain (#26),
-              Terraform/Helm/CI (#27–#29), run 7 load tiers (#33) &amp; 2× Chaos Game Days (#34).
+              <code>terraform apply</code> + deploy (#27–#29), repeat load &amp; game days on the cluster.
             </li>
           </ul>
         </div>
