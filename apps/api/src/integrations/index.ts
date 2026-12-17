@@ -25,7 +25,7 @@ export function createIntegrations(cfg: Config): Integrations {
     };
   }
   return {
-    stripe: new LiveStripe(cfg.STRIPE_SECRET_KEY),
+    stripe: new LiveStripe(cfg.STRIPE_SECRET_KEY, cfg.STRIPE_API_BASE),
     telegram: new LiveTelegram(cfg.TELEGRAM_BOT_TOKEN),
     email: new LiveResend(cfg.RESEND_API_KEY, cfg.EMAIL_FROM),
     ai: new LiveGemini(cfg.GEMINI_API_KEY, cfg.GEMINI_MODEL),
