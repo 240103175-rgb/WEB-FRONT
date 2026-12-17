@@ -1,6 +1,7 @@
 'use client';
 // Telegram Login Widget → POST /auth/telegram (hash verified server-side) → JWT in localStorage.
 import { useEffect, useRef, useState } from 'react';
+import { useT } from '@/components/locale';
 import { browserApi } from '@/lib/api';
 
 type TgUser = {
@@ -21,6 +22,7 @@ declare global {
 
 export function TelegramLogin({ bot }: { bot: string }) {
   const ref = useRef<HTMLDivElement>(null);
+  const { t } = useT();
   const [error, setError] = useState(false);
   useEffect(() => {
     window.onTelegramAuth = async (u) => {
@@ -41,9 +43,13 @@ export function TelegramLogin({ bot }: { bot: string }) {
     ref.current?.appendChild(s);
   }, [bot]);
   return (
-    <div>
+    <div className="flex min-h-12 flex-col items-center gap-3">
       <div ref={ref} />
-      {error && <p className="error">Кіру сәтсіз · Ошибка входа</p>}
+      {error && (
+        <p role="alert" className="text-sm text-danger">
+          {t('loginError')}
+        </p>
+      )}
     </div>
   );
 }

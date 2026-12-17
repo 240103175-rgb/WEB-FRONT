@@ -34,22 +34,36 @@ test('AC-1.4 unknown handle shows a 404 page', async ({ page }) => {
   await expect(page.getByText('404')).toBeVisible();
 });
 
-test('core flow: book a consultation slot → Kaspi instructions → "I paid" → awaiting seller', async ({
+test('core flow: book a slot → Kaspi steps → "I paid" via WhatsApp → awaiting seller', async ({
   page,
+  context,
 }) => {
+  // The receipt button opens wa.me; keep E2E hermetic by answering it locally.
+  await context.route('https://wa.me/**', (r) => r.fulfill({ status: 200, body: 'wa' }));
   await page.goto('/@demo');
   await page.waitForLoadState('networkidle'); // hydrated (beacon fired) before interacting
   await page.getByRole('button', { name: 'Жазылу' }).click();
-  const slot = page.locator('.slot').first();
+
+  // validation is shown in Kazakh before anything is sent
+  await page.getByRole('button', { name: 'Тапсырыс беру' }).click();
+  await expect(page.getByRole('alert').filter({ hasText: 'Атыңызды жазыңыз' })).toBeVisible();
+
+  const slot = page.getByTestId('slot').first();
   await expect(slot).toBeVisible();
   await slot.click();
   await page.locator('input[name=name]').fill('E2E Buyer');
-  await page.locator('input[name=phone]').fill('+77011234567');
+  await page.locator('input[name=phone]').fill('8 701 123 45 67');
+  await expect(page.locator('input[name=phone]')).toHaveValue('+7 (701) 123-45-67');
   await page.getByRole('button', { name: 'Тапсырыс беру' }).click();
+
   await expect(page).toHaveURL(/\/o\//);
   await expect(page.getByTestId('reference')).toHaveText(/^SLT-/);
   await page.screenshot({ path: 'test-results/kaspi-instructions.png', fullPage: true });
-  await page.getByRole('button', { name: 'Мен төледім' }).click();
+  const wa = page.getByRole('link', { name: /WhatsApp/ });
+  await expect(wa).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+\?text=.*SLT-/);
+  const popup = context.waitForEvent('page');
+  await wa.click();
+  await (await popup).close();
   await expect(page.getByTestId('order-status')).toHaveText('Сатушы төлемді тексеруде');
 });
 

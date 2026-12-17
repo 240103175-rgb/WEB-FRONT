@@ -4,7 +4,7 @@ import ru from '../messages/ru.json';
 
 export type Locale = 'kk' | 'ru' | 'en';
 export type MsgKey = keyof typeof kk;
-export const LOCALES: Locale[] = ['kk', 'ru', 'en'];
+const LOCALES: Locale[] = ['kk', 'ru', 'en'];
 
 const DICTS: Record<Locale, Record<MsgKey, string>> = { kk, ru, en };
 

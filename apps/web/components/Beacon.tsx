@@ -37,7 +37,7 @@ function send(handle: string, kind: string, targetId?: string | null) {
     });
 }
 
-export function track(handle: string, kind: string, targetId?: string | null) {
+function track(handle: string, kind: string, targetId?: string | null) {
   try {
     send(handle, kind, targetId);
   } catch {
