@@ -46,3 +46,11 @@ Referenced by `infra/otel/alerts/slo-rules.yaml` and the read-only AI On-Call Re
 - **Trigger:** `up == 0` for 30s.
 - **Read-only diagnosis:** `kubectl get pods,events -n silteme-prod` and `kubectl logs --previous` on crashed pods.
 - **Human mitigation:** Inspect OOMKilled / CrashLoopBackOff cause; revert bad config/image before scaling.
+
+## RB-08 — Database unreachable (`503 database unavailable`)
+Learned in [postmortem-01](postmortem-01.md).
+1. **Symptoms:** API logs `database unavailable` (warn), checkout returns 503 + `Retry-After`, `/readyz` returns 503, public pages still load (cache).
+2. **Check:** RDS console or `aws rds describe-events` (failover? maintenance?), RDS Proxy target health, and security groups.
+3. **Do not** restart the API pods: they are healthy and will reconnect by themselves. Restarting only drops the in-memory page cache that keeps reads alive.
+4. **After recovery:** verify `select count(*), count(distinct idempotency_key) from orders where created_at > now() - interval '1 hour'` gives equal numbers (no duplicates).
+5. **Data loss?** Follow the PITR runbook in [backup-restore-drill.md](backup-restore-drill.md).

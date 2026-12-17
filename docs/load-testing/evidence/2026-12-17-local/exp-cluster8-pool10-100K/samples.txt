@@ -1,0 +1,18 @@
+t=5s cpu_seconds_cumulative[k6=1.1 node=16.1] pg_active/total=18/54
+t=10s cpu_seconds_cumulative[k6=6.1 node=40.7] pg_active/total=10/81
+t=15s cpu_seconds_cumulative[k6=13.4 node=69.3] pg_active/total=33/81
+t=20s cpu_seconds_cumulative[k6=23.3 node=96.8] pg_active/total=41/81
+t=25s cpu_seconds_cumulative[k6=33.3 node=126.3] pg_active/total=56/81
+t=30s cpu_seconds_cumulative[k6=43.6 node=153] pg_active/total=37/81
+t=35s cpu_seconds_cumulative[k6=54.3 node=179.9] pg_active/total=42/81
+t=40s cpu_seconds_cumulative[k6=63.3 node=208.2] pg_active/total=35/81
+t=45s cpu_seconds_cumulative[k6=74.8 node=237.2] pg_active/total=40/81
+t=50s cpu_seconds_cumulative[k6=87 node=266.8] pg_active/total=39/81
+t=55s cpu_seconds_cumulative[k6=100.6 node=295] pg_active/total=37/81
+t=60s cpu_seconds_cumulative[k6=110.8 node=322.8] pg_active/total=37/81
+t=65s cpu_seconds_cumulative[k6=123.6 node=351.9] pg_active/total=38/81
+t=70s cpu_seconds_cumulative[k6=134.2 node=379.7] pg_active/total=39/81
+t=75s cpu_seconds_cumulative[k6=142 node=403.8] pg_active/total=13/81
+t=80s cpu_seconds_cumulative[node=408.6] pg_active/total=1/81
+t=85s cpu_seconds_cumulative[node=408.6] pg_active/total=1/81
+t=90s cpu_seconds_cumulative[node=408.6] pg_active/total=1/81

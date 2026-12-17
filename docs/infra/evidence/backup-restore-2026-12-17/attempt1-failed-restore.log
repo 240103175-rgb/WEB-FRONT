@@ -1,0 +1,18 @@
+2026-12-17 18:28:59.585 +05 [13040] LOG:  starting PostgreSQL 16.6, compiled by Visual C++ build 1942, 64-bit
+2026-12-17 18:28:59.586 +05 [13040] LOG:  listening on IPv4 address "127.0.0.1", port 5434
+2026-12-17 18:28:59.635 +05 [11720] LOG:  database system was interrupted; last known up at 2026-12-17 18:28:38 +05
+Не удается найти указанный файл.
+2026-12-17 18:29:00.645 +05 [11720] LOG:  starting point-in-time recovery to 2026-12-17 18:28:51.130052+05
+2026-12-17 18:29:00.645 +05 [11720] LOG:  starting backup recovery with redo LSN 0/15000028, checkpoint LSN 0/15000060, on timeline ID 1
+Не удается найти указанный файл.
+2026-12-17 18:29:00.670 +05 [11720] LOG:  redo starts at 0/15000028
+2026-12-17 18:29:00.675 +05 [11720] LOG:  completed backup recovery with redo LSN 0/15000028 and end LSN 0/15000100
+2026-12-17 18:29:00.675 +05 [11720] LOG:  consistent recovery state reached at 0/15000100
+2026-12-17 18:29:00.676 +05 [13040] LOG:  database system is ready to accept read-only connections
+Не удается найти указанный файл.
+2026-12-17 18:29:00.694 +05 [11720] LOG:  redo done at 0/15000100 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.02 s
+2026-12-17 18:29:00.694 +05 [11720] FATAL:  recovery ended before configured recovery target was reached
+2026-12-17 18:29:00.697 +05 [13040] LOG:  startup process (PID 11720) exited with exit code 1
+2026-12-17 18:29:00.697 +05 [13040] LOG:  terminating any other active server processes
+2026-12-17 18:29:00.701 +05 [13040] LOG:  shutting down due to startup process failure
+2026-12-17 18:29:00.703 +05 [13040] LOG:  database system is shut down

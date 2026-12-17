@@ -183,6 +183,7 @@ paths:
             application/problem+json:
               schema: { $ref: '#/components/schemas/Problem' }
         '422': { $ref: '#/components/responses/ValidationError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
 
   /public/orders/{orderId}:
     get:
@@ -754,6 +755,16 @@ components:
           schema: { $ref: '#/components/schemas/Problem' }
     TooManyRequests:
       description: Rate limited
+      headers:
+        Retry-After:
+          schema: { type: integer }
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    ServiceUnavailable:
+      description: >-
+        A dependency (the database) is temporarily unreachable. Nothing was committed by THIS attempt's
+        response, but a write may still complete server-side: retry with the same Idempotency-Key.
       headers:
         Retry-After:
           schema: { type: integer }
