@@ -32,7 +32,8 @@ export function startTelemetry(defaultServiceName = 'silteme-api'): NodeSDK | nu
         '@opentelemetry/instrumentation-fs': { enabled: false },
         '@opentelemetry/instrumentation-pino': { enabled: true }, // injects trace_id/span_id into JSON logs
         '@opentelemetry/instrumentation-http': {
-          ignoreIncomingRequestHook: (req) => req.url === '/healthz' || req.url === '/readyz',
+          ignoreIncomingRequestHook: (req) =>
+            req.url === '/healthz' || req.url === '/readyz' || req.url === '/healthz/db',
         },
       }),
     ],
