@@ -5,6 +5,7 @@ const Env = z.object({
   PORT: z.coerce.number().default(4000),
   APP_URL: z.string().url().default('http://localhost:3000'),
   API_URL: z.string().url().default('http://localhost:4000'),
+  CORS_EXTRA_ORIGINS: z.string().default(''),
   DATABASE_URL: z.string().default('pglite://.data/pg'),
   REDIS_URL: z.string().optional(),
   JWT_SECRET: z.string().min(16).default('dev-only-secret-change-me-please'),

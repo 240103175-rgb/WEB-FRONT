@@ -1,3 +1,4 @@
+import cors from '@fastify/cors';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { trace } from '@opentelemetry/api';
 import type { AppContext } from './context.js';
@@ -51,6 +52,23 @@ export async function buildApp(ctx: AppContext, opts: { logger?: boolean } = {})
     } catch {
       done(new ProblemError(400, 'Bad Request', 'Malformed JSON'), undefined);
     }
+  });
+
+  // navigator.sendBeacon can only send CORS-safelisted types, so beacons arrive as text/plain JSON.
+  app.addContentTypeParser('text/plain', { parseAs: 'string' }, (req, body, done) => {
+    req.rawBody = body as string;
+    try {
+      done(null, body ? JSON.parse(body as string) : {});
+    } catch {
+      done(new ProblemError(400, 'Bad Request', 'Malformed JSON'), undefined);
+    }
+  });
+
+  await app.register(cors, {
+    origin: [ctx.cfg.APP_URL, ...ctx.cfg.CORS_EXTRA_ORIGINS.split(',').filter(Boolean)],
+    methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key'],
+    maxAge: 600,
   });
 
   app.setErrorHandler((error, req, reply) => {
