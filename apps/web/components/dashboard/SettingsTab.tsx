@@ -14,7 +14,7 @@ import { Switch } from '@/components/ui/switch';
 import { API_URL } from '@/lib/api';
 import type { MsgKey } from '@/lib/i18n';
 import { formatPhone, KZ_MOBILE_RE, nationalDigits, toE164 } from '@/lib/phone';
-import { cn, THEME_PRESET, themeOf, type ThemeName } from '@/lib/utils';
+import { cn, safeHttpsUrl, THEME_PRESET, themeOf, type ThemeName } from '@/lib/utils';
 import { AiDraft } from './AiDraft';
 import type { Api, Page } from './types';
 
@@ -29,8 +29,14 @@ const THEMES: { id: ThemeName; swatch: string }[] = [
 function makeSchema(t: (k: MsgKey) => string) {
   const https = z.union([
     z.literal(''),
-    z.string().trim().url(t('httpsOnly')).startsWith('https://', t('httpsOnly')),
+    z
+      .string()
+      .trim()
+      .refine((v) => safeHttpsUrl(v) !== null, t('httpsOnly')),
   ]);
+  const phone = z
+    .string()
+    .refine((v) => nationalDigits(v) === '' || KZ_MOBILE_RE.test(toE164(v)), t('errPhone'));
   const username = z
     .string()
     .trim()
@@ -44,9 +50,8 @@ function makeSchema(t: (k: MsgKey) => string) {
     kaspi_link: https,
     kaspi_qr: https,
     kaspi_name: z.string().max(80),
-    whatsapp: z
-      .string()
-      .refine((v) => nationalDigits(v) === '' || KZ_MOBILE_RE.test(toE164(v)), t('errPhone')),
+    whatsapp: phone,
+    kaspi_gold: phone,
     telegram: username,
     instagram: username,
     theme: z.enum(['light', 'dark', 'sand']),
@@ -55,11 +60,40 @@ function makeSchema(t: (k: MsgKey) => string) {
 }
 type SettingsValues = z.infer<ReturnType<typeof makeSchema>>;
 
+/** KZ phone with the +7 (7XX) XXX-XX-XX mask. */
+function PhoneInput({
+  control,
+  name,
+  id,
+}: {
+  control: UseFormReturn<SettingsValues>['control'];
+  name: 'whatsapp' | 'kaspi_gold';
+  id: string;
+}) {
+  return (
+    <Controller
+      control={control}
+      name={name}
+      render={({ field }) => (
+        <Input
+          id={id}
+          type="tel"
+          inputMode="tel"
+          value={field.value}
+          onBlur={field.onBlur}
+          onChange={(ev) => field.onChange(formatPhone(ev.target.value))}
+        />
+      )}
+    />
+  );
+}
+
 function kaspiValues(p: Page) {
   return {
     kaspi_link: p.kaspi?.pay_link ?? '',
     kaspi_qr: p.kaspi?.qr_image_url ?? '',
     kaspi_name: p.kaspi?.recipient_name ?? '',
+    kaspi_gold: p.kaspi?.gold_phone ? formatPhone(p.kaspi.gold_phone) : '+7 ',
   };
 }
 
@@ -99,10 +133,11 @@ function applySettings(p: Page, v: SettingsValues): Page {
     published: v.published,
     kaspi: {
       ...p.kaspi,
-      enabled: !!(v.kaspi_link || v.kaspi_qr),
+      enabled: !!(v.kaspi_link || v.kaspi_qr || nationalDigits(v.kaspi_gold)),
       pay_link: v.kaspi_link || null,
       qr_image_url: v.kaspi_qr || null,
       recipient_name: v.kaspi_name || null,
+      gold_phone: nationalDigits(v.kaspi_gold) ? toE164(v.kaspi_gold) : null,
     },
     contacts: {
       whatsapp_phone: nationalDigits(v.whatsapp) ? toE164(v.whatsapp) : null,
@@ -355,23 +390,13 @@ export function SettingsTab({
         <Field id="st-kname" label={t('kaspiRecipient')}>
           <Input id="st-kname" maxLength={80} placeholder="Аружан Б." {...register('kaspi_name')} />
         </Field>
+        <Field id="st-gold" label={t('kaspiGold')} hint={t('kaspiGoldHint')} error={e.kaspi_gold?.message}>
+          <PhoneInput control={control} name="kaspi_gold" id="st-gold" />
+        </Field>
       </Section>
       <Section title={t('contactsSection')}>
         <Field id="st-wa" label={t('whatsapp')} hint={t('whatsappHint')} error={e.whatsapp?.message}>
-          <Controller
-            control={control}
-            name="whatsapp"
-            render={({ field }) => (
-              <Input
-                id="st-wa"
-                type="tel"
-                inputMode="tel"
-                value={field.value}
-                onBlur={field.onBlur}
-                onChange={(ev) => field.onChange(formatPhone(ev.target.value))}
-              />
-            )}
-          />
+          <PhoneInput control={control} name="whatsapp" id="st-wa" />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field id="st-tg" label={t('telegram')} error={e.telegram?.message}>

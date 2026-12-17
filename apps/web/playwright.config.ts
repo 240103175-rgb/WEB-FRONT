@@ -28,6 +28,8 @@ export default defineConfig({
         SEED_PAGES: '1',
         EXTERNAL_APIS_MODE: 'mock',
         APP_URL: `http://localhost:${WEB_PORT}`,
+        API_URL: `http://localhost:${API_PORT}`,
+        UPLOAD_DIR: '.data/e2e-uploads',
         WEB_REVALIDATE_URL: `http://localhost:${WEB_PORT}/api/revalidate`,
       },
       cwd: '../..',

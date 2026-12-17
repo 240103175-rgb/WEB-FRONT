@@ -25,6 +25,7 @@ export type Kaspi = {
   pay_link?: string | null;
   qr_image_url?: string | null;
   recipient_name?: string | null;
+  gold_phone?: string | null;
 };
 export type LeadMagnet = { title: string; collect: 'email' | 'phone' | 'both'; file_url?: string };
 export type WeeklyRule = { weekday: number; start: string; end: string };

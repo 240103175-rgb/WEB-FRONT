@@ -90,7 +90,7 @@ async function buyerStatus(ctx: AppContext, orderId: string, token: string) {
     status: order.status,
     download_url:
       paid && product.type === 'digital' && product.digitalFileKey
-        ? signedDownloadUrl(ctx, product.digitalFileKey, order.id)
+        ? signedDownloadUrl(ctx, product.digitalFileKey)
         : null,
     booking: booking ? { start: booking.slotStart.toISOString(), end: booking.slotEnd.toISOString() } : null,
   };

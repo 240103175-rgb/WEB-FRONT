@@ -310,6 +310,63 @@ paths:
                   items: { type: string, format: uuid }
       responses:
         '204': { description: Reordered }
+  /me/products/order:
+    put:
+      operationId: putMeProductsOrder
+      tags: [products]
+      summary: Reorder products (ids not owned by the caller are ignored)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ids]
+              properties:
+                ids:
+                  type: array
+                  maxItems: 200
+                  items: { type: string, format: uuid }
+      responses:
+        '204': { description: Reordered }
+  /me/uploads:
+    post:
+      operationId: postMeUploads
+      tags: [products]
+      summary: Presigned S3 POST for a product image (public) or a digital PDF (private)
+      description: >
+        The S3 policy enforces Content-Type and content-length-range, so the limits hold even if the client lies.
+        Images: jpeg/png/webp up to 5 MB. Files: pdf up to 20 MB. Keys are scoped to the caller (u/<creator_id>/...).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [kind, content_type, size]
+              properties:
+                kind: { type: string, enum: [image, file] }
+                content_type: { type: string, enum: [image/jpeg, image/png, image/webp, application/pdf] }
+                size: { type: integer, minimum: 1, maximum: 20971520 }
+      responses:
+        '201':
+          description: Upload target
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [url, fields, key, expires_at]
+                properties:
+                  url: { type: string, format: uri }
+                  fields: { type: object, additionalProperties: { type: string } }
+                  key: { type: string }
+                  public_url: { type: [string, 'null'], format: uri, description: 'Set for images only' }
+                  expires_at: { type: string, format: date-time }
+        '400':
+          description: Unsupported type or too large
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
   /me/links/{linkId}:
     parameters:
       - name: linkId
@@ -731,6 +788,10 @@ components:
         pay_link: { type: [string, 'null'], format: uri }
         qr_image_url: { type: [string, 'null'], format: uri }
         recipient_name: { type: [string, 'null'], description: 'Shown to buyer to verify before transfer' }
+        gold_phone:
+          type: [string, 'null']
+          pattern: '^\+7\d{10}$'
+          description: 'Kaspi Gold phone the buyer can copy for a transfer by number (seller chooses to publish it)'
 
     PageUpdate:
       type: object
@@ -975,6 +1036,9 @@ components:
         status: { $ref: '#/components/schemas/OrderStatus' }
         buyer_name: { type: string }
         buyer_phone_masked: { type: string, example: '+7 *** *** 12 34' }
+        buyer_phone:
+          type: [string, 'null']
+          description: 'Full E.164 phone, only on /me/orders* (owner-scoped) for one-tap WhatsApp. Never logged, never public.'
         reference: { type: string }
         utm_source: { type: [string, 'null'] }
         slot_start: { type: [string, 'null'], format: date-time }

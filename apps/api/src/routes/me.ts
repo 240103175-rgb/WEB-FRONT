@@ -21,7 +21,9 @@ import { ProblemError, conflict, notFound } from '../lib/problem.js';
 import { withIdempotency } from '../services/idempotency.js';
 import { applyEvent, toOrderDto } from '../services/orders.js';
 import { invalidatePage } from '../services/pages.js';
+import { ownFilePrefix } from './uploads.js';
 
+type OrderRow = typeof orders.$inferSelect;
 const Uuid = z.string().uuid();
 const Locale = z.enum(['kk', 'ru', 'en']);
 const Url = z
@@ -62,6 +64,11 @@ const PageUpdate = z.object({
       pay_link: Url.nullable().optional(),
       qr_image_url: Url.nullable().optional(),
       recipient_name: z.string().max(80).nullable().optional(),
+      gold_phone: z
+        .string()
+        .regex(/^\+7\d{10}$/)
+        .nullable()
+        .optional(),
     })
     .optional(),
   published: z.boolean().optional(),
@@ -168,6 +175,17 @@ const productValues = (b: z.infer<typeof ProductInput>) => ({
 });
 
 /** Opaque keyset cursor: "<created_at ISO>|<id>". */
+/** Owner-only view: the full phone is decrypted here for one-tap WhatsApp. Never logged, never on public routes. */
+function sellerOrderDto(ctx: AppContext, o: OrderRow, title?: string, slot?: Date | null) {
+  return { ...toOrderDto(o, title, slot), buyer_phone: ctx.pii.decrypt(o.buyerPhoneEnc) };
+}
+
+/** IDOR guard: a product may only point at a private file this seller uploaded (or keep its current one). */
+function assertOwnFile(creatorId: string, key: string | null | undefined) {
+  if (key && !key.startsWith(ownFilePrefix(creatorId)))
+    throw new ProblemError(403, 'Forbidden', 'digital_file_key must be one of your uploads');
+}
+
 const encodeCursor = (d: Date, id: string) => Buffer.from(`${d.toISOString()}|${id}`).toString('base64url');
 function decodeCursor(c?: string): Date | null {
   if (!c) return null;
@@ -308,6 +326,7 @@ export async function meRoutes(app: FastifyInstance, ctx: AppContext) {
   app.post('/me/products', async (req, reply) => {
     const page = await myPage(ctx, req);
     const b = parse(ProductInput, req.body);
+    assertOwnFile(page.creatorId, b.digital_file_key);
     const [{ n } = { n: 0 }] = await ctx.db
       .select({ n: sql<number>`count(*)::int` })
       .from(products)
@@ -320,10 +339,31 @@ export async function meRoutes(app: FastifyInstance, ctx: AppContext) {
     return reply.status(201).send(productDto(row!));
   });
 
+  app.put('/me/products/order', async (req, reply) => {
+    const page = await myPage(ctx, req);
+    const { ids } = parse(z.object({ ids: z.array(Uuid).max(200) }), req.body);
+    await ctx.db.transaction(async (tx) => {
+      for (const [i, id] of ids.entries()) {
+        // pageId in the WHERE: ids of other sellers' products are silently ignored (IDOR)
+        await tx
+          .update(products)
+          .set({ position: i })
+          .where(and(eq(products.id, id), eq(products.pageId, page.id)));
+      }
+    });
+    await invalidatePage(ctx, page.id);
+    return reply.status(204).send();
+  });
+
   app.patch('/me/products/:productId', async (req) => {
     const page = await myPage(ctx, req);
     const { productId } = parse(z.object({ productId: Uuid }), req.params);
     const b = parse(ProductInput, req.body);
+    const [current] = await ctx.db
+      .select({ key: products.digitalFileKey })
+      .from(products)
+      .where(and(eq(products.id, productId), eq(products.pageId, page.id)));
+    if (b.digital_file_key !== current?.key) assertOwnFile(page.creatorId, b.digital_file_key);
     const [row] = await ctx.db
       .update(products)
       .set(productValues(b))
@@ -402,7 +442,7 @@ export async function meRoutes(app: FastifyInstance, ctx: AppContext) {
       )
       .orderBy(desc(orders.createdAt))
       .limit(q.limit + 1);
-    const items = rows.slice(0, q.limit).map((r) => toOrderDto(r.order, r.title, r.slot));
+    const items = rows.slice(0, q.limit).map((r) => sellerOrderDto(ctx, r.order, r.title, r.slot));
     const last = rows[q.limit - 1];
     return {
       items,
@@ -426,7 +466,7 @@ export async function meRoutes(app: FastifyInstance, ctx: AppContext) {
     const res = await withIdempotency(ctx, `transition:${orderId}`, key, { action }, async () => {
       const r = await applyEvent(ctx, orderId, SELLER_ACTIONS[action]);
       if (!r.ok) throw conflict(`Cannot ${action} an order in status ${r.order.status}`);
-      return { status: 200, body: toOrderDto(r.order) };
+      return { status: 200, body: sellerOrderDto(ctx, r.order) };
     });
     return reply.status(res.status).send(res.body);
   });

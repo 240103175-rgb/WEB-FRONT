@@ -27,8 +27,7 @@ const buttonVariants = cva(
   },
 );
 
-interface ButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean;
   /** Shows a spinner and blocks repeated clicks (double-submit guard). */
   loading?: boolean;

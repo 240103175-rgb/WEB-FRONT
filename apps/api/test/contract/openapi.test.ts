@@ -144,6 +144,26 @@ describe('responses conform to openapi.yaml', () => {
       }),
     );
     validate(
+      'PUT',
+      '/me/products/order',
+      await env.app.inject({
+        method: 'PUT',
+        url: '/v1/me/products/order',
+        headers: s.auth,
+        payload: { ids: [] },
+      }),
+    );
+    for (const payload of [
+      { kind: 'image', content_type: 'image/png', size: 1024 },
+      { kind: 'file', content_type: 'application/pdf', size: 1024 },
+      { kind: 'image', content_type: 'image/png', size: 50 * 1024 * 1024 },
+    ])
+      validate(
+        'POST',
+        '/me/uploads',
+        await env.app.inject({ method: 'POST', url: '/v1/me/uploads', headers: s.auth, payload }),
+      );
+    validate(
       'GET',
       '/me/leads',
       await env.app.inject({ method: 'GET', url: '/v1/me/leads', headers: s.auth }),

@@ -7,11 +7,14 @@ export function cn(...inputs: ClassValue[]): string {
 }
 
 /** Only https:// links are ever rendered or saved (blocks javascript:, data:, http:). */
+const OWN_API_ORIGIN = new URL(process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000').origin;
+
 export function safeHttpsUrl(v: string | null | undefined): string | null {
   if (!v) return null;
   try {
     const u = new URL(v);
-    return u.protocol === 'https:' ? u.toString() : null;
+    // https only — plus our own API origin, which serves uploads from local storage in dev/CI.
+    return u.protocol === 'https:' || u.origin === OWN_API_ORIGIN ? u.toString() : null;
   } catch {
     return null;
   }

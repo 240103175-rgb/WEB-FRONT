@@ -2,7 +2,12 @@ import type { Locale } from './i18n';
 
 /** What the order page needs that the public order endpoint does not return (kept client-side only). */
 export type OrderContext = {
-  kaspi?: { pay_link?: string | null; qr_image_url?: string | null; recipient_name?: string | null };
+  kaspi?: {
+    pay_link?: string | null;
+    qr_image_url?: string | null;
+    recipient_name?: string | null;
+    gold_phone?: string | null;
+  };
   amount?: { amount_minor: number; currency: string };
   reference?: string;
   product_title?: string;

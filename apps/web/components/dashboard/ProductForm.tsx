@@ -8,15 +8,19 @@ import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { Input, Textarea } from '@/components/ui/input';
 import type { MsgKey } from '@/lib/i18n';
-import { cn } from '@/lib/utils';
-import type { Product, S } from './types';
+import { cn, safeHttpsUrl } from '@/lib/utils';
+import type { Api, Product, S } from './types';
+import { UploadButton } from './UploadButton';
 
 const TYPES = ['physical', 'digital', 'consultation'] as const;
 
 function makeSchema(t: (k: MsgKey) => string) {
   const httpsOrEmpty = z.union([
     z.literal(''),
-    z.string().trim().url(t('httpsOnly')).startsWith('https://', t('httpsOnly')),
+    z
+      .string()
+      .trim()
+      .refine((v) => safeHttpsUrl(v) !== null, t('httpsOnly')),
   ]);
   return z.object({
     type: z.enum(TYPES),
@@ -28,6 +32,7 @@ function makeSchema(t: (k: MsgKey) => string) {
       .min(0)
       .max(10_000_000),
     image_url: httpsOrEmpty,
+    file_key: z.string(),
     duration: z.coerce.number().int().min(15).max(240),
     stock: z.union([z.literal(''), z.coerce.number().int().min(0)]),
   });
@@ -43,6 +48,7 @@ function defaultsOf(product?: Product): Values {
       description: '',
       price: '' as unknown as number,
       image_url: '',
+      file_key: '',
       duration: 60,
       stock: '',
     };
@@ -52,6 +58,7 @@ function defaultsOf(product?: Product): Values {
     description: product.description ?? '',
     price: product.price.amount_minor / 100,
     image_url: product.image_url ?? '',
+    file_key: product.digital_file_key ?? '',
     duration: product.duration_minutes ?? 60,
     stock: product.stock ?? '',
   };
@@ -65,7 +72,7 @@ function toInput(v: Out, product?: Product): S['ProductInput'] {
     price: { amount_minor: v.price * 100, currency: 'KZT' }, // integer tiyn
     image_url: v.image_url || null,
     payment_methods: product?.payment_methods ?? ['kaspi', 'stripe'],
-    digital_file_key: product?.digital_file_key ?? null,
+    digital_file_key: v.type === 'digital' && v.file_key ? v.file_key : null,
     duration_minutes: v.type === 'consultation' ? v.duration : null,
     stock: v.type === 'physical' && v.stock !== '' ? v.stock : null,
     active: product?.active ?? true,
@@ -73,9 +80,11 @@ function toInput(v: Out, product?: Product): S['ProductInput'] {
 }
 
 export function ProductForm({
+  api,
   product,
   onSubmit,
 }: {
+  api: Api;
   product?: Product;
   onSubmit: (input: S['ProductInput']) => Promise<unknown>;
 }) {
@@ -147,16 +156,26 @@ export function ProductForm({
           </Field>
         )}
       </div>
-      <Field id="pf-img" label={t('imageUrl')} error={e.image_url?.message}>
-        <Input
+      <Field id="pf-img" label={t('imageLabel')} error={e.image_url?.message}>
+        <UploadButton
+          api={api}
+          kind="image"
           id="pf-img"
-          type="url"
-          inputMode="url"
-          placeholder="https://"
-          aria-invalid={!!e.image_url}
-          {...register('image_url')}
+          value={watch('image_url') ?? ''}
+          onChange={(v) => setValue('image_url', v, { shouldDirty: true, shouldValidate: true })}
         />
       </Field>
+      {type === 'digital' && (
+        <Field id="pf-file" label={t('digitalFile')} hint={t('digitalFileHint')}>
+          <UploadButton
+            api={api}
+            kind="file"
+            id="pf-file"
+            value={watch('file_key') ?? ''}
+            onChange={(v) => setValue('file_key', v, { shouldDirty: true })}
+          />
+        </Field>
+      )}
       <Button type="submit" block loading={formState.isSubmitting}>
         {t('save')}
       </Button>

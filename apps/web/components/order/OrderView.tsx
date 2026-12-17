@@ -15,6 +15,7 @@ import { copyText } from '@/lib/clipboard';
 import { errorKey } from '@/lib/errors';
 import { formatMoney, formatSlot, type MsgKey } from '@/lib/i18n';
 import { loadOrderContext, type OrderContext } from '@/lib/orderContext';
+import { formatPhone } from '@/lib/phone';
 import { cn, safeHttpsUrl } from '@/lib/utils';
 import { receiptMessage, waLink } from '@/lib/whatsapp';
 
@@ -112,6 +113,13 @@ function KaspiSteps({ ctx, busy, onPaid }: { ctx: OrderContext; busy: boolean; o
             <p className="text-sm text-muted">
               {t('recipient')}: <span className="font-medium text-fg">{ctx.kaspi.recipient_name}</span>
             </p>
+          )}
+          {ctx.kaspi?.gold_phone && (
+            <CopyRow
+              label={t('kaspiGoldCopy')}
+              value={formatPhone(ctx.kaspi.gold_phone)}
+              testId="kaspi-gold"
+            />
           )}
           {payLink && (
             <a

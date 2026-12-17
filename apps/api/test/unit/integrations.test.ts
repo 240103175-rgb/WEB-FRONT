@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { pricesInText, sanitizeDraft } from '../../src/integrations/gemini.js';
 import { signStripePayload, verifyStripeSignature } from '../../src/integrations/stripe.js';
 import { signTelegramLogin, verifyTelegramLogin } from '../../src/integrations/telegram.js';
+import { S3Storage, sniffType } from '../../src/integrations/storage.js';
 import { createPolicy } from '../../src/lib/resilience.js';
 
 describe('Stripe signature (AC-3.2)', () => {
@@ -79,5 +80,40 @@ describe('resilience policy', () => {
           }),
       ),
     ).rejects.toThrow();
+  });
+});
+
+describe('#44 S3 SigV4 presigning (pure, no network)', () => {
+  const s3 = new S3Storage({
+    bucket: 'examplebucket',
+    region: 'us-east-1',
+    accessKeyId: 'AKIAIOSFODNN7EXAMPLE',
+    secretAccessKey: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY',
+  });
+
+  it('matches the AWS documented presigned GET example signature', () => {
+    // AWS docs: "Example: Presigned URL" (GET /test.txt, 2013-05-24, 86400 s)
+    const url = s3.signedGetUrl('test.txt', 86400, new Date('2013-05-24T00:00:00Z'));
+    expect(url).toContain('X-Amz-Signature=aeeed9bbccd4d02ee5c0109b86d86835f995330da4c265957d157751f604d404');
+  });
+
+  it('presigned POST pins key, Content-Type and the size range in the policy', () => {
+    const p = s3.presignPost({
+      key: 'pub/u/x/y.png',
+      contentType: 'image/png',
+      maxBytes: 5 * 1024 * 1024,
+      expiresAt: new Date('2026-12-17T10:10:00Z'),
+    });
+    const policy = JSON.parse(Buffer.from(p.fields.Policy!, 'base64').toString());
+    expect(policy.conditions).toContainEqual(['content-length-range', 1, 5 * 1024 * 1024]);
+    expect(policy.conditions).toContainEqual({ 'Content-Type': 'image/png' });
+    expect(policy.conditions).toContainEqual({ key: 'pub/u/x/y.png' });
+    expect(p.fields['X-Amz-Signature']).toMatch(/^[0-9a-f]{64}$/);
+    expect(p.url).toBe('https://examplebucket.s3.amazonaws.com/');
+  });
+
+  it('sniffs real file signatures', () => {
+    expect(sniffType(Buffer.from('%PDF-1.4'))).toBe('application/pdf');
+    expect(sniffType(Buffer.from('<svg/>'))).toBeNull();
   });
 });

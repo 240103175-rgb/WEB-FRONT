@@ -1,14 +1,15 @@
 'use client';
-import { Inbox } from 'lucide-react';
+import { Inbox, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { useT } from '@/components/locale';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Badge, Card } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { newIdempotencyKey } from '@/lib/api';
 import { formatMoney, formatSlot, type MsgKey } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
+import { waLink } from '@/lib/whatsapp';
 import type { Api, Order } from './types';
 
 /** The 7 backend states shown as the 4 the seller thinks in. Logic stays in the API state machine. */
@@ -39,6 +40,13 @@ const ACTION_LABEL: Record<Action, MsgKey> = {
   cancel: 'cancelOrder',
 };
 
+function buyerMessage(template: string, o: Order): string {
+  return template
+    .replace('{name}', o.buyer_name ?? '')
+    .replace('{product}', o.product_title ?? '')
+    .replace('{ref}', o.reference ?? '');
+}
+
 function OrderCard({ o, onAction }: { o: Order; onAction: (a: Action) => Promise<void> }) {
   const { t, locale } = useT();
   const [busy, setBusy] = useState<Action | null>(null);
@@ -68,6 +76,18 @@ function OrderCard({ o, onAction }: { o: Order; onAction: (a: Action) => Promise
         <span className="tabular text-muted">{o.buyer_phone_masked}</span>
         {o.slot_start && <span className="tabular block text-muted">{formatSlot(o.slot_start, locale)}</span>}
       </div>
+      {o.buyer_phone && (
+        <a
+          href={waLink(o.buyer_phone, buyerMessage(t('buyerMsg'), o))}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="order-whatsapp"
+          className={cn(buttonVariants({ variant: 'outline', size: 'md' }), 'self-start')}
+        >
+          <MessageCircle className="size-4" aria-hidden />
+          {t('writeWhatsApp')}
+        </a>
+      )}
       {actionsFor(o).length > 0 && (
         <div className="flex flex-wrap gap-2">
           {actionsFor(o).map((a) => (

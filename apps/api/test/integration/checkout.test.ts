@@ -48,8 +48,11 @@ describe('F3 checkout', () => {
     expect(body.next_action.amount).toEqual({ amount_minor: 498000, currency: 'KZT' });
     expect(body.next_action.reference).toMatch(/^SLT-/);
     const list = await env.app.inject({ method: 'GET', url: '/v1/me/orders', headers: s.auth });
-    expect(list.json().items[0].buyer_phone_masked).toBe('+7 *** *** 45 67');
-    expect(list.body).not.toContain(buyer.phone);
+    const item = list.json().items[0];
+    expect(item.buyer_phone_masked).toBe('+7 *** *** 45 67');
+    // AC-9.2 (#44): the full number appears only in the owner-scoped buyer_phone field, for one-tap WhatsApp
+    expect(item.buyer_phone).toBe(buyer.phone);
+    expect(JSON.stringify({ ...item, buyer_phone: undefined })).not.toContain(buyer.phone);
   });
 
   it('AC-3.2 bad Stripe signature → 400, order unchanged', async () => {

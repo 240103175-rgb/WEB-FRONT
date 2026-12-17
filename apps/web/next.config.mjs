@@ -1,14 +1,16 @@
 /** @type {import('next').NextConfig} */
 const API = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
+// Presigned uploads go straight to the bucket (e.g. https://bucket.s3.eu-central-1.amazonaws.com).
+const UPLOAD = process.env.NEXT_PUBLIC_UPLOAD_ORIGIN ?? '';
 
 const csp = [
   "default-src 'self'",
   // React Fast Refresh needs eval in `next dev` only; production CSP never allows it.
   `script-src 'self' 'unsafe-inline' https://telegram.org${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`,
   'frame-src https://oauth.telegram.org',
-  "img-src 'self' data: https:",
+  `img-src 'self' data: https: ${API}`,
   "style-src 'self' 'unsafe-inline'",
-  `connect-src 'self' ${API}`,
+  `connect-src 'self' ${API} ${UPLOAD}`.trim(),
   "frame-ancestors 'none'",
 ].join('; ');
 

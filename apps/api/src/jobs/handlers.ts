@@ -54,7 +54,7 @@ async function sendReceipt(ctx: AppContext, { orderId }: JobMap['send_receipt'])
   const email = ctx.pii.decrypt(row.order.buyerEmailEnc);
   const download =
     row.product.type === 'digital' && row.product.digitalFileKey
-      ? `<p><a href="${signedDownloadUrl(ctx, row.product.digitalFileKey, orderId, 86_400)}">Жүктеу / Скачать</a></p>`
+      ? `<p><a href="${signedDownloadUrl(ctx, row.product.digitalFileKey, 86_400)}">Жүктеу / Скачать</a></p>`
       : '';
   await ctx.integrations.email.send({
     to: email,

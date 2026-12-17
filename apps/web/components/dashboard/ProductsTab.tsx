@@ -1,5 +1,5 @@
 'use client';
-import { CalendarClock, FileDown, Package, Pencil, Plus, Trash2 } from 'lucide-react';
+import { ChevronDown, ChevronUp, CalendarClock, FileDown, Package, Pencil, Plus, Trash2 } from 'lucide-react';
 import Image from 'next/image';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -21,8 +21,10 @@ function Row({
   onToggle,
   onEdit,
   onDelete,
+  onMove,
 }: {
   p: Product;
+  onMove: { up?: () => void; down?: () => void };
   onToggle: (v: boolean) => Promise<void>;
   onEdit: () => void;
   onDelete: () => Promise<void>;
@@ -32,7 +34,29 @@ function Row({
   const img = safeHttpsUrl(p.image_url);
   const Icon = ICON[p.type];
   return (
-    <Card className="flex items-center gap-3 p-3">
+    <Card className="flex items-center gap-2 p-3 sm:gap-3" data-testid="product-row">
+      <div className="flex flex-col">
+        <Button
+          variant="ghost"
+          size="sm"
+          className="h-7 px-1.5"
+          aria-label={t('moveUp')}
+          disabled={!onMove.up}
+          onClick={onMove.up}
+        >
+          <ChevronUp className="size-4" />
+        </Button>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="h-7 px-1.5"
+          aria-label={t('moveDown')}
+          disabled={!onMove.down}
+          onClick={onMove.down}
+        >
+          <ChevronDown className="size-4" />
+        </Button>
+      </div>
       <div className="relative grid size-14 shrink-0 place-items-center overflow-hidden rounded-xl bg-subtle">
         {img ? (
           <Image src={img} alt="" fill unoptimized sizes="56px" className="object-cover" />
@@ -120,6 +144,19 @@ export function ProductsTab({
     }
   }
 
+  async function move(from: number, to: number) {
+    const before = products;
+    const next = [...products];
+    const [item] = next.splice(from, 1);
+    next.splice(to, 0, item!);
+    setProducts(() => next.map((p, i) => ({ ...p, position: i }))); // optimistic
+    const res = await api.PUT('/me/products/order', { body: { ids: next.map((p) => p.id) } });
+    if (!res.response.ok) {
+      setProducts(() => before);
+      fail();
+    }
+  }
+
   async function remove(p: Product) {
     const res = await api.DELETE('/me/products/{productId}', { params: { path: { productId: p.id } } });
     if (res.response.ok) setProducts((ps) => ps.filter((x) => x.id !== p.id));
@@ -150,10 +187,14 @@ export function ProductsTab({
           }
         />
       ) : (
-        products.map((p) => (
+        products.map((p, i) => (
           <Row
             key={p.id}
             p={p}
+            onMove={{
+              up: i > 0 ? () => void move(i, i - 1) : undefined,
+              down: i < products.length - 1 ? () => void move(i, i + 1) : undefined,
+            }}
             onToggle={(v) => toggle(p, v)}
             onEdit={() => setEditing(p)}
             onDelete={() => remove(p)}
@@ -167,7 +208,7 @@ export function ProductsTab({
         closeLabel={t('close')}
       >
         {editing !== null && (
-          <ProductForm product={editing === 'new' ? undefined : editing} onSubmit={save} />
+          <ProductForm api={api} product={editing === 'new' ? undefined : editing} onSubmit={save} />
         )}
       </Sheet>
     </section>

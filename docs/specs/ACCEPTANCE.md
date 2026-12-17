@@ -32,3 +32,9 @@ Each criterion maps to an automated test. IDs are referenced from issues and PRs
 
 ## F8 Booking
 * **AC-8.1** Slots shown in Asia/Almaty, stored UTC; a booked slot disappears for other visitors within 30 s. *(E2E)*
+
+## F9 Seller tools (#44)
+* **AC-9.1** Seller saves a Kaspi Gold number (`+7XXXXXXXXXX`, else 422); a Kaspi checkout returns it so the buyer can copy it. *(integration)*
+* **AC-9.2** `/me/orders*` returns the buyer's full phone in `buyer_phone` to the owning seller only (one-tap WhatsApp); public order status and other sellers never see it; it is never logged. *(integration)*
+* **AC-9.3** `PUT /me/products/order` reorders the caller's products, ignores foreign ids, and invalidates the public page cache. *(integration)*
+* **AC-9.4** `POST /me/uploads` signs only jpeg/png/webp ≤ 5 MB or pdf ≤ 20 MB; the storage policy enforces type and size; private PDFs are unreachable without a signed URL; a product can reference only its own seller's file (else 403). *(integration + unit SigV4 vector)*

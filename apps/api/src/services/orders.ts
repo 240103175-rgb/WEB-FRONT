@@ -2,7 +2,6 @@
 //  #1 paid only from verified webhook (stripe) or seller confirm (kaspi)
 //  #2 one provider event = one transition (payment_events unique)
 //  #3 no double booking (partial unique index on bookings)
-import { createHmac } from 'node:crypto';
 import { and, eq, inArray, lte, sql } from 'drizzle-orm';
 import type { AppContext } from '../context.js';
 import type { Db } from '../db/client.js';
@@ -248,12 +247,9 @@ export async function expireDueOrders(ctx: AppContext, now = new Date()): Promis
 }
 
 /** Signed, short-lived download URL; invariant #5: only for paid/fulfilled digital orders. */
-export function signedDownloadUrl(ctx: AppContext, fileKey: string, orderId: string, ttlSec = 900): string {
-  const exp = Math.floor(Date.now() / 1000) + ttlSec;
-  const sig = createHmac('sha256', ctx.cfg.JWT_SECRET)
-    .update(`${fileKey}:${orderId}:${exp}`)
-    .digest('base64url');
-  return `${ctx.cfg.APP_URL}/files/${encodeURIComponent(fileKey)}?o=${orderId}&exp=${exp}&sig=${sig}`;
+/** I5: short-lived signed URL; callers issue it only for paid/fulfilled orders. */
+export function signedDownloadUrl(ctx: AppContext, fileKey: string, ttlSec = 900): string {
+  return ctx.integrations.storage.signedGetUrl(fileKey, ttlSec);
 }
 
 export function toOrderDto(o: OrderRow, productTitle?: string, slotStart?: Date | null) {

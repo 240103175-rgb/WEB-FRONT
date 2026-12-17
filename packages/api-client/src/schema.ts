@@ -215,6 +215,43 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/me/products/order': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /** Reorder products (ids not owned by the caller are ignored) */
+    put: operations['putMeProductsOrder'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/me/uploads': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Presigned S3 POST for a product image (public) or a digital PDF (private)
+     * @description The S3 policy enforces Content-Type and content-length-range, so the limits hold even if the client lies. Images: jpeg/png/webp up to 5 MB. Files: pdf up to 20 MB. Keys are scoped to the caller (u/<creator_id>/...).
+     */
+    post: operations['postMeUploads'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/me/links/{linkId}': {
     parameters: {
       query?: never;
@@ -486,6 +523,8 @@ export interface components {
       qr_image_url?: string | null;
       /** @description Shown to buyer to verify before transfer */
       recipient_name?: string | null;
+      /** @description Kaspi Gold phone the buyer can copy for a transfer by number (seller chooses to publish it) */
+      gold_phone?: string | null;
     };
     PageUpdate: {
       handle?: components['schemas']['Handle'];
@@ -710,6 +749,8 @@ export interface components {
       buyer_name?: string;
       /** @example +7 *** *** 12 34 */
       buyer_phone_masked?: string;
+      /** @description Full E.164 phone, only on /me/orders* (owner-scoped) for one-tap WhatsApp. Never logged, never public. */
+      buyer_phone?: string | null;
       reference?: string;
       utm_source?: string | null;
       /** Format: date-time */
@@ -1177,6 +1218,83 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+    };
+  };
+  putMeProductsOrder: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          ids: string[];
+        };
+      };
+    };
+    responses: {
+      /** @description Reordered */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  postMeUploads: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /** @enum {string} */
+          kind: 'image' | 'file';
+          /** @enum {string} */
+          content_type: 'image/jpeg' | 'image/png' | 'image/webp' | 'application/pdf';
+          size: number;
+        };
+      };
+    };
+    responses: {
+      /** @description Upload target */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** Format: uri */
+            url: string;
+            fields: {
+              [key: string]: string;
+            };
+            key: string;
+            /**
+             * Format: uri
+             * @description Set for images only
+             */
+            public_url?: string | null;
+            /** Format: date-time */
+            expires_at: string;
+          };
+        };
+      };
+      /** @description Unsupported type or too large */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/problem+json': components['schemas']['Problem'];
+        };
       };
     };
   };

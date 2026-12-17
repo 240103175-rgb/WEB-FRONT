@@ -4,6 +4,7 @@ import { trace } from '@opentelemetry/api';
 import type { AppContext } from './context.js';
 import { ProblemError } from './lib/problem.js';
 import { authRoutes } from './routes/auth.js';
+import { uploadRoutes } from './routes/uploads.js';
 import { meRoutes } from './routes/me.js';
 import { publicRoutes } from './routes/public.js';
 import { webhookRoutes } from './routes/webhooks.js';
@@ -116,6 +117,7 @@ export async function buildApp(ctx: AppContext, opts: { logger?: boolean } = {})
       await authRoutes(v1, ctx);
       await publicRoutes(v1, ctx);
       await meRoutes(v1, ctx);
+      await uploadRoutes(v1, ctx);
       await webhookRoutes(v1, ctx);
     },
     { prefix: '/v1' },
