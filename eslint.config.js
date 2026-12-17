@@ -34,4 +34,9 @@ export default tseslint.config(
       'no-console': ['error', { allow: ['warn', 'error'] }],
     },
   },
+  {
+    // Agent skill / orchestrator CLIs print their report to stdout by design.
+    files: ['.agents/**/scripts/**/*.mjs', 'scripts/**/*.mjs', 'orchestrator/**/*.mjs'],
+    rules: { 'no-console': 'off' },
+  },
 );
