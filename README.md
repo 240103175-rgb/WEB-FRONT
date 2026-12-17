@@ -7,12 +7,12 @@
 
 | Env | URL |
 | --- | --- |
-| Prod (public pages + app) | `https://<domain>` |
-| API | `https://api.<domain>` |
-| Dev (phone-triggered deploys) | `https://dev.<domain>` |
-| Observability | `https://obs.<domain>` (protected) |
+| Prod (public pages + app) | <https://silteme.org.kz> (e.g. <https://silteme.org.kz/@silteme>) |
+| API | <https://api.silteme.org.kz> |
+| Dev (phone-triggered deploys) | <https://dev.silteme.org.kz> (its API host has no valid TLS yet: #84) |
+| Observability | `https://obs.silteme.org.kz` (protected; TLS pending: #84) |
 
-> **Status (17 Dec 2026):** not deployed yet. The domain is being bought (#26); `silteme.kz` is registered by an unrelated site, so we do not use it. Deploy-day records and checks: [docs/infra/dns.md](docs/infra/dns.md). Terraform (`infra/terraform`), Helm (`infra/k8s`) and the deploy workflows are ready to apply; see [infra/terraform/README.md](infra/terraform/README.md).
+> **Status (17 Dec 2026):** live on EKS behind Cloudflare. Prod passed all 12 deploy-day checks (DNS, HTTP→HTTPS, TLS, HSTS, web, public page, API health/readiness, `traceparent`, CDN): [evidence](docs/infra/evidence/deploy-day-2026-12-17-prod/checks.md). Records and the check script: [docs/infra/dns.md](docs/infra/dns.md).
 
 ## Architecture (short)
 

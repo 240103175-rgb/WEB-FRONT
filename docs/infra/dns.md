@@ -1,6 +1,6 @@
 # DNS and domain (deploy-day checklist)
 
-> **Status:** the domain is not bought yet (#26). `silteme.kz` is registered by an unrelated site, so we do not use it.
+> **Status:** the domain is **`silteme.org.kz`**, delegated to Cloudflare; prod and dev run on EKS. `silteme.kz` belongs to an unrelated site, so we never use it.
 > Everywhere below, `<D>` is the apex domain you buy, e.g. `example.kz`.
 
 ## 1. One variable
@@ -19,7 +19,7 @@ Set it once in GitHub → Settings → Secrets and variables → Actions → **V
 | --- | --- | --- | --- |
 | `<D>` | CNAME (flattened) | ingress NLB hostname (`kubectl -n ingress-nginx get svc`) | orange (CDN/WAF) |
 | `api.<D>` | CNAME | same NLB | orange |
-| `dev.<D>`, `api.dev.<D>` | CNAME | same NLB | orange |
+| `dev.<D>`, `api.dev.<D>` | CNAME | same NLB | orange — ⚠️ Universal SSL does not cover `api.dev.<D>` (two levels): use a one-level host or an Advanced Certificate (#84) |
 | `obs.<D>` | CNAME | same NLB | grey (Grafana behind auth) |
 | `send.<D>` | MX/TXT | Resend's values (SPF, DKIM) | — |
 | `_dmarc.<D>` | TXT | `v=DMARC1; p=quarantine; rua=mailto:<ACME_EMAIL>` | — |
@@ -35,4 +35,6 @@ Registrar: set the nameservers to the two Cloudflare ones for the zone. A `.kz` 
 - `EMAIL_FROM` in the API's secret (`Silteme <no-reply@<D>>`).
 
 ## 5. Verify
+First run, 2026-12-17: **prod 12/12** ([evidence](evidence/deploy-day-2026-12-17-prod/checks.md)); **dev 8/12**, the API host fails TLS ([evidence](evidence/deploy-day-2026-12-17-dev/checks.md), #84).
+
 Run the deploy-day check: [`infra/drills/deploy-day-check.sh`](../../infra/drills/deploy-day-check.sh) `<D>`.
