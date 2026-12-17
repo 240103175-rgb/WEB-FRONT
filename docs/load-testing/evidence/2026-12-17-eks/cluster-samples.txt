@@ -1,0 +1,2613 @@
+== 15:55:45
+silteme-api cpu: 13%/65%, memory: 32%/80% 2
+silteme-web cpu: 2%/65%, memory: 22%/80% 2
+silteme-worker cpu: 8%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         40m   83Mi   
+silteme-api-64fb98c867-tc6ps         30m   82Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   5m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   2m    8Mi    
+silteme-web-5674644f59-29khk         9m    58Mi   
+silteme-web-5674644f59-nc7f4         4m    58Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      8m    89Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   145m   7%    1717Mi   24%   
+ip-10-40-63-42.eu-central-1.compute.internal   149m   7%    3375Mi   47%   
+== 15:56:40
+silteme-api cpu: 15%/65%, memory: 32%/80% 2
+silteme-web cpu: 2%/65%, memory: 22%/80% 2
+silteme-worker cpu: 11%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         37m   84Mi   
+silteme-api-64fb98c867-tc6ps         45m   80Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   5m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   2m    8Mi    
+silteme-web-5674644f59-29khk         2m    58Mi   
+silteme-web-5674644f59-nc7f4         13m   58Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      10m   89Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   152m   7%    1723Mi   24%   
+ip-10-40-63-42.eu-central-1.compute.internal   158m   8%    3365Mi   47%   
+== 15:58:08
+silteme-api cpu: 14%/65%, memory: 32%/80% 2
+silteme-web cpu: 2%/65%, memory: 22%/80% 2
+silteme-worker cpu: 9%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         28m   83Mi   
+silteme-api-64fb98c867-tc6ps         36m   80Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   5m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   2m    8Mi    
+silteme-web-5674644f59-29khk         2m    58Mi   
+silteme-web-5674644f59-nc7f4         9m    58Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      5m    89Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   161m   8%    1726Mi   24%   
+ip-10-40-63-42.eu-central-1.compute.internal   175m   9%    3369Mi   47%   
+== 15:58:40
+silteme-api cpu: 15%/65%, memory: 32%/80% 2
+silteme-web cpu: 2%/65%, memory: 22%/80% 2
+silteme-worker cpu: 10%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         23m   83Mi   
+silteme-api-64fb98c867-tc6ps         41m   81Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   5m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   2m    8Mi    
+silteme-web-5674644f59-29khk         2m    58Mi   
+silteme-web-5674644f59-nc7f4         8m    58Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      8m    89Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   132m   6%    1740Mi   24%   
+ip-10-40-63-42.eu-central-1.compute.internal   168m   8%    3369Mi   47%   
+== 15:59:05
+silteme-api cpu: 12%/65%, memory: 32%/80% 2
+silteme-web cpu: 2%/65%, memory: 22%/80% 2
+silteme-worker cpu: 8%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         33m   84Mi   
+silteme-api-64fb98c867-tc6ps         37m   81Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   5m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   2m    8Mi    
+silteme-web-5674644f59-29khk         2m    58Mi   
+silteme-web-5674644f59-nc7f4         10m   58Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      5m    89Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   144m   7%    1743Mi   24%   
+ip-10-40-63-42.eu-central-1.compute.internal   149m   7%    3367Mi   47%   
+== 15:59:31
+silteme-api cpu: 12%/65%, memory: 32%/80% 2
+silteme-web cpu: 2%/65%, memory: 22%/80% 2
+silteme-worker cpu: 13%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         37m   84Mi   
+silteme-api-64fb98c867-tc6ps         33m   81Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   5m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   2m    8Mi    
+silteme-web-5674644f59-29khk         2m    58Mi   
+silteme-web-5674644f59-nc7f4         10m   58Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      20m   81Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   125m   6%    1749Mi   24%   
+ip-10-40-63-42.eu-central-1.compute.internal   162m   8%    3367Mi   47%   
+== 15:59:57
+silteme-api cpu: 14%/65%, memory: 32%/80% 2
+silteme-web cpu: 2%/65%, memory: 22%/80% 2
+silteme-worker cpu: 20%/70%, memory: 42%/80% 1
+silteme-api-64fb98c867-k2vzs         34m   84Mi   
+silteme-api-64fb98c867-tc6ps         29m   81Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   5m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   2m    8Mi    
+silteme-web-5674644f59-29khk         11m   42Mi   
+silteme-web-5674644f59-nc7f4         9m    58Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      7m    82Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   156m   8%    1752Mi   24%   
+ip-10-40-63-42.eu-central-1.compute.internal   163m   8%    3350Mi   47%   
+== 16:00:23
+silteme-api-64fb98c867-k2vzs         53m   77Mi   
+silteme-api-64fb98c867-tc6ps         20m   81Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   4m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   2m    8Mi    
+silteme-web-5674644f59-29khk         2m    44Mi   
+silteme-web-5674644f59-nc7f4         7m    58Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      6m    84Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   180m   9%    1766Mi   24%   
+ip-10-40-63-42.eu-central-1.compute.internal   144m   7%    3354Mi   47%   
+== 16:01:16
+silteme-api cpu: 22%/65%, memory: 31%/80% 2
+silteme-web cpu: 2%/65%, memory: 20%/80% 2
+silteme-worker cpu: 9%/70%, memory: 44%/80% 1
+silteme-api-64fb98c867-k2vzs         65m   81Mi   
+silteme-api-64fb98c867-tc6ps         48m   82Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   6m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   2m    8Mi    
+silteme-web-5674644f59-29khk         2m    44Mi   
+silteme-web-5674644f59-nc7f4         11m   58Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      11m   86Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   194m   10%   1788Mi   25%   
+ip-10-40-63-42.eu-central-1.compute.internal   188m   9%    3376Mi   47%   
+== 16:01:43
+silteme-api cpu: 22%/65%, memory: 31%/80% 2
+silteme-web cpu: 2%/65%, memory: 20%/80% 2
+silteme-worker cpu: 11%/70%, memory: 45%/80% 1
+silteme-api-64fb98c867-k2vzs         69m   82Mi   
+silteme-api-64fb98c867-tc6ps         46m   82Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   5m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   2m    8Mi    
+silteme-web-5674644f59-29khk         2m    44Mi   
+silteme-web-5674644f59-nc7f4         10m   58Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      10m   87Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   176m   9%    1787Mi   25%   
+ip-10-40-63-42.eu-central-1.compute.internal   179m   9%    3362Mi   47%   
+== 16:02:09
+silteme-api cpu: 21%/65%, memory: 32%/80% 2
+silteme-web cpu: 2%/65%, memory: 20%/80% 2
+silteme-worker cpu: 13%/70%, memory: 45%/80% 1
+silteme-api-64fb98c867-k2vzs         63m   83Mi   
+silteme-api-64fb98c867-tc6ps         46m   82Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   5m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   2m    8Mi    
+silteme-web-5674644f59-29khk         3m    45Mi   
+silteme-web-5674644f59-nc7f4         10m   58Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      9m    88Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   166m   8%    1792Mi   25%   
+ip-10-40-63-42.eu-central-1.compute.internal   172m   8%    3364Mi   47%   
+== 16:02:38
+silteme-api cpu: 20%/65%, memory: 32%/80% 2
+silteme-web cpu: 3%/65%, memory: 20%/80% 2
+silteme-worker cpu: 13%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         56m   83Mi   
+silteme-api-64fb98c867-tc6ps         50m   83Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   6m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   2m    8Mi    
+silteme-web-5674644f59-29khk         2m    45Mi   
+silteme-web-5674644f59-nc7f4         8m    58Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      8m    88Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   166m   8%    1802Mi   25%   
+ip-10-40-63-42.eu-central-1.compute.internal   193m   10%   3374Mi   47%   
+== 16:03:06
+silteme-api cpu: 15%/65%, memory: 31%/80% 2
+silteme-web cpu: 1%/65%, memory: 20%/80% 2
+silteme-worker cpu: 6%/70%, memory: 45%/80% 1
+silteme-api-64fb98c867-k2vzs         90m   80Mi   
+silteme-api-64fb98c867-tc6ps         58m   83Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   7m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   2m    8Mi    
+silteme-web-5674644f59-29khk         10m   46Mi   
+silteme-web-5674644f59-nc7f4         9m    58Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      9m    88Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   283m   14%   1840Mi   25%   
+ip-10-40-63-42.eu-central-1.compute.internal   200m   10%   3377Mi   47%   
+== 16:03:36
+silteme-api cpu: 37%/65%, memory: 32%/80% 2
+silteme-web cpu: 4%/65%, memory: 20%/80% 2
+silteme-worker cpu: 9%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         115m   82Mi   
+silteme-api-64fb98c867-tc6ps         74m    83Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   8m     8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   2m     8Mi    
+silteme-web-5674644f59-29khk         15m    50Mi   
+silteme-web-5674644f59-nc7f4         10m    58Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      12m    88Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   238m   12%   1908Mi   26%   
+ip-10-40-63-42.eu-central-1.compute.internal   206m   10%   3397Mi   47%   
+== 16:04:18
+silteme-api cpu: 33%/65%, memory: 32%/80% 2
+silteme-web cpu: 4%/65%, memory: 22%/80% 2
+silteme-worker cpu: 13%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         79m   83Mi   
+silteme-api-64fb98c867-tc6ps         75m   83Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   8m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   2m    8Mi    
+silteme-web-5674644f59-29khk         12m   54Mi   
+silteme-web-5674644f59-nc7f4         18m   46Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      9m    88Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   225m   11%   1937Mi   27%   
+ip-10-40-63-42.eu-central-1.compute.internal   239m   12%   3409Mi   47%   
+== 16:05:07
+silteme-api cpu: 14%/65%, memory: 32%/80% 2
+silteme-web cpu: 2%/65%, memory: 19%/80% 2
+silteme-worker cpu: 6%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         42m   83Mi   
+silteme-api-64fb98c867-tc6ps         73m   83Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   12m   8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   3m    8Mi    
+silteme-web-5674644f59-29khk         11m   54Mi   
+silteme-web-5674644f59-nc7f4         18m   49Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      10m   88Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   256m   13%   1956Mi   27%   
+ip-10-40-63-42.eu-central-1.compute.internal   250m   12%   3403Mi   47%   
+== 16:05:35
+silteme-api-64fb98c867-k2vzs         132m   83Mi   
+silteme-api-64fb98c867-tc6ps         103m   83Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   11m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   3m     8Mi    
+silteme-web-5674644f59-29khk         18m    57Mi   
+silteme-web-5674644f59-nc7f4         22m    54Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      12m    89Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   276m   14%   2019Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal   260m   13%   3437Mi   48%   
+== 16:06:32
+silteme-api cpu: 43%/65%, memory: 33%/80% 2
+silteme-web cpu: 7%/65%, memory: 22%/80% 2
+silteme-worker cpu: 9%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         121m   87Mi   
+silteme-api-64fb98c867-tc6ps         97m    83Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   11m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   3m     8Mi    
+silteme-web-5674644f59-29khk         13m    57Mi   
+silteme-web-5674644f59-nc7f4         23m    57Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      9m     89Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   271m   14%   2053Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal   266m   13%   3446Mi   48%   
+== 16:07:06
+silteme-api cpu: 52%/65%, memory: 32%/80% 2
+silteme-web cpu: 10%/65%, memory: 23%/80% 2
+silteme-worker cpu: 8%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         170m   81Mi   
+silteme-api-64fb98c867-tc6ps         93m    83Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   9m     8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   3m     8Mi    
+silteme-web-5674644f59-29khk         27m    60Mi   
+silteme-web-5674644f59-nc7f4         25m    58Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      8m     89Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   386m   20%   2017Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal   322m   16%   3444Mi   48%   
+== 16:07:33
+silteme-api cpu: 68%/65%, memory: 33%/80% 2
+silteme-web cpu: 9%/65%, memory: 20%/80% 2
+silteme-worker cpu: 13%/70%, memory: 46%/80% 1
+== 16:08:56
+silteme-api cpu: 44%/65%, memory: 32%/80% 2
+silteme-web cpu: 8%/65%, memory: 23%/80% 2
+silteme-worker cpu: 8%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         131m   88Mi   
+silteme-api-64fb98c867-tc6ps         92m    77Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   10m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   3m     8Mi    
+silteme-web-5674644f59-29khk         24m    57Mi   
+silteme-web-5674644f59-nc7f4         16m    59Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      8m     89Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   238m   12%   1896Mi   26%   
+ip-10-40-63-42.eu-central-1.compute.internal   250m   12%   3476Mi   48%   
+== 16:09:20
+silteme-api cpu: 71%/65%, memory: 33%/80% 2
+silteme-web cpu: 8%/65%, memory: 23%/80% 2
+silteme-worker cpu: 15%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         171m   88Mi   
+silteme-api-64fb98c867-tc6ps         186m   82Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   17m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   4m     8Mi    
+silteme-web-5674644f59-29khk         19m    58Mi   
+silteme-web-5674644f59-nc7f4         23m    60Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      15m    89Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   442m   22%   1919Mi   27%   
+ip-10-40-63-42.eu-central-1.compute.internal   374m   19%   3478Mi   48%   
+== 16:09:44
+silteme-api cpu: 65%/65%, memory: 33%/80% 2
+silteme-web cpu: 11%/65%, memory: 23%/80% 2
+silteme-worker cpu: 13%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         171m   88Mi   
+silteme-api-64fb98c867-tc6ps         158m   83Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   17m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   4m     8Mi    
+silteme-web-5674644f59-29khk         29m    58Mi   
+silteme-web-5674644f59-nc7f4         26m    60Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      13m    89Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   449m   23%   1925Mi   27%   
+ip-10-40-63-42.eu-central-1.compute.internal   347m   17%   3485Mi   49%   
+== 16:10:08
+silteme-api cpu: 61%/65%, memory: 34%/80% 2
+silteme-web cpu: 7%/65%, memory: 23%/80% 2
+silteme-worker cpu: 18%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         164m   88Mi   
+silteme-api-64fb98c867-tc6ps         144m   89Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   16m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   4m     8Mi    
+silteme-web-5674644f59-29khk         18m    58Mi   
+silteme-web-5674644f59-nc7f4         20m    60Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      18m    89Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   422m   21%   1957Mi   27%   
+ip-10-40-63-42.eu-central-1.compute.internal   322m   16%   3524Mi   49%   
+== 16:10:32
+silteme-api cpu: 66%/65%, memory: 34%/80% 2
+silteme-web cpu: 9%/65%, memory: 23%/80% 2
+silteme-worker cpu: 13%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         179m   89Mi   
+silteme-api-64fb98c867-tc6ps         143m   89Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   16m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   4m     8Mi    
+silteme-web-5674644f59-29khk         21m    59Mi   
+silteme-web-5674644f59-nc7f4         31m    48Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      17m    89Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   455m   23%   1981Mi   27%   
+ip-10-40-63-42.eu-central-1.compute.internal   315m   16%   3508Mi   49%   
+== 16:10:57
+silteme-api cpu: 57%/65%, memory: 35%/80% 2
+silteme-web cpu: 7%/65%, memory: 22%/80% 2
+silteme-worker cpu: 17%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         140m   89Mi   
+silteme-api-64fb98c867-tc6ps         148m   90Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   14m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   3m     8Mi    
+silteme-web-5674644f59-29khk         17m    59Mi   
+silteme-web-5674644f59-nc7f4         21m    53Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      17m    89Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   268m   13%   1954Mi   27%   
+ip-10-40-63-42.eu-central-1.compute.internal   353m   18%   3513Mi   49%   
+== 16:11:20
+silteme-api cpu: 241%/65%, memory: 36%/80% 2
+silteme-web cpu: 40%/65%, memory: 23%/80% 2
+silteme-worker cpu: 45%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         657m   93Mi   
+silteme-api-64fb98c867-tc6ps         548m   93Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   56m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   35m    8Mi    
+silteme-web-5674644f59-29khk         97m    60Mi   
+silteme-web-5674644f59-nc7f4         106m   60Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      45m    90Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   1321m   68%   2046Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal   1066m   55%   3558Mi   50%   
+== 16:11:46
+silteme-api cpu: 229%/65%, memory: 36%/80% 2
+silteme-web cpu: 35%/65%, memory: 23%/80% 2
+silteme-worker cpu: 36%/70%, memory: 49%/80% 1
+silteme-api-64fb98c867-k2vzs         630m   94Mi   
+silteme-api-64fb98c867-tc6ps         517m   93Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   54m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   37m    8Mi    
+silteme-web-5674644f59-29khk         89m    61Mi   
+silteme-web-5674644f59-nc7f4         86m    60Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      36m    95Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   1263m   65%   2121Mi   29%   
+ip-10-40-63-42.eu-central-1.compute.internal   1043m   54%   3627Mi   51%   
+== 16:12:17
+silteme-api cpu: 228%/65%, memory: 36%/80% 2
+silteme-web cpu: 34%/65%, memory: 23%/80% 2
+silteme-worker cpu: 41%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         643m   94Mi   
+silteme-api-64fb98c867-tc6ps         511m   93Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   57m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   34m    8Mi    
+silteme-web-5674644f59-29khk         84m    61Mi   
+silteme-web-5674644f59-nc7f4         73m    61Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      45m    91Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   1323m   68%   2153Mi   30%   
+ip-10-40-63-42.eu-central-1.compute.internal   989m    51%   3687Mi   51%   
+== 16:12:49
+silteme-api cpu: 168%/65%, memory: 36%/80% 2
+silteme-web cpu: 19%/65%, memory: 24%/80% 2
+silteme-worker cpu: 30%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         452m   94Mi   
+silteme-api-64fb98c867-tc6ps         390m   94Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   43m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   22m    8Mi    
+silteme-web-5674644f59-29khk         35m    61Mi   
+silteme-web-5674644f59-nc7f4         61m    61Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      30m    91Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   712m   36%   2068Mi   29%   
+ip-10-40-63-42.eu-central-1.compute.internal   705m   36%   3692Mi   51%   
+== 16:13:20
+silteme-api cpu: 332%/65%, memory: 38%/80% 2
+silteme-web cpu: 40%/65%, memory: 24%/80% 2
+silteme-worker cpu: 74%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         949m   106Mi   
+silteme-api-64fb98c867-tc6ps         827m   104Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   73m    9Mi     
+silteme-pgbouncer-778dbcb944-zhxvk   51m    8Mi     
+silteme-web-5674644f59-29khk         101m   64Mi    
+silteme-web-5674644f59-nc7f4         101m   62Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      73m    93Mi    
+ip-10-40-16-39.eu-central-1.compute.internal   1835m   95%   1894Mi   26%   
+ip-10-40-63-42.eu-central-1.compute.internal   1507m   78%   3805Mi   53%   
+== 16:14:06
+silteme-api cpu: 352%/65%, memory: 43%/80% 2
+silteme-web cpu: 41%/65%, memory: 25%/80% 2
+silteme-worker cpu: 68%/70%, memory: 49%/80% 1
+silteme-api-64fb98c867-k2vzs         933m   114Mi   
+silteme-api-64fb98c867-tc6ps         826m   107Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   73m    9Mi     
+silteme-pgbouncer-778dbcb944-zhxvk   48m    8Mi     
+silteme-web-5674644f59-29khk         120m   65Mi    
+silteme-web-5674644f59-nc7f4         86m    65Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      68m    95Mi    
+ip-10-40-16-39.eu-central-1.compute.internal   1804m   93%   2061Mi   29%   
+ip-10-40-63-42.eu-central-1.compute.internal   1526m   79%   3582Mi   50%   
+== 16:14:47
+silteme-api cpu: 354%/65%, memory: 43%/80% 2
+silteme-web cpu: 41%/65%, memory: 25%/80% 2
+silteme-worker cpu: 58%/70%, memory: 49%/80% 1
+silteme-api-64fb98c867-k2vzs         717m   113Mi   
+silteme-api-64fb98c867-tc6ps         589m   107Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   70m    9Mi     
+silteme-pgbouncer-778dbcb944-zhxvk   43m    8Mi     
+silteme-web-5674644f59-29khk         117m   65Mi    
+silteme-web-5674644f59-nc7f4         92m    66Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      58m    95Mi    
+ip-10-40-16-39.eu-central-1.compute.internal   1130m   58%   1981Mi   27%   
+ip-10-40-63-42.eu-central-1.compute.internal   1292m   66%   3666Mi   51%   
+== 16:15:14
+silteme-api cpu: 353%/65%, memory: 43%/80% 2
+silteme-web cpu: 31%/65%, memory: 25%/80% 2
+silteme-worker cpu: 97%/70%, memory: 50%/80% 1
+silteme-api-64fb98c867-k2vzs         933m   117Mi   
+silteme-api-64fb98c867-tc6ps         810m   107Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   54m    9Mi     
+silteme-pgbouncer-778dbcb944-zhxvk   44m    9Mi     
+silteme-web-5674644f59-29khk         66m    65Mi    
+silteme-web-5674644f59-nc7f4         73m    66Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      91m    97Mi    
+ip-10-40-16-39.eu-central-1.compute.internal   1820m   94%   2515Mi   35%   
+ip-10-40-63-42.eu-central-1.compute.internal   1505m   77%   3808Mi   53%   
+== 16:16:16
+silteme-api cpu: 348%/65%, memory: 44%/80% 2
+silteme-web cpu: 29%/65%, memory: 25%/80% 2
+silteme-worker cpu: 101%/70%, memory: 50%/80% 1
+silteme-api-64fb98c867-k2vzs         927m   121Mi   
+silteme-api-64fb98c867-tc6ps         821m   116Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   57m    9Mi     
+silteme-pgbouncer-778dbcb944-zhxvk   45m    9Mi     
+silteme-web-5674644f59-29khk         68m    65Mi    
+silteme-web-5674644f59-nc7f4         65m    66Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      101m   97Mi    
+ip-10-40-16-39.eu-central-1.compute.internal   1829m   94%   2274Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal   1559m   80%   3541Mi   49%   
+== 16:16:46
+silteme-api cpu: 357%/65%, memory: 49%/80% 2
+silteme-web cpu: 27%/65%, memory: 25%/80% 2
+silteme-worker cpu: 91%/70%, memory: 51%/80% 1
+silteme-api-64fb98c867-k2vzs         954m   130Mi   
+silteme-api-64fb98c867-tc6ps         827m   119Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   54m    9Mi     
+silteme-pgbouncer-778dbcb944-zhxvk   46m    9Mi     
+silteme-web-5674644f59-29khk         79m    65Mi    
+silteme-web-5674644f59-nc7f4         75m    66Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      72m    97Mi    
+ip-10-40-16-39.eu-central-1.compute.internal   1667m   86%   2067Mi   29%   
+ip-10-40-63-42.eu-central-1.compute.internal   1474m   76%   3744Mi   52%   
+== 16:17:15
+silteme-api cpu: 313%/65%, memory: 49%/80% 2
+silteme-web cpu: 22%/65%, memory: 25%/80% 2
+silteme-worker cpu: 77%/70%, memory: 51%/80% 1
+silteme-api-64fb98c867-k2vzs         741m   133Mi   
+silteme-api-64fb98c867-tc6ps         940m   128Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   58m    9Mi     
+silteme-pgbouncer-778dbcb944-zhxvk   40m    9Mi     
+silteme-web-5674644f59-29khk         96m    65Mi    
+silteme-web-5674644f59-nc7f4         44m    66Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      73m    98Mi    
+ip-10-40-16-39.eu-central-1.compute.internal   1844m   95%   2647Mi   37%   
+ip-10-40-63-42.eu-central-1.compute.internal   1615m   83%   3867Mi   54%   
+== 16:17:41
+silteme-api cpu: 347%/65%, memory: 50%/80% 2
+silteme-web cpu: 22%/65%, memory: 26%/80% 2
+silteme-worker cpu: 86%/70%, memory: 51%/80% 1
+silteme-api-64fb98c867-k2vzs         823m   132Mi   
+silteme-api-64fb98c867-tc6ps         913m   128Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   55m    9Mi     
+silteme-pgbouncer-778dbcb944-zhxvk   43m    9Mi     
+silteme-web-5674644f59-29khk         59m    65Mi    
+silteme-web-5674644f59-nc7f4         54m    67Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      86m    98Mi    
+ip-10-40-16-39.eu-central-1.compute.internal   1551m   80%   2795Mi   39%   
+ip-10-40-63-42.eu-central-1.compute.internal   1621m   83%   3911Mi   55%   
+== 16:18:09
+silteme-api cpu: 291%/65%, memory: 51%/80% 2
+silteme-web cpu: 15%/65%, memory: 26%/80% 2
+silteme-worker cpu: 82%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         758m   134Mi   
+silteme-api-64fb98c867-tc6ps         697m   131Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   43m    9Mi     
+silteme-pgbouncer-778dbcb944-zhxvk   36m    9Mi     
+silteme-web-5674644f59-29khk         64m    65Mi    
+silteme-web-5674644f59-nc7f4         11m    67Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      82m    90Mi    
+ip-10-40-16-39.eu-central-1.compute.internal   1634m   84%   2873Mi   40%   
+ip-10-40-63-42.eu-central-1.compute.internal   1388m   71%   3959Mi   55%   
+== 16:18:34
+silteme-api cpu: 307%/65%, memory: 52%/80% 2
+silteme-web cpu: 26%/65%, memory: 26%/80% 2
+silteme-worker cpu: 91%/70%, memory: 50%/80% 1
+silteme-api-64fb98c867-k2vzs         903m   148Mi   
+silteme-api-64fb98c867-tc6ps         609m   144Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   49m    9Mi     
+silteme-pgbouncer-778dbcb944-zhxvk   35m    9Mi     
+silteme-web-5674644f59-29khk         55m    67Mi    
+silteme-web-5674644f59-nc7f4         86m    61Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      61m    98Mi    
+ip-10-40-16-39.eu-central-1.compute.internal   1632m   84%   2877Mi   40%   
+ip-10-40-63-42.eu-central-1.compute.internal   1490m   77%   3949Mi   55%   
+== 16:20:24
+silteme-api cpu: 310%/65%, memory: 57%/80% 2
+silteme-web cpu: 19%/65%, memory: 25%/80% 2
+silteme-worker cpu: 78%/70%, memory: 50%/80% 1
+silteme-api-64fb98c867-k2vzs         814m   150Mi   
+silteme-api-64fb98c867-tc6ps         738m   146Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   52m    9Mi     
+silteme-pgbouncer-778dbcb944-zhxvk   36m    9Mi     
+silteme-web-5674644f59-29khk         51m    67Mi    
+silteme-web-5674644f59-nc7f4         46m    63Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      78m    97Mi    
+ip-10-40-16-39.eu-central-1.compute.internal   1700m   88%   3061Mi   43%   
+ip-10-40-63-42.eu-central-1.compute.internal   1252m   64%   3519Mi   49%   
+== 16:20:54
+silteme-api cpu: 313%/65%, memory: 57%/80% 2
+silteme-web cpu: 29%/65%, memory: 26%/80% 2
+silteme-worker cpu: 82%/70%, memory: 50%/80% 1
+silteme-api-64fb98c867-k2vzs         752m   149Mi   
+silteme-api-64fb98c867-tc6ps         712m   146Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   48m    9Mi     
+silteme-pgbouncer-778dbcb944-zhxvk   40m    9Mi     
+silteme-web-5674644f59-29khk         51m    67Mi    
+silteme-web-5674644f59-nc7f4         43m    67Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      82m    97Mi    
+ip-10-40-16-39.eu-central-1.compute.internal   1847m   95%   3019Mi   42%   
+ip-10-40-63-42.eu-central-1.compute.internal   1261m   65%   3506Mi   49%   
+== 16:21:33
+silteme-api cpu: 91%/65%, memory: 46%/80% 2
+silteme-web cpu: 24%/65%, memory: 26%/80% 2
+silteme-worker cpu: 86%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         29m    150Mi   
+silteme-api-64fb98c867-tc6ps         430m   85Mi    
+silteme-pgbouncer-778dbcb944-pl9kc   38m    9Mi     
+silteme-pgbouncer-778dbcb944-zhxvk   22m    9Mi     
+silteme-web-5674644f59-29khk         48m    67Mi    
+silteme-web-5674644f59-nc7f4         73m    67Mi    
+silteme-worker-6d6dcbd9f4-5dhm6      242m   85Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      86m    96Mi    
+ip-10-40-16-39.eu-central-1.compute.internal   776m   40%   2395Mi   33%   
+ip-10-40-63-42.eu-central-1.compute.internal   856m   44%   3457Mi   48%   
+== 16:22:07
+silteme-api cpu: 1%/65%, memory: 34%/80% 2
+silteme-web cpu: 2%/65%, memory: 18%/80% 2
+silteme-worker cpu: 4%/70%, memory: 45%/80% 1
+silteme-api-64fb98c867-k2vzs         18m   85Mi   
+silteme-api-64fb98c867-tc6ps         5m    86Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         6m    46Mi   
+silteme-web-5674644f59-nc7f4         2m    47Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      15m   80Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      9m    95Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   138m   7%    2376Mi   33%   
+ip-10-40-63-42.eu-central-1.compute.internal   105m   5%    3428Mi   48%   
+== 16:22:48
+silteme-api cpu: 1%/65%, memory: 33%/80% 2
+silteme-web cpu: 0%/65%, memory: 18%/80% 2
+silteme-worker cpu: 7%/70%, memory: 45%/80% 1
+silteme-api-64fb98c867-k2vzs         2m    84Mi   
+silteme-api-64fb98c867-tc6ps         3m    85Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         2m    46Mi   
+silteme-web-5674644f59-nc7f4         1m    47Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      6m    80Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      8m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   98m    5%    2371Mi   33%   
+ip-10-40-63-42.eu-central-1.compute.internal   100m   5%    3432Mi   48%   
+== 16:23:28
+silteme-api cpu: 0%/65%, memory: 33%/80% 2
+silteme-web cpu: 0%/65%, memory: 18%/80% 2
+silteme-worker cpu: 7%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         1m    84Mi   
+silteme-api-64fb98c867-tc6ps         1m    85Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         2m    47Mi   
+silteme-web-5674644f59-nc7f4         1m    47Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      8m    80Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      6m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   110m   5%    2270Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal   97m    5%    3419Mi   48%   
+== 16:24:07
+silteme-api cpu: 0%/65%, memory: 33%/80% 2
+silteme-web cpu: 0%/65%, memory: 18%/80% 2
+silteme-worker cpu: 4%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         2m    84Mi   
+silteme-api-64fb98c867-tc6ps         1m    85Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   2m    9Mi    
+silteme-web-5674644f59-29khk         1m    47Mi   
+silteme-web-5674644f59-nc7f4         2m    47Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      7m    80Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      11m   96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   109m   5%    2273Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal   98m    5%    3426Mi   48%   
+== 16:24:57
+silteme-api-64fb98c867-k2vzs         1m    84Mi   
+silteme-api-64fb98c867-tc6ps         2m    85Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         2m    48Mi   
+silteme-web-5674644f59-nc7f4         2m    48Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      8m    81Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      6m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   93m   4%    2271Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal   94m   4%    3424Mi   48%   
+== 16:25:51
+silteme-api cpu: 0%/65%, memory: 33%/80% 2
+silteme-web cpu: 0%/65%, memory: 18%/80% 2
+silteme-worker cpu: 6%/70%, memory: 46%/80% 1
+== 16:26:47
+silteme-api cpu: 0%/65%, memory: 33%/80% 2
+silteme-web cpu: 0%/65%, memory: 18%/80% 2
+silteme-worker cpu: 6%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         2m    84Mi   
+silteme-api-64fb98c867-tc6ps         1m    85Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         2m    48Mi   
+silteme-web-5674644f59-nc7f4         2m    49Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      7m    82Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      8m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   96m   4%    2221Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal   84m   4%    3421Mi   48%   
+== 16:27:18
+silteme-api cpu: 0%/65%, memory: 33%/80% 2
+silteme-web cpu: 0%/65%, memory: 19%/80% 2
+silteme-worker cpu: 7%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         1m    84Mi   
+silteme-api-64fb98c867-tc6ps         2m    85Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         1m    48Mi   
+silteme-web-5674644f59-nc7f4         1m    49Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      6m    83Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      8m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   94m    4%    2221Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal   110m   5%    3429Mi   48%   
+== 16:27:51
+silteme-api-64fb98c867-k2vzs         1m    84Mi   
+silteme-api-64fb98c867-tc6ps         1m    85Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         3m    49Mi   
+silteme-web-5674644f59-nc7f4         1m    49Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      8m    83Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      7m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   96m    4%    2223Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal   102m   5%    3423Mi   48%   
+== 16:28:28
+silteme-api cpu: 1%/65%, memory: 33%/80% 2
+silteme-web cpu: 1%/65%, memory: 19%/80% 2
+silteme-worker cpu: 4%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-k2vzs         2m    84Mi   
+silteme-api-64fb98c867-tc6ps         1m    85Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         2m    49Mi   
+silteme-web-5674644f59-nc7f4         2m    49Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      8m    84Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      6m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   100m   5%    2224Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal   95m    4%    3428Mi   48%   
+== 16:29:07
+silteme-api cpu: 0%/65%, memory: 33%/80% 2
+silteme-web cpu: 1%/65%, memory: 19%/80% 2
+silteme-worker cpu: 6%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         1m    84Mi   
+silteme-api-64fb98c867-tc6ps         1m    85Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         2m    49Mi   
+silteme-web-5674644f59-nc7f4         3m    50Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      7m    84Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      6m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   96m   4%    2238Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal   85m   4%    3426Mi   48%   
+== 16:29:51
+silteme-api cpu: 0%/65%, memory: 33%/80% 2
+silteme-web cpu: 0%/65%, memory: 19%/80% 2
+silteme-worker cpu: 6%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         1m    85Mi   
+silteme-api-64fb98c867-tc6ps         1m    85Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         1m    50Mi   
+silteme-web-5674644f59-nc7f4         2m    50Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      7m    85Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      6m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   124m   6%    2231Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal   106m   5%    3425Mi   48%   
+== 16:30:18
+silteme-api cpu: 0%/65%, memory: 33%/80% 2
+silteme-web cpu: 0%/65%, memory: 19%/80% 2
+silteme-worker cpu: 8%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         1m    85Mi   
+silteme-api-64fb98c867-tc6ps         2m    85Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         1m    50Mi   
+silteme-web-5674644f59-nc7f4         1m    50Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      7m    85Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      6m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal   95m    4%    2232Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal   102m   5%    3427Mi   48%   
+== 16:30:46
+silteme-api cpu: 0%/65%, memory: 33%/80% 2
+silteme-web cpu: 0%/65%, memory: 19%/80% 2
+silteme-worker cpu: 6%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         1m    85Mi   
+silteme-api-64fb98c867-tc6ps         1m    86Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         2m    50Mi   
+silteme-web-5674644f59-nc7f4         2m    51Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      7m    85Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      7m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    88m         4%          2233Mi      31%         
+ip-10-40-63-42.eu-central-1.compute.internal    112m        5%          3423Mi      48%         
+ip-10-40-82-189.eu-central-1.compute.internal   <unknown>   <unknown>   <unknown>   <unknown>   
+ip-10-40-88-179.eu-central-1.compute.internal   <unknown>   <unknown>   <unknown>   <unknown>   
+== 16:31:16
+silteme-api cpu: 0%/65%, memory: 33%/80% 2
+silteme-web cpu: 0%/65%, memory: 19%/80% 2
+silteme-worker cpu: 4%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         1m    85Mi   
+silteme-api-64fb98c867-tc6ps         1m    86Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         2m    50Mi   
+silteme-web-5674644f59-nc7f4         2m    51Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      9m    85Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      11m   96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    96m         4%          2232Mi      31%         
+ip-10-40-63-42.eu-central-1.compute.internal    107m        5%          3433Mi      48%         
+ip-10-40-82-189.eu-central-1.compute.internal   <unknown>   <unknown>   <unknown>   <unknown>   
+ip-10-40-88-179.eu-central-1.compute.internal   <unknown>   <unknown>   <unknown>   <unknown>   
+== 16:31:51
+silteme-api cpu: 0%/65%, memory: 33%/80% 2
+silteme-web cpu: 0%/65%, memory: 20%/80% 2
+silteme-worker cpu: 6%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         7m    85Mi   
+silteme-api-64fb98c867-tc6ps         1m    86Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    8Mi    
+silteme-web-5674644f59-29khk         1m    51Mi   
+silteme-web-5674644f59-nc7f4         1m    51Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      8m    85Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      4m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    100m   5%    2211Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal    94m    4%    3425Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   24m    1%    329Mi    4%    
+ip-10-40-88-179.eu-central-1.compute.internal   16m    0%    344Mi    4%    
+== 16:32:38
+silteme-api-64fb98c867-k2vzs         64m   91Mi   
+silteme-api-64fb98c867-tc6ps         41m   91Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   5m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   3m    8Mi    
+silteme-web-5674644f59-29khk         5m    52Mi   
+silteme-web-5674644f59-nc7f4         5m    53Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      7m    85Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      5m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    163m   8%    2218Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal    191m   9%    3436Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   28m    1%    355Mi    5%    
+ip-10-40-88-179.eu-central-1.compute.internal   18m    0%    345Mi    4%    
+== 16:33:22
+silteme-api cpu: 19%/65%, memory: 35%/80% 2
+silteme-web cpu: 2%/65%, memory: 21%/80% 2
+silteme-worker cpu: 17%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         64m   90Mi   
+silteme-api-64fb98c867-tc6ps         45m   91Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   7m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   3m    8Mi    
+silteme-web-5674644f59-29khk         7m    53Mi   
+silteme-web-5674644f59-nc7f4         4m    54Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      22m   85Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      12m   96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    184m   9%    2218Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal    182m   9%    3437Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   31m    1%    360Mi    5%    
+ip-10-40-88-179.eu-central-1.compute.internal   18m    0%    332Mi    4%    
+== 16:33:46
+silteme-api cpu: 18%/65%, memory: 35%/80% 2
+silteme-web cpu: 2%/65%, memory: 21%/80% 2
+silteme-worker cpu: 7%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         49m   90Mi   
+silteme-api-64fb98c867-tc6ps         42m   91Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   5m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   3m    8Mi    
+silteme-web-5674644f59-29khk         8m    54Mi   
+silteme-web-5674644f59-nc7f4         5m    54Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      7m    85Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      7m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    151m   7%    2233Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal    143m   7%    3450Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   53m    2%    358Mi    5%    
+ip-10-40-88-179.eu-central-1.compute.internal   18m    0%    334Mi    4%    
+== 16:34:09
+silteme-api-64fb98c867-k2vzs         50m   90Mi   
+silteme-api-64fb98c867-tc6ps         41m   91Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   6m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   3m    8Mi    
+silteme-web-5674644f59-29khk         9m    54Mi   
+silteme-web-5674644f59-nc7f4         1m    54Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      4m    85Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      10m   96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    174m   9%    2238Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal    160m   8%    3449Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   31m    1%    369Mi    5%    
+ip-10-40-88-179.eu-central-1.compute.internal   15m    0%    334Mi    4%    
+== 16:34:57
+silteme-api cpu: 16%/65%, memory: 35%/80% 2
+silteme-web cpu: 2%/65%, memory: 21%/80% 2
+silteme-worker cpu: 5%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         37m   91Mi   
+silteme-api-64fb98c867-tc6ps         38m   91Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   5m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   3m    8Mi    
+silteme-web-5674644f59-29khk         7m    56Mi   
+silteme-web-5674644f59-nc7f4         4m    54Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      8m    85Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      9m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    153m   7%    2237Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal    165m   8%    3452Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   30m    1%    368Mi    5%    
+ip-10-40-88-179.eu-central-1.compute.internal   17m    0%    335Mi    4%    
+== 16:35:29
+silteme-api cpu: 6%/65%, memory: 35%/80% 2
+silteme-web cpu: 1%/65%, memory: 21%/80% 2
+silteme-worker cpu: 7%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         29m   90Mi   
+silteme-api-64fb98c867-tc6ps         41m   91Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   4m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    8Mi    
+silteme-web-5674644f59-29khk         5m    56Mi   
+silteme-web-5674644f59-nc7f4         3m    54Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      9m    85Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      12m   96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    132m   6%    2244Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal    143m   7%    3444Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   31m    1%    401Mi    5%    
+ip-10-40-88-179.eu-central-1.compute.internal   20m    1%    332Mi    4%    
+== 16:35:57
+silteme-api cpu: 17%/65%, memory: 35%/80% 2
+silteme-web cpu: 2%/65%, memory: 21%/80% 2
+silteme-worker cpu: 5%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         44m   90Mi   
+silteme-api-64fb98c867-tc6ps         38m   91Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   5m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   4m    8Mi    
+silteme-web-5674644f59-29khk         2m    56Mi   
+silteme-web-5674644f59-nc7f4         11m   54Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      7m    86Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      5m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    155m   8%    2237Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal    191m   9%    3446Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   33m    1%    409Mi    5%    
+ip-10-40-88-179.eu-central-1.compute.internal   24m    1%    331Mi    4%    
+== 16:36:32
+silteme-api cpu: 17%/65%, memory: 35%/80% 2
+silteme-web cpu: 2%/65%, memory: 21%/80% 2
+silteme-worker cpu: 10%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         39m   90Mi   
+silteme-api-64fb98c867-tc6ps         34m   91Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   4m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   4m    8Mi    
+silteme-web-5674644f59-29khk         1m    56Mi   
+silteme-web-5674644f59-nc7f4         9m    54Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      6m    86Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      7m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    185m   9%    2238Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal    158m   8%    3451Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   28m    1%    415Mi    5%    
+ip-10-40-88-179.eu-central-1.compute.internal   16m    0%    331Mi    4%    
+== 16:37:04
+silteme-api cpu: 16%/65%, memory: 35%/80% 2
+silteme-web cpu: 2%/65%, memory: 21%/80% 2
+silteme-worker cpu: 9%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         15m   90Mi   
+silteme-api-64fb98c867-tc6ps         23m   91Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   2m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   2m    8Mi    
+silteme-web-5674644f59-29khk         3m    57Mi   
+silteme-web-5674644f59-nc7f4         5m    54Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      5m    87Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      8m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    119m   6%    2235Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal    134m   6%    3446Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   46m    2%    426Mi    6%    
+ip-10-40-88-179.eu-central-1.compute.internal   18m    0%    331Mi    4%    
+== 16:37:30
+silteme-api cpu: 20%/65%, memory: 35%/80% 2
+silteme-web cpu: 2%/65%, memory: 21%/80% 2
+silteme-worker cpu: 19%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         64m   90Mi   
+silteme-api-64fb98c867-tc6ps         53m   91Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   5m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   5m    8Mi    
+silteme-web-5674644f59-29khk         6m    56Mi   
+silteme-web-5674644f59-nc7f4         7m    54Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      8m    87Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      9m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    220m   11%   2241Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal    185m   9%    3450Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   44m    2%    453Mi    6%    
+ip-10-40-88-179.eu-central-1.compute.internal   17m    0%    330Mi    4%    
+== 16:37:54
+silteme-api cpu: 23%/65%, memory: 35%/80% 2
+silteme-web cpu: 3%/65%, memory: 21%/80% 2
+silteme-worker cpu: 7%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         64m   90Mi   
+silteme-api-64fb98c867-tc6ps         53m   91Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   5m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   5m    8Mi    
+silteme-web-5674644f59-29khk         7m    56Mi   
+silteme-web-5674644f59-nc7f4         9m    55Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      8m    87Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      7m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    200m   10%   2250Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal    170m   8%    3450Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   31m    1%    454Mi    6%    
+ip-10-40-88-179.eu-central-1.compute.internal   18m    0%    331Mi    4%    
+== 16:38:20
+silteme-api cpu: 22%/65%, memory: 35%/80% 2
+silteme-web cpu: 2%/65%, memory: 21%/80% 2
+silteme-worker cpu: 9%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         55m   90Mi   
+silteme-api-64fb98c867-tc6ps         53m   91Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   6m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   5m    8Mi    
+silteme-web-5674644f59-29khk         6m    56Mi   
+silteme-web-5674644f59-nc7f4         8m    55Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      11m   88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      10m   96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    186m   9%    2252Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal    203m   10%   3454Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   30m    1%    466Mi    6%    
+ip-10-40-88-179.eu-central-1.compute.internal   13m    0%    331Mi    4%    
+== 16:38:46
+silteme-api cpu: 10%/65%, memory: 35%/80% 2
+silteme-web cpu: 1%/65%, memory: 21%/80% 2
+silteme-worker cpu: 7%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         75m   90Mi   
+silteme-api-64fb98c867-tc6ps         74m   91Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   3m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   3m    8Mi    
+silteme-web-5674644f59-29khk         4m    56Mi   
+silteme-web-5674644f59-nc7f4         5m    55Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      7m    87Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      4m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    187m   9%    2265Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal    214m   11%   3452Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   41m    2%    485Mi    6%    
+ip-10-40-88-179.eu-central-1.compute.internal   17m    0%    331Mi    4%    
+== 16:39:09
+silteme-api cpu: 29%/65%, memory: 35%/80% 2
+silteme-web cpu: 4%/65%, memory: 22%/80% 2
+silteme-worker cpu: 6%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         75m   90Mi   
+silteme-api-64fb98c867-tc6ps         74m   91Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   7m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   6m    8Mi    
+silteme-web-5674644f59-29khk         8m    56Mi   
+silteme-web-5674644f59-nc7f4         12m   57Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      5m    87Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      8m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    232m   12%   2305Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    243m   12%   3450Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   64m    3%    525Mi    7%    
+ip-10-40-88-179.eu-central-1.compute.internal   13m    0%    331Mi    4%    
+== 16:39:41
+silteme-api cpu: 36%/65%, memory: 35%/80% 2
+silteme-web cpu: 8%/65%, memory: 22%/80% 2
+silteme-worker cpu: 9%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         90m   91Mi   
+silteme-api-64fb98c867-tc6ps         81m   92Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   8m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   6m    8Mi    
+silteme-web-5674644f59-29khk         12m   56Mi   
+silteme-web-5674644f59-nc7f4         14m   57Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      8m    87Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      7m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    191m   9%    2315Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    180m   9%    3448Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   42m    2%    552Mi    7%    
+ip-10-40-88-179.eu-central-1.compute.internal   22m    1%    331Mi    4%    
+== 16:40:25
+silteme-api cpu: 6%/65%, memory: 35%/80% 2
+silteme-web cpu: 0%/65%, memory: 22%/80% 2
+silteme-worker cpu: 8%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-k2vzs         5m    90Mi   
+silteme-api-64fb98c867-tc6ps         17m   92Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   3m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   3m    8Mi    
+silteme-web-5674644f59-29khk         1m    56Mi   
+silteme-web-5674644f59-nc7f4         2m    57Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      15m   88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      8m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    160m   8%    2315Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    161m   8%    3452Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   70m    3%    527Mi    7%    
+ip-10-40-88-179.eu-central-1.compute.internal   17m    0%    331Mi    4%    
+== 16:41:05
+silteme-api cpu: 37%/65%, memory: 36%/80% 2
+silteme-web cpu: 4%/65%, memory: 22%/80% 2
+silteme-worker cpu: 12%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-k2vzs         133m   91Mi   
+silteme-api-64fb98c867-tc6ps         110m   92Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   10m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   9m     8Mi    
+silteme-web-5674644f59-29khk         1m     56Mi   
+silteme-web-5674644f59-nc7f4         25m    59Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      8m     88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      4m     96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    319m   16%   2320Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    288m   14%   3468Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   69m    3%    609Mi    8%    
+ip-10-40-88-179.eu-central-1.compute.internal   21m    1%    332Mi    4%    
+== 16:41:41
+silteme-api cpu: 48%/65%, memory: 35%/80% 2
+silteme-web cpu: 4%/65%, memory: 22%/80% 2
+silteme-worker cpu: 20%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-k2vzs         127m   91Mi   
+silteme-api-64fb98c867-tc6ps         107m   92Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   9m     8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   9m     9Mi    
+silteme-web-5674644f59-29khk         2m     56Mi   
+silteme-web-5674644f59-nc7f4         26m    60Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      10m    88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      11m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    281m   14%   2320Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    293m   15%   3467Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   48m    2%    615Mi    8%    
+ip-10-40-88-179.eu-central-1.compute.internal   26m    1%    331Mi    4%    
+== 16:42:19
+silteme-api cpu: 23%/65%, memory: 35%/80% 2
+silteme-web cpu: 2%/65%, memory: 22%/80% 2
+silteme-worker cpu: 7%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-k2vzs         32m   91Mi   
+silteme-api-64fb98c867-tc6ps         1m    92Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    8Mi    
+silteme-web-5674644f59-29khk         1m    56Mi   
+silteme-web-5674644f59-nc7f4         2m    60Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      41m   88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      6m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    173m   8%    2307Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    138m   7%    3460Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   146m   7%    571Mi    8%    
+ip-10-40-88-179.eu-central-1.compute.internal   19m    0%    331Mi    4%    
+== 16:42:43
+silteme-api cpu: 24%/65%, memory: 35%/80% 2
+silteme-web cpu: 4%/65%, memory: 22%/80% 2
+silteme-worker cpu: 9%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-k2vzs         159m   94Mi   
+silteme-api-64fb98c867-tc6ps         141m   92Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   12m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   13m    8Mi    
+silteme-web-5674644f59-29khk         20m    59Mi   
+silteme-web-5674644f59-nc7f4         18m    61Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      7m     88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      7m     96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    385m   19%   2302Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    354m   18%   3465Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   110m   5%    654Mi    9%    
+ip-10-40-88-179.eu-central-1.compute.internal   18m    0%    330Mi    4%    
+== 16:43:19
+silteme-api cpu: 63%/65%, memory: 36%/80% 2
+silteme-web cpu: 7%/65%, memory: 23%/80% 2
+silteme-worker cpu: 10%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-k2vzs         172m   94Mi   
+silteme-api-64fb98c867-tc6ps         138m   96Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   18m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   12m    8Mi    
+silteme-web-5674644f59-29khk         15m    59Mi   
+silteme-web-5674644f59-nc7f4         14m    61Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      14m    88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      10m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    396m   20%   2304Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    347m   17%   3464Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   50m    2%    700Mi    9%    
+ip-10-40-88-179.eu-central-1.compute.internal   20m    1%    330Mi    4%    
+== 16:44:01
+silteme-api cpu: 37%/65%, memory: 34%/80% 2
+silteme-web cpu: 3%/65%, memory: 23%/80% 2
+silteme-worker cpu: 13%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-k2vzs         28m   94Mi   
+silteme-api-64fb98c867-tc6ps         53m   81Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    8Mi    
+silteme-web-5674644f59-29khk         1m    59Mi   
+silteme-web-5674644f59-nc7f4         4m    61Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      9m    88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      5m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    105m   5%    2319Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    161m   8%    3461Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   28m    1%    379Mi    5%    
+ip-10-40-88-179.eu-central-1.compute.internal   22m    1%    330Mi    4%    
+== 16:44:34
+silteme-api cpu: 18%/65%, memory: 35%/80% 2
+silteme-web cpu: 1%/65%, memory: 23%/80% 2
+silteme-worker cpu: 33%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-k2vzs         176m   94Mi   
+silteme-api-64fb98c867-tc6ps         193m   91Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   14m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   12m    8Mi    
+silteme-web-5674644f59-29khk         2m     59Mi   
+silteme-web-5674644f59-nc7f4         29m    61Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      9m     88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      12m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    356m   18%   2323Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    422m   21%   3462Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   61m    3%    395Mi    5%    
+ip-10-40-88-179.eu-central-1.compute.internal   17m    0%    331Mi    4%    
+== 16:45:06
+silteme-api cpu: 61%/65%, memory: 36%/80% 2
+silteme-web cpu: 7%/65%, memory: 23%/80% 2
+silteme-worker cpu: 8%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-728rt         176m   76Mi   
+silteme-api-64fb98c867-k2vzs         121m   95Mi   
+silteme-api-64fb98c867-tc6ps         113m   92Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   12m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   10m    8Mi    
+silteme-web-5674644f59-29khk         2m     59Mi   
+silteme-web-5674644f59-nc7f4         19m    61Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      9m     88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      11m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    319m   16%   2329Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    354m   18%   3474Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   88m    4%    426Mi    5%    
+ip-10-40-88-179.eu-central-1.compute.internal   466m   24%   433Mi    6%    
+== 16:45:35
+silteme-api cpu: 34%/65%, memory: 31%/80% 2
+silteme-web cpu: 7%/65%, memory: 23%/80% 2
+silteme-worker cpu: 9%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-728rt         100m   68Mi   
+silteme-api-64fb98c867-k2vzs         97m    95Mi   
+silteme-api-64fb98c867-tc6ps         64m    78Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   25m    8Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   7m     8Mi    
+silteme-web-5674644f59-29khk         1m     59Mi   
+silteme-web-5674644f59-nc7f4         34m    61Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      9m     88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      9m     96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    105m   5%    1968Mi   27%   
+ip-10-40-63-42.eu-central-1.compute.internal    95m    4%    3475Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   17m    0%    383Mi    5%    
+ip-10-40-88-179.eu-central-1.compute.internal   22m    1%    427Mi    6%    
+== 16:46:12
+silteme-api cpu: 26%/65%, memory: 34%/80% 2
+silteme-web cpu: 0%/65%, memory: 23%/80% 2
+silteme-worker cpu: 5%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-728rt         199m   85Mi   
+silteme-api-64fb98c867-k2vzs         166m   95Mi   
+silteme-api-64fb98c867-tc6ps         232m   95Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   37m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   14m    8Mi    
+silteme-web-5674644f59-29khk         27m    60Mi   
+silteme-web-5674644f59-nc7f4         31m    62Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      15m    88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      24m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    500m   25%   1945Mi   27%   
+ip-10-40-63-42.eu-central-1.compute.internal    565m   29%   3518Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   114m   5%    430Mi    6%    
+ip-10-40-88-179.eu-central-1.compute.internal   263m   13%   443Mi    6%    
+== 16:46:42
+silteme-api cpu: 72%/65%, memory: 35%/80% 2
+silteme-web cpu: 8%/65%, memory: 24%/80% 2
+silteme-worker cpu: 48%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-4wtnp         341m   76Mi   
+silteme-api-64fb98c867-728rt         178m   85Mi   
+silteme-api-64fb98c867-k2vzs         175m   94Mi   
+silteme-api-64fb98c867-tc6ps         160m   94Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   22m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   12m    8Mi    
+silteme-web-5674644f59-29khk         18m    62Mi   
+silteme-web-5674644f59-nc7f4         38m    62Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      13m    82Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      12m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    527m   27%   1952Mi   27%   
+ip-10-40-63-42.eu-central-1.compute.internal    515m   26%   3559Mi   50%   
+ip-10-40-82-189.eu-central-1.compute.internal   565m   29%   570Mi    8%    
+ip-10-40-88-179.eu-central-1.compute.internal   212m   10%   443Mi    6%    
+== 16:47:16
+silteme-api cpu: 67%/65%, memory: 34%/80% 2
+silteme-web cpu: 12%/65%, memory: 24%/80% 2
+silteme-worker cpu: 12%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-4wtnp         173m   82Mi   
+silteme-api-64fb98c867-728rt         141m   86Mi   
+silteme-api-64fb98c867-k2vzs         156m   94Mi   
+silteme-api-64fb98c867-tc6ps         157m   95Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   25m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   10m    8Mi    
+silteme-web-5674644f59-29khk         20m    62Mi   
+silteme-web-5674644f59-nc7f4         45m    62Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      11m    83Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      29m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    432m   22%   1958Mi   27%   
+ip-10-40-63-42.eu-central-1.compute.internal    649m   33%   3597Mi   50%   
+ip-10-40-82-189.eu-central-1.compute.internal   353m   18%   588Mi    8%    
+ip-10-40-88-179.eu-central-1.compute.internal   205m   10%   445Mi    6%    
+== 16:47:44
+silteme-api cpu: 40%/65%, memory: 33%/80% 2
+silteme-web cpu: 12%/65%, memory: 24%/80% 2
+silteme-worker cpu: 32%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-4wtnp         250m   82Mi   
+silteme-api-64fb98c867-728rt         116m   86Mi   
+silteme-api-64fb98c867-k2vzs         227m   94Mi   
+silteme-api-64fb98c867-tc6ps         131m   95Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   20m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   13m    8Mi    
+silteme-web-5674644f59-29khk         15m    62Mi   
+silteme-web-5674644f59-nc7f4         23m    62Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      9m     85Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      12m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    508m   26%   1963Mi   27%   
+ip-10-40-63-42.eu-central-1.compute.internal    585m   30%   3623Mi   51%   
+ip-10-40-82-189.eu-central-1.compute.internal   461m   23%   575Mi    8%    
+ip-10-40-88-179.eu-central-1.compute.internal   273m   14%   446Mi    6%    
+== 16:48:21
+silteme-api cpu: 74%/65%, memory: 35%/80% 2
+silteme-web cpu: 16%/65%, memory: 24%/80% 2
+silteme-worker cpu: 14%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-4wtnp         169m   83Mi   
+silteme-api-64fb98c867-728rt         132m   86Mi   
+silteme-api-64fb98c867-bwwtd         182m   75Mi   
+silteme-api-64fb98c867-k2vzs         159m   95Mi   
+silteme-api-64fb98c867-tc6ps         141m   96Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   30m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   17m    8Mi    
+silteme-web-5674644f59-29khk         28m    63Mi   
+silteme-web-5674644f59-nc7f4         32m    62Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      17m    88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      92m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    461m   23%   1974Mi   27%   
+ip-10-40-63-42.eu-central-1.compute.internal    743m   38%   3679Mi   51%   
+ip-10-40-82-189.eu-central-1.compute.internal   380m   19%   604Mi    8%    
+ip-10-40-88-179.eu-central-1.compute.internal   374m   19%   563Mi    7%    
+== 16:48:51
+silteme-api cpu: 55%/65%, memory: 34%/80% 2
+silteme-web cpu: 12%/65%, memory: 24%/80% 2
+silteme-worker cpu: 9%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-4wtnp         151m   84Mi   
+silteme-api-64fb98c867-728rt         153m   87Mi   
+silteme-api-64fb98c867-bwwtd         174m   80Mi   
+silteme-api-64fb98c867-k2vzs         157m   95Mi   
+silteme-api-64fb98c867-tc6ps         146m   96Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   30m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   23m    8Mi    
+silteme-web-5674644f59-29khk         26m    63Mi   
+silteme-web-5674644f59-nc7f4         36m    62Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      11m    88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      10m    96Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    468m   24%   1986Mi   27%   
+ip-10-40-63-42.eu-central-1.compute.internal    439m   22%   3772Mi   53%   
+ip-10-40-82-189.eu-central-1.compute.internal   343m   17%   509Mi    7%    
+ip-10-40-88-179.eu-central-1.compute.internal   355m   18%   569Mi    8%    
+== 16:49:38
+silteme-api-64fb98c867-4wtnp         182m   85Mi   
+silteme-api-64fb98c867-728rt         159m   86Mi   
+silteme-api-64fb98c867-bwwtd         156m   86Mi   
+silteme-api-64fb98c867-k2vzs         180m   94Mi   
+silteme-api-64fb98c867-tc6ps         154m   94Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   32m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   29m    8Mi    
+silteme-web-5674644f59-29khk         23m    63Mi   
+silteme-web-5674644f59-nc7f4         40m    62Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      11m    88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      12m    97Mi   
+== 16:50:42
+silteme-api cpu: 52%/65%, memory: 33%/80% 2
+silteme-web cpu: 14%/65%, memory: 24%/80% 2
+silteme-worker cpu: 9%/70%, memory: 48%/80% 1
+== 16:51:41
+silteme-api cpu: 2%/65%, memory: 28%/80% 2
+silteme-web cpu: 0%/65%, memory: 24%/80% 2
+silteme-worker cpu: 33%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-4w46l         2m    67Mi   
+silteme-api-64fb98c867-4wtnp         2m    74Mi   
+silteme-api-64fb98c867-728rt         2m    74Mi   
+silteme-api-64fb98c867-bwwtd         3m    72Mi   
+silteme-api-64fb98c867-k2vzs         2m    79Mi   
+silteme-api-64fb98c867-tc6ps         2m    79Mi   
+silteme-api-64fb98c867-wqw9h         2m    68Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    8Mi    
+silteme-web-5674644f59-29khk         1m    63Mi   
+silteme-web-5674644f59-nc7f4         1m    62Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      5m    88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      4m    97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    98m   5%    2009Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    97m   5%    3891Mi   54%   
+ip-10-40-82-189.eu-central-1.compute.internal   21m   1%    589Mi    8%    
+ip-10-40-88-179.eu-central-1.compute.internal   30m   1%    623Mi    8%    
+== 16:52:13
+silteme-api cpu: 7%/65%, memory: 29%/80% 2
+silteme-web cpu: 0%/65%, memory: 24%/80% 2
+silteme-worker cpu: 7%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-4w46l         2m    67Mi   
+silteme-api-64fb98c867-4wtnp         40m   79Mi   
+silteme-api-64fb98c867-728rt         2m    74Mi   
+silteme-api-64fb98c867-bwwtd         3m    72Mi   
+silteme-api-64fb98c867-k2vzs         2m    79Mi   
+silteme-api-64fb98c867-tc6ps         6m    79Mi   
+silteme-api-64fb98c867-wqw9h         70m   77Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    8Mi    
+silteme-web-5674644f59-29khk         1m    63Mi   
+silteme-web-5674644f59-nc7f4         2m    62Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      7m    88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      8m    97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    127m   6%    1994Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    112m   5%    3898Mi   54%   
+ip-10-40-82-189.eu-central-1.compute.internal   689m   35%   1309Mi   18%   
+ip-10-40-88-179.eu-central-1.compute.internal   177m   9%    638Mi    8%    
+== 16:52:38
+silteme-api cpu: 64%/65%, memory: 33%/80% 2
+silteme-web cpu: 14%/65%, memory: 24%/80% 2
+silteme-worker cpu: 16%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-4w46l         148m   83Mi   
+silteme-api-64fb98c867-4wtnp         148m   86Mi   
+silteme-api-64fb98c867-728rt         108m   84Mi   
+silteme-api-64fb98c867-bwwtd         118m   86Mi   
+silteme-api-64fb98c867-k2vzs         162m   93Mi   
+silteme-api-64fb98c867-tc6ps         144m   89Mi   
+silteme-api-64fb98c867-wqw9h         137m   81Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   30m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   32m    9Mi    
+silteme-web-5674644f59-29khk         46m    64Mi   
+silteme-web-5674644f59-nc7f4         14m    62Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      9m     89Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      35m    97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    1042m   53%   2217Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal    987m    51%   3492Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   1295m   67%   1457Mi   20%   
+ip-10-40-88-179.eu-central-1.compute.internal   405m    20%   657Mi    9%    
+== 16:53:12
+silteme-api cpu: 48%/65%, memory: 33%/80% 2
+silteme-web cpu: 13%/65%, memory: 24%/80% 2
+silteme-worker cpu: 11%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-4w46l         153m   84Mi   
+silteme-api-64fb98c867-4wtnp         126m   86Mi   
+silteme-api-64fb98c867-728rt         109m   84Mi   
+silteme-api-64fb98c867-bwwtd         106m   86Mi   
+silteme-api-64fb98c867-k2vzs         136m   93Mi   
+silteme-api-64fb98c867-tc6ps         117m   89Mi   
+silteme-api-64fb98c867-wqw9h         110m   81Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   32m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   31m    9Mi    
+silteme-web-5674644f59-29khk         64m    64Mi   
+silteme-web-5674644f59-nc7f4         12m    63Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      11m    89Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      10m    97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    1199m   62%   2314Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    953m    49%   3489Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   1351m   70%   1571Mi   22%   
+ip-10-40-88-179.eu-central-1.compute.internal   399m    20%   660Mi    9%    
+== 16:53:45
+silteme-api cpu: 43%/65%, memory: 33%/80% 2
+silteme-web cpu: 11%/65%, memory: 24%/80% 2
+silteme-worker cpu: 10%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-4w46l         64m    71Mi   
+silteme-api-64fb98c867-4wtnp         85m    87Mi   
+silteme-api-64fb98c867-728rt         47m    85Mi   
+silteme-api-64fb98c867-bwwtd         79m    71Mi   
+silteme-api-64fb98c867-k2vzs         98m    96Mi   
+silteme-api-64fb98c867-tc6ps         57m    90Mi   
+silteme-api-64fb98c867-wqw9h         131m   79Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   14m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   27m    9Mi    
+silteme-web-5674644f59-29khk         19m    48Mi   
+silteme-web-5674644f59-nc7f4         9m     63Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      9m     89Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      9m     98Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    218m   11%   1956Mi   27%   
+ip-10-40-63-42.eu-central-1.compute.internal    410m   21%   3533Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   619m   32%   1155Mi   16%   
+ip-10-40-88-179.eu-central-1.compute.internal   448m   23%   647Mi    9%    
+== 16:54:15
+silteme-api cpu: 58%/65%, memory: 34%/80% 2
+silteme-web cpu: 13%/65%, memory: 23%/80% 2
+silteme-worker cpu: 8%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-4w46l         147m   84Mi   
+silteme-api-64fb98c867-4wtnp         114m   89Mi   
+silteme-api-64fb98c867-728rt         122m   87Mi   
+silteme-api-64fb98c867-bwwtd         128m   86Mi   
+silteme-api-64fb98c867-k2vzs         134m   94Mi   
+silteme-api-64fb98c867-tc6ps         113m   94Mi   
+silteme-api-64fb98c867-wqw9h         127m   86Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   29m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   30m    9Mi    
+silteme-web-5674644f59-29khk         30m    57Mi   
+silteme-web-5674644f59-nc7f4         37m    63Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      10m    90Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      8m     97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    1063m   55%   1994Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    940m    48%   3684Mi   51%   
+ip-10-40-82-189.eu-central-1.compute.internal   1397m   72%   1497Mi   21%   
+ip-10-40-88-179.eu-central-1.compute.internal   447m    23%   667Mi    9%    
+== 16:54:48
+silteme-api cpu: 46%/65%, memory: 34%/80% 2
+silteme-web cpu: 12%/65%, memory: 23%/80% 2
+silteme-worker cpu: 10%/70%, memory: 49%/80% 1
+silteme-api-64fb98c867-4w46l         130m   84Mi   
+silteme-api-64fb98c867-4wtnp         118m   89Mi   
+silteme-api-64fb98c867-728rt         111m   87Mi   
+silteme-api-64fb98c867-bwwtd         112m   87Mi   
+silteme-api-64fb98c867-k2vzs         131m   94Mi   
+silteme-api-64fb98c867-tc6ps         118m   94Mi   
+silteme-api-64fb98c867-wqw9h         114m   85Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   31m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   31m    9Mi    
+silteme-web-5674644f59-29khk         38m    56Mi   
+silteme-web-5674644f59-nc7f4         44m    63Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      8m     91Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      8m     97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    1255m   65%   2001Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    1014m   52%   3856Mi   54%   
+ip-10-40-82-189.eu-central-1.compute.internal   1400m   72%   1748Mi   24%   
+ip-10-40-88-179.eu-central-1.compute.internal   421m    21%   667Mi    9%    
+== 16:55:15
+silteme-api cpu: 47%/65%, memory: 35%/80% 2
+silteme-web cpu: 13%/65%, memory: 23%/80% 2
+silteme-worker cpu: 10%/70%, memory: 49%/80% 1
+silteme-api-64fb98c867-4w46l         102m   85Mi   
+silteme-api-64fb98c867-4wtnp         119m   90Mi   
+silteme-api-64fb98c867-728rt         80m    72Mi   
+silteme-api-64fb98c867-bwwtd         93m    87Mi   
+silteme-api-64fb98c867-k2vzs         122m   95Mi   
+silteme-api-64fb98c867-tc6ps         110m   95Mi   
+silteme-api-64fb98c867-wqw9h         106m   86Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   18m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   19m    9Mi    
+silteme-web-5674644f59-29khk         32m    57Mi   
+silteme-web-5674644f59-nc7f4         26m    63Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      12m    92Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      6m     97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    731m   37%   2047Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    664m   34%   3493Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   691m   35%   787Mi    11%   
+ip-10-40-88-179.eu-central-1.compute.internal   256m   13%   657Mi    9%    
+== 16:55:40
+silteme-api cpu: 14%/65%, memory: 28%/80% 2
+silteme-web cpu: 1%/65%, memory: 23%/80% 2
+silteme-worker cpu: 7%/70%, memory: 49%/80% 1
+silteme-api-64fb98c867-4w46l         1m    71Mi   
+silteme-api-64fb98c867-4wtnp         2m    73Mi   
+silteme-api-64fb98c867-728rt         2m    73Mi   
+silteme-api-64fb98c867-bwwtd         2m    72Mi   
+silteme-api-64fb98c867-k2vzs         3m    80Mi   
+silteme-api-64fb98c867-tc6ps         3m    79Mi   
+silteme-api-64fb98c867-wqw9h         2m    72Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         1m    57Mi   
+silteme-web-5674644f59-nc7f4         2m    63Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      8m    92Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      6m    97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    109m   5%    2032Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    107m   5%    3482Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   20m    1%    756Mi    10%   
+ip-10-40-88-179.eu-central-1.compute.internal   34m    1%    625Mi    8%    
+== 16:56:15
+silteme-api cpu: 0%/65%, memory: 29%/80% 2
+silteme-web cpu: 0%/65%, memory: 23%/80% 2
+silteme-worker cpu: 5%/70%, memory: 49%/80% 1
+silteme-api-64fb98c867-4w46l         2m    71Mi   
+silteme-api-64fb98c867-4wtnp         1m    73Mi   
+silteme-api-64fb98c867-728rt         2m    73Mi   
+silteme-api-64fb98c867-bwwtd         2m    73Mi   
+silteme-api-64fb98c867-k2vzs         2m    80Mi   
+silteme-api-64fb98c867-tc6ps         1m    80Mi   
+silteme-api-64fb98c867-wqw9h         3m    73Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         4m    59Mi   
+silteme-web-5674644f59-nc7f4         2m    63Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      18m   81Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      8m    97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    112m   5%    2010Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    88m    4%    3480Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   19m    0%    758Mi    10%   
+ip-10-40-88-179.eu-central-1.compute.internal   36m    1%    626Mi    8%    
+== 16:56:42
+silteme-api cpu: 8%/65%, memory: 30%/80% 2
+silteme-web cpu: 1%/65%, memory: 24%/80% 2
+silteme-worker cpu: 7%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-4w46l         23m   77Mi   
+silteme-api-64fb98c867-4wtnp         70m   82Mi   
+silteme-api-64fb98c867-728rt         1m    73Mi   
+silteme-api-64fb98c867-bwwtd         1m    73Mi   
+silteme-api-64fb98c867-k2vzs         1m    80Mi   
+silteme-api-64fb98c867-tc6ps         1m    80Mi   
+silteme-api-64fb98c867-wqw9h         53m   81Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   11m   9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         4m    59Mi   
+silteme-web-5674644f59-nc7f4         1m    63Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      8m    81Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      7m    97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    91m    4%    1999Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    108m   5%    3471Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   158m   8%    928Mi    13%   
+ip-10-40-88-179.eu-central-1.compute.internal   167m   8%    645Mi    9%    
+== 16:57:08
+silteme-api cpu: 49%/65%, memory: 33%/80% 2
+silteme-web cpu: 13%/65%, memory: 24%/80% 2
+silteme-worker cpu: 17%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-4w46l         157m   85Mi   
+silteme-api-64fb98c867-4wtnp         143m   88Mi   
+silteme-api-64fb98c867-728rt         177m   86Mi   
+silteme-api-64fb98c867-bwwtd         154m   86Mi   
+silteme-api-64fb98c867-k2vzs         169m   91Mi   
+silteme-api-64fb98c867-tc6ps         138m   92Mi   
+silteme-api-64fb98c867-wqw9h         150m   85Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   26m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   39m    9Mi    
+silteme-web-5674644f59-29khk         31m    60Mi   
+silteme-web-5674644f59-nc7f4         46m    64Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      13m    83Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      7m     97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    843m    43%   2096Mi   29%   
+ip-10-40-63-42.eu-central-1.compute.internal    861m    44%   3506Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   1080m   55%   1083Mi   15%   
+ip-10-40-88-179.eu-central-1.compute.internal   1241m   64%   824Mi    11%   
+== 16:57:33
+silteme-api cpu: 54%/65%, memory: 34%/80% 2
+silteme-web cpu: 17%/65%, memory: 24%/80% 2
+silteme-worker cpu: 13%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-4w46l         129m   85Mi   
+silteme-api-64fb98c867-4wtnp         137m   88Mi   
+silteme-api-64fb98c867-728rt         112m   87Mi   
+silteme-api-64fb98c867-bwwtd         117m   86Mi   
+silteme-api-64fb98c867-k2vzs         136m   93Mi   
+silteme-api-64fb98c867-tc6ps         129m   92Mi   
+silteme-api-64fb98c867-wqw9h         114m   86Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   26m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   39m    9Mi    
+silteme-web-5674644f59-29khk         38m    60Mi   
+silteme-web-5674644f59-nc7f4         37m    64Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      9m     84Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      9m     97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    942m    48%   2252Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal    859m    44%   3508Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   1056m   54%   1136Mi   15%   
+ip-10-40-88-179.eu-central-1.compute.internal   388m    20%   826Mi    11%   
+== 16:57:56
+silteme-api cpu: 49%/65%, memory: 34%/80% 2
+silteme-web cpu: 15%/65%, memory: 24%/80% 2
+silteme-worker cpu: 12%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-4w46l         125m   85Mi   
+silteme-api-64fb98c867-4wtnp         117m   88Mi   
+silteme-api-64fb98c867-728rt         116m   87Mi   
+silteme-api-64fb98c867-bwwtd         107m   86Mi   
+silteme-api-64fb98c867-k2vzs         127m   93Mi   
+silteme-api-64fb98c867-tc6ps         121m   93Mi   
+silteme-api-64fb98c867-wqw9h         99m    87Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   25m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   40m    9Mi    
+silteme-web-5674644f59-29khk         33m    60Mi   
+silteme-web-5674644f59-nc7f4         46m    64Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      12m    85Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      13m    97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    889m    46%   2258Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal    870m    45%   3496Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   1026m   53%   1140Mi   16%   
+ip-10-40-88-179.eu-central-1.compute.internal   396m    20%   827Mi    11%   
+== 16:58:20
+silteme-api cpu: 45%/65%, memory: 34%/80% 2
+silteme-web cpu: 12%/65%, memory: 24%/80% 2
+silteme-worker cpu: 8%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-4w46l         30m    72Mi   
+silteme-api-64fb98c867-4wtnp         13m    73Mi   
+silteme-api-64fb98c867-728rt         55m    72Mi   
+silteme-api-64fb98c867-bwwtd         56m    86Mi   
+silteme-api-64fb98c867-k2vzs         55m    77Mi   
+silteme-api-64fb98c867-tc6ps         13m    80Mi   
+silteme-api-64fb98c867-wqw9h         102m   87Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   6m     9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   21m    9Mi    
+silteme-web-5674644f59-29khk         10m    60Mi   
+silteme-web-5674644f59-nc7f4         17m    46Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      9m     85Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      9m     97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    110m   5%    2318Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    220m   11%   3466Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   68m    3%    758Mi    10%   
+ip-10-40-88-179.eu-central-1.compute.internal   72m    3%    784Mi    11%   
+== 16:58:46
+silteme-api cpu: 6%/65%, memory: 30%/80% 2
+silteme-web cpu: 0%/65%, memory: 21%/80% 2
+silteme-worker cpu: 6%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-4w46l         1m    76Mi   
+silteme-api-64fb98c867-4wtnp         1m    77Mi   
+silteme-api-64fb98c867-728rt         1m    77Mi   
+silteme-api-64fb98c867-bwwtd         2m    76Mi   
+silteme-api-64fb98c867-k2vzs         30m   84Mi   
+silteme-api-64fb98c867-tc6ps         11m   83Mi   
+silteme-api-64fb98c867-wqw9h         15m   78Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         1m    60Mi   
+silteme-web-5674644f59-nc7f4         1m    47Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      6m    86Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      8m    97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    130m   6%    2358Mi   33%   
+ip-10-40-63-42.eu-central-1.compute.internal    180m   9%    3485Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   16m    0%    766Mi    10%   
+ip-10-40-88-179.eu-central-1.compute.internal   32m    1%    799Mi    11%   
+== 16:59:15
+silteme-api cpu: 8%/65%, memory: 31%/80% 2
+silteme-web cpu: 0%/65%, memory: 21%/80% 2
+silteme-worker cpu: 6%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-4w46l         1m    79Mi   
+silteme-api-64fb98c867-4wtnp         2m    81Mi   
+silteme-api-64fb98c867-728rt         2m    80Mi   
+silteme-api-64fb98c867-bwwtd         2m    79Mi   
+silteme-api-64fb98c867-k2vzs         2m    85Mi   
+silteme-api-64fb98c867-tc6ps         2m    86Mi   
+silteme-api-64fb98c867-wqw9h         1m    79Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         2m    60Mi   
+silteme-web-5674644f59-nc7f4         1m    47Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      8m    86Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      7m    97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    99m    5%    2345Mi   33%   
+ip-10-40-63-42.eu-central-1.compute.internal    110m   5%    3465Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   30m    1%    774Mi    10%   
+ip-10-40-88-179.eu-central-1.compute.internal   29m    1%    806Mi    11%   
+== 16:59:42
+silteme-api cpu: 0%/65%, memory: 31%/80% 2
+silteme-web cpu: 0%/65%, memory: 21%/80% 2
+silteme-worker cpu: 6%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-4w46l         1m    79Mi   
+silteme-api-64fb98c867-4wtnp         1m    81Mi   
+silteme-api-64fb98c867-728rt         1m    80Mi   
+silteme-api-64fb98c867-bwwtd         1m    79Mi   
+silteme-api-64fb98c867-k2vzs         2m    85Mi   
+silteme-api-64fb98c867-tc6ps         1m    85Mi   
+silteme-api-64fb98c867-wqw9h         1m    79Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         2m    60Mi   
+silteme-web-5674644f59-nc7f4         2m    47Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      6m    87Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      5m    97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    102m   5%    2349Mi   33%   
+ip-10-40-63-42.eu-central-1.compute.internal    104m   5%    3477Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   14m    0%    775Mi    10%   
+ip-10-40-88-179.eu-central-1.compute.internal   34m    1%    813Mi    11%   
+== 17:00:11
+silteme-api cpu: 0%/65%, memory: 31%/80% 2
+silteme-web cpu: 0%/65%, memory: 21%/80% 2
+silteme-worker cpu: 4%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-4w46l         1m    79Mi   
+silteme-api-64fb98c867-4wtnp         1m    81Mi   
+silteme-api-64fb98c867-728rt         1m    80Mi   
+silteme-api-64fb98c867-bwwtd         1m    79Mi   
+silteme-api-64fb98c867-k2vzs         2m    85Mi   
+silteme-api-64fb98c867-tc6ps         1m    85Mi   
+silteme-api-64fb98c867-wqw9h         1m    78Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         1m    60Mi   
+silteme-web-5674644f59-nc7f4         1m    47Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      5m    87Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      4m    97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    109m   5%    2351Mi   33%   
+ip-10-40-63-42.eu-central-1.compute.internal    129m   6%    3488Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   22m    1%    772Mi    10%   
+ip-10-40-88-179.eu-central-1.compute.internal   39m    2%    810Mi    11%   
+== 17:00:37
+silteme-api cpu: 0%/65%, memory: 31%/80% 2
+silteme-web cpu: 0%/65%, memory: 21%/80% 2
+silteme-worker cpu: 7%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-4w46l         1m    79Mi   
+silteme-api-64fb98c867-4wtnp         1m    81Mi   
+silteme-api-64fb98c867-728rt         2m    80Mi   
+silteme-api-64fb98c867-bwwtd         1m    79Mi   
+silteme-api-64fb98c867-k2vzs         1m    85Mi   
+silteme-api-64fb98c867-tc6ps         1m    86Mi   
+silteme-api-64fb98c867-wqw9h         2m    78Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         1m    60Mi   
+silteme-web-5674644f59-nc7f4         2m    47Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      7m    87Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      6m    97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    126m   6%    2337Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    114m   5%    3489Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   18m    0%    772Mi    10%   
+ip-10-40-88-179.eu-central-1.compute.internal   39m    2%    811Mi    11%   
+== 17:01:06
+silteme-api cpu: 0%/65%, memory: 31%/80% 2
+silteme-web cpu: 0%/65%, memory: 21%/80% 2
+silteme-worker cpu: 6%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-4w46l         1m    79Mi   
+silteme-api-64fb98c867-4wtnp         1m    81Mi   
+silteme-api-64fb98c867-728rt         1m    80Mi   
+silteme-api-64fb98c867-bwwtd         1m    79Mi   
+silteme-api-64fb98c867-k2vzs         2m    85Mi   
+silteme-api-64fb98c867-tc6ps         1m    85Mi   
+silteme-api-64fb98c867-wqw9h         1m    78Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         1m    60Mi   
+silteme-web-5674644f59-nc7f4         2m    48Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      6m    87Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      7m    97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    102m   5%    2336Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    95m    4%    3480Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   19m    0%    772Mi    10%   
+ip-10-40-88-179.eu-central-1.compute.internal   42m    2%    812Mi    11%   
+== 17:01:34
+silteme-api cpu: 0%/65%, memory: 31%/80% 2
+silteme-web cpu: 0%/65%, memory: 21%/80% 2
+silteme-worker cpu: 5%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-4w46l         1m    79Mi   
+silteme-api-64fb98c867-4wtnp         1m    81Mi   
+silteme-api-64fb98c867-728rt         2m    80Mi   
+silteme-api-64fb98c867-bwwtd         1m    79Mi   
+silteme-api-64fb98c867-k2vzs         1m    85Mi   
+silteme-api-64fb98c867-tc6ps         1m    86Mi   
+silteme-api-64fb98c867-wqw9h         1m    78Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         1m    60Mi   
+silteme-web-5674644f59-nc7f4         2m    48Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      5m    88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      5m    97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    92m    4%    2334Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    110m   5%    3481Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   63m    3%    772Mi    10%   
+ip-10-40-88-179.eu-central-1.compute.internal   31m    1%    814Mi    11%   
+== 17:02:01
+silteme-api cpu: 0%/65%, memory: 31%/80% 2
+silteme-web cpu: 0%/65%, memory: 21%/80% 2
+silteme-worker cpu: 7%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-4w46l         7m    79Mi   
+silteme-api-64fb98c867-4wtnp         8m    81Mi   
+silteme-api-64fb98c867-728rt         14m   80Mi   
+silteme-api-64fb98c867-bwwtd         10m   79Mi   
+silteme-api-64fb98c867-k2vzs         12m   85Mi   
+silteme-api-64fb98c867-tc6ps         1m    86Mi   
+silteme-api-64fb98c867-wqw9h         9m    79Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   2m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   1m    9Mi    
+silteme-web-5674644f59-29khk         1m    60Mi   
+silteme-web-5674644f59-nc7f4         2m    48Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      14m   88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      6m    97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    215m   11%   2304Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    179m   9%    3459Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   64m    3%    791Mi    11%   
+ip-10-40-88-179.eu-central-1.compute.internal   63m    3%    809Mi    11%   
+== 17:02:32
+silteme-api cpu: 18%/65%, memory: 32%/80% 2
+silteme-web cpu: 3%/65%, memory: 21%/80% 2
+silteme-worker cpu: 11%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-4w46l         75m   79Mi   
+silteme-api-64fb98c867-4wtnp         56m   82Mi   
+silteme-api-64fb98c867-bwwtd         77m   80Mi   
+silteme-api-64fb98c867-k2vzs         89m   87Mi   
+silteme-api-64fb98c867-tc6ps         74m   87Mi   
+silteme-api-64fb98c867-wqw9h         71m   80Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   9m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   18m   9Mi    
+silteme-web-5674644f59-29khk         17m   61Mi   
+silteme-web-5674644f59-nc7f4         22m   57Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      12m   88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      13m   97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    309m   16%   2311Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    319m   16%   3476Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   264m   13%   809Mi    11%   
+ip-10-40-88-179.eu-central-1.compute.internal   212m   10%   733Mi    10%   
+== 17:02:56
+silteme-api cpu: 32%/65%, memory: 32%/80% 2
+silteme-web cpu: 9%/65%, memory: 23%/80% 2
+silteme-worker cpu: 10%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-4w46l         75m   79Mi   
+silteme-api-64fb98c867-4wtnp         75m   82Mi   
+silteme-api-64fb98c867-k2vzs         93m   87Mi   
+silteme-api-64fb98c867-tc6ps         84m   87Mi   
+silteme-api-64fb98c867-wqw9h         80m   80Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   9m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   21m   9Mi    
+silteme-web-5674644f59-29khk         22m   61Mi   
+silteme-web-5674644f59-nc7f4         26m   57Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      8m    88Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      12m   97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    306m   15%   2320Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    309m   16%   3476Mi   48%   
+ip-10-40-82-189.eu-central-1.compute.internal   287m   14%   817Mi    11%   
+ip-10-40-88-179.eu-central-1.compute.internal   154m   7%    717Mi    10%   
+== 17:03:24
+silteme-api cpu: 37%/65%, memory: 32%/80% 2
+silteme-web cpu: 7%/65%, memory: 23%/80% 2
+silteme-worker cpu: 12%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-k2vzs         60m   87Mi   
+silteme-api-64fb98c867-tc6ps         31m   87Mi   
+silteme-api-64fb98c867-wqw9h         43m   81Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   6m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   7m    9Mi    
+silteme-web-5674644f59-29khk         5m    61Mi   
+silteme-web-5674644f59-nc7f4         22m   60Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      12m   89Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      8m    97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    241m   12%   2344Mi   33%   
+ip-10-40-63-42.eu-central-1.compute.internal    223m   11%   3487Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   115m   5%    679Mi    9%    
+ip-10-40-88-179.eu-central-1.compute.internal   81m    4%    717Mi    10%   
+== 17:04:02
+silteme-api cpu: 4%/65%, memory: 33%/80% 2
+silteme-web cpu: 1%/65%, memory: 23%/80% 2
+silteme-worker cpu: 8%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-k2vzs         305m   93Mi   
+silteme-api-64fb98c867-tc6ps         129m   92Mi   
+silteme-api-64fb98c867-wqw9h         265m   88Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   10m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   43m    9Mi    
+silteme-web-5674644f59-29khk         29m    62Mi   
+silteme-web-5674644f59-nc7f4         5m     60Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      7m     89Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      9m     97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    663m   34%   2366Mi   33%   
+ip-10-40-63-42.eu-central-1.compute.internal    564m   29%   3492Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   110m   5%    731Mi    10%   
+ip-10-40-88-179.eu-central-1.compute.internal   293m   15%   725Mi    10%   
+== 17:04:33
+silteme-api cpu: 175%/65%, memory: 39%/80% 2
+silteme-web cpu: 28%/65%, memory: 24%/80% 2
+silteme-worker cpu: 24%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-k2vzs         448m   102Mi   
+silteme-api-64fb98c867-png9k         331m   80Mi    
+silteme-api-64fb98c867-tc6ps         416m   102Mi   
+silteme-api-64fb98c867-wqw9h         371m   95Mi    
+silteme-api-64fb98c867-xpwvb         332m   81Mi    
+silteme-pgbouncer-778dbcb944-pl9kc   33m    9Mi     
+silteme-pgbouncer-778dbcb944-zhxvk   66m    9Mi     
+silteme-web-5674644f59-29khk         98m    62Mi    
+silteme-web-5674644f59-nc7f4         67m    61Mi    
+silteme-worker-6d6dcbd9f4-5dhm6      24m    89Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      33m    97Mi    
+ip-10-40-16-39.eu-central-1.compute.internal    1095m   56%   1996Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    881m    45%   3587Mi   50%   
+ip-10-40-82-189.eu-central-1.compute.internal   616m    31%   902Mi    12%   
+ip-10-40-88-179.eu-central-1.compute.internal   791m    40%   812Mi    11%   
+== 17:05:02
+silteme-api cpu: 127%/65%, memory: 35%/80% 2
+silteme-web cpu: 28%/65%, memory: 24%/80% 2
+silteme-worker cpu: 28%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-2frm7         246m   76Mi    
+silteme-api-64fb98c867-9pqz5         295m   83Mi    
+silteme-api-64fb98c867-dgn9f         322m   75Mi    
+silteme-api-64fb98c867-k2vzs         283m   103Mi   
+silteme-api-64fb98c867-png9k         262m   85Mi    
+silteme-api-64fb98c867-tc6ps         237m   100Mi   
+silteme-api-64fb98c867-wqw9h         253m   95Mi    
+silteme-api-64fb98c867-xpwvb         312m   86Mi    
+silteme-api-64fb98c867-zdk5j         350m   75Mi    
+silteme-api-64fb98c867-zgg6g         348m   75Mi    
+silteme-pgbouncer-778dbcb944-pl9kc   39m    10Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   53m    9Mi     
+silteme-web-5674644f59-29khk         91m    62Mi    
+silteme-web-5674644f59-nc7f4         65m    62Mi    
+silteme-worker-6d6dcbd9f4-5dhm6      25m    89Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      27m    98Mi    
+ip-10-40-16-39.eu-central-1.compute.internal    619m    32%   2027Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    821m    42%   3675Mi   51%   
+ip-10-40-82-189.eu-central-1.compute.internal   1296m   67%   1125Mi   15%   
+ip-10-40-88-179.eu-central-1.compute.internal   1097m   56%   973Mi    13%   
+== 17:05:29
+silteme-api cpu: 64%/65%, memory: 32%/80% 2
+silteme-web cpu: 24%/65%, memory: 24%/80% 2
+silteme-worker cpu: 26%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-2frm7         126m   81Mi    
+silteme-api-64fb98c867-9pqz5         222m   83Mi    
+silteme-api-64fb98c867-dgn9f         136m   66Mi    
+silteme-api-64fb98c867-k2vzs         188m   103Mi   
+silteme-api-64fb98c867-png9k         151m   86Mi    
+silteme-api-64fb98c867-tc6ps         151m   101Mi   
+silteme-api-64fb98c867-wqw9h         157m   97Mi    
+silteme-api-64fb98c867-xpwvb         176m   85Mi    
+silteme-api-64fb98c867-zdk5j         143m   67Mi    
+silteme-api-64fb98c867-zgg6g         158m   66Mi    
+silteme-pgbouncer-778dbcb944-pl9kc   32m    9Mi     
+silteme-pgbouncer-778dbcb944-zhxvk   52m    9Mi     
+silteme-web-5674644f59-29khk         84m    62Mi    
+silteme-web-5674644f59-nc7f4         37m    62Mi    
+silteme-worker-6d6dcbd9f4-5dhm6      23m    89Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      29m    98Mi    
+ip-10-40-16-39.eu-central-1.compute.internal    379m   19%   2031Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    431m   22%   3704Mi   52%   
+ip-10-40-82-189.eu-central-1.compute.internal   665m   34%   1086Mi   15%   
+ip-10-40-88-179.eu-central-1.compute.internal   622m   32%   973Mi    13%   
+== 17:05:53
+silteme-api cpu: 44%/65%, memory: 31%/80% 2
+silteme-web cpu: 16%/65%, memory: 24%/80% 2
+silteme-worker cpu: 10%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-2frm7         329m   85Mi   
+silteme-api-64fb98c867-9pqz5         318m   89Mi   
+silteme-api-64fb98c867-dgn9f         355m   86Mi   
+silteme-api-64fb98c867-k2vzs         378m   95Mi   
+silteme-api-64fb98c867-png9k         312m   88Mi   
+silteme-api-64fb98c867-tc6ps         317m   96Mi   
+silteme-api-64fb98c867-wqw9h         343m   88Mi   
+silteme-api-64fb98c867-xpwvb         296m   88Mi   
+silteme-api-64fb98c867-zdk5j         362m   88Mi   
+silteme-api-64fb98c867-zgg6g         341m   84Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   72m    9Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   83m    9Mi    
+silteme-web-5674644f59-29khk         184m   63Mi   
+silteme-web-5674644f59-nc7f4         95m    62Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      47m    90Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      47m    97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    1072m   55%   2101Mi   29%   
+ip-10-40-63-42.eu-central-1.compute.internal    1137m   58%   3802Mi   53%   
+ip-10-40-82-189.eu-central-1.compute.internal   1782m   92%   1265Mi   17%   
+ip-10-40-88-179.eu-central-1.compute.internal   1521m   78%   1069Mi   15%   
+== 17:06:27
+silteme-api-64fb98c867-2frm7         186m   88Mi   
+silteme-api-64fb98c867-9pqz5         193m   89Mi   
+silteme-api-64fb98c867-d9kfn         209m   86Mi   
+silteme-api-64fb98c867-dgn9f         191m   88Mi   
+silteme-api-64fb98c867-fkpxc         211m   85Mi   
+silteme-api-64fb98c867-k2vzs         222m   97Mi   
+silteme-api-64fb98c867-mwzvk         225m   84Mi   
+silteme-api-64fb98c867-pjvgb         247m   87Mi   
+silteme-api-64fb98c867-png9k         174m   89Mi   
+silteme-api-64fb98c867-q6qx5         249m   86Mi   
+silteme-api-64fb98c867-tc6ps         199m   96Mi   
+silteme-api-64fb98c867-wqw9h         188m   92Mi   
+silteme-api-64fb98c867-xpwvb         203m   90Mi   
+silteme-api-64fb98c867-zdk5j         197m   90Mi   
+silteme-api-64fb98c867-zgg6g         199m   89Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   63m    10Mi   
+silteme-pgbouncer-778dbcb944-zhxvk   73m    10Mi   
+silteme-web-5674644f59-29khk         101m   65Mi   
+silteme-web-5674644f59-nc7f4         86m    64Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      42m    90Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      49m    98Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    977m    50%   2224Mi   31%   
+ip-10-40-63-42.eu-central-1.compute.internal    809m    41%   3512Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   1684m   87%   1514Mi   21%   
+ip-10-40-88-179.eu-central-1.compute.internal   1675m   86%   1260Mi   17%   
+== 17:07:13
+silteme-api cpu: 29%/65%, memory: 30%/80% 2
+silteme-web cpu: 9%/65%, memory: 21%/80% 2
+silteme-worker cpu: 30%/70%, memory: 49%/80% 1
+silteme-api-64fb98c867-2frm7         139m   84Mi   
+silteme-api-64fb98c867-9pqz5         1m     71Mi   
+silteme-api-64fb98c867-d9kfn         58m    76Mi   
+silteme-api-64fb98c867-dgn9f         121m   84Mi   
+silteme-api-64fb98c867-fkpxc         26m    72Mi   
+silteme-api-64fb98c867-k2vzs         60m    86Mi   
+silteme-api-64fb98c867-mwzvk         1m     69Mi   
+silteme-api-64fb98c867-pjvgb         16m    70Mi   
+silteme-api-64fb98c867-png9k         7m     77Mi   
+silteme-api-64fb98c867-q6qx5         14m    69Mi   
+silteme-api-64fb98c867-tc6ps         27m    83Mi   
+silteme-api-64fb98c867-wqw9h         31m    79Mi   
+silteme-api-64fb98c867-xpwvb         13m    72Mi   
+silteme-api-64fb98c867-zdk5j         28m    75Mi   
+silteme-api-64fb98c867-zgg6g         14m    74Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   4m     10Mi   
+silteme-pgbouncer-778dbcb944-zhxvk   20m    10Mi   
+silteme-web-5674644f59-29khk         29m    65Mi   
+silteme-web-5674644f59-nc7f4         48m    56Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      12m    90Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      11m    98Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    1168m   60%    2358Mi   33%   
+ip-10-40-63-42.eu-central-1.compute.internal    1022m   52%    3521Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   1993m   103%   1595Mi   22%   
+ip-10-40-88-179.eu-central-1.compute.internal   1945m   100%   1257Mi   17%   
+== 17:07:57
+silteme-api cpu: 102%/65%, memory: 35%/80% 2
+silteme-web cpu: 53%/65%, memory: 25%/80% 2
+silteme-worker cpu: 51%/70%, memory: 49%/80% 1
+silteme-api-64fb98c867-2frm7         254m   88Mi   
+silteme-api-64fb98c867-9pqz5         257m   89Mi   
+silteme-api-64fb98c867-d9kfn         253m   89Mi   
+silteme-api-64fb98c867-dgn9f         245m   89Mi   
+silteme-api-64fb98c867-fkpxc         254m   86Mi   
+silteme-api-64fb98c867-k2vzs         292m   95Mi   
+silteme-api-64fb98c867-mwzvk         254m   92Mi   
+silteme-api-64fb98c867-pjvgb         232m   88Mi   
+silteme-api-64fb98c867-png9k         265m   90Mi   
+silteme-api-64fb98c867-q6qx5         254m   89Mi   
+silteme-api-64fb98c867-tc6ps         259m   97Mi   
+silteme-api-64fb98c867-wqw9h         255m   91Mi   
+silteme-api-64fb98c867-xpwvb         265m   89Mi   
+silteme-api-64fb98c867-zdk5j         270m   90Mi   
+silteme-api-64fb98c867-zgg6g         250m   92Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   73m    10Mi   
+silteme-pgbouncer-778dbcb944-zhxvk   83m    10Mi   
+silteme-web-5674644f59-29khk         98m    65Mi   
+silteme-web-5674644f59-nc7f4         168m   67Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      56m    91Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      47m    97Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    964m    49%   1994Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    1105m   57%   3707Mi   52%   
+ip-10-40-82-189.eu-central-1.compute.internal   1843m   95%   1691Mi   23%   
+ip-10-40-88-179.eu-central-1.compute.internal   1793m   92%   1277Mi   17%   
+== 17:08:25
+silteme-api cpu: 97%/65%, memory: 35%/80% 2
+silteme-web cpu: 34%/65%, memory: 25%/80% 2
+silteme-worker cpu: 65%/70%, memory: 50%/80% 1
+silteme-api-64fb98c867-2frm7         176m   89Mi   
+silteme-api-64fb98c867-9pqz5         150m   90Mi   
+silteme-api-64fb98c867-d9kfn         142m   89Mi   
+silteme-api-64fb98c867-dgn9f         139m   90Mi   
+silteme-api-64fb98c867-fkpxc         237m   89Mi   
+silteme-api-64fb98c867-k2vzs         232m   96Mi   
+silteme-api-64fb98c867-mwzvk         173m   91Mi   
+silteme-api-64fb98c867-pjvgb         229m   92Mi   
+silteme-api-64fb98c867-png9k         215m   92Mi   
+silteme-api-64fb98c867-q6qx5         244m   91Mi   
+silteme-api-64fb98c867-tc6ps         253m   95Mi   
+silteme-api-64fb98c867-wqw9h         190m   91Mi   
+silteme-api-64fb98c867-xpwvb         177m   92Mi   
+silteme-api-64fb98c867-zdk5j         190m   92Mi   
+silteme-api-64fb98c867-zgg6g         227m   92Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   36m    11Mi   
+silteme-pgbouncer-778dbcb944-zhxvk   80m    11Mi   
+silteme-web-5674644f59-29khk         69m    65Mi   
+silteme-web-5674644f59-nc7f4         89m    68Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      60m    95Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      53m    98Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    622m    32%   1998Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    870m    45%   3830Mi   53%   
+ip-10-40-82-189.eu-central-1.compute.internal   1186m   61%   1746Mi   24%   
+ip-10-40-88-179.eu-central-1.compute.internal   1129m   58%   1277Mi   17%   
+== 17:08:51
+silteme-api cpu: 70%/65%, memory: 36%/80% 2
+silteme-web cpu: 22%/65%, memory: 26%/80% 2
+silteme-worker cpu: 61%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-2frm7         131m   71Mi   
+silteme-api-64fb98c867-9pqz5         50m    91Mi   
+silteme-api-64fb98c867-d9kfn         184m   89Mi   
+silteme-api-64fb98c867-dgn9f         57m    91Mi   
+silteme-api-64fb98c867-fkpxc         120m   89Mi   
+silteme-api-64fb98c867-k2vzs         73m    97Mi   
+silteme-api-64fb98c867-mwzvk         172m   91Mi   
+silteme-api-64fb98c867-pjvgb         165m   92Mi   
+silteme-api-64fb98c867-png9k         154m   93Mi   
+silteme-api-64fb98c867-q6qx5         169m   90Mi   
+silteme-api-64fb98c867-tc6ps         108m   98Mi   
+silteme-api-64fb98c867-wqw9h         118m   93Mi   
+silteme-api-64fb98c867-xpwvb         164m   91Mi   
+silteme-api-64fb98c867-zdk5j         87m    93Mi   
+silteme-api-64fb98c867-zgg6g         152m   92Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   40m    11Mi   
+silteme-pgbouncer-778dbcb944-zhxvk   50m    11Mi   
+silteme-web-5674644f59-29khk         54m    65Mi   
+silteme-web-5674644f59-nc7f4         29m    68Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      63m    89Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      37m    99Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    426m   22%   2005Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    509m   26%   3966Mi   55%   
+ip-10-40-82-189.eu-central-1.compute.internal   598m   30%   1229Mi   17%   
+ip-10-40-88-179.eu-central-1.compute.internal   586m   30%   1280Mi   18%   
+== 17:09:17
+silteme-api cpu: 43%/65%, memory: 33%/80% 2
+silteme-web cpu: 16%/65%, memory: 26%/80% 2
+silteme-worker cpu: 21%/70%, memory: 49%/80% 1
+silteme-api-64fb98c867-2frm7         240m   90Mi   
+silteme-api-64fb98c867-9pqz5         203m   90Mi   
+silteme-api-64fb98c867-d9kfn         244m   91Mi   
+silteme-api-64fb98c867-dgn9f         238m   91Mi   
+silteme-api-64fb98c867-fkpxc         254m   91Mi   
+silteme-api-64fb98c867-k2vzs         252m   96Mi   
+silteme-api-64fb98c867-mwzvk         253m   90Mi   
+silteme-api-64fb98c867-pjvgb         245m   89Mi   
+silteme-api-64fb98c867-png9k         206m   92Mi   
+silteme-api-64fb98c867-q6qx5         151m   88Mi   
+silteme-api-64fb98c867-tc6ps         234m   94Mi   
+silteme-api-64fb98c867-wqw9h         256m   92Mi   
+silteme-api-64fb98c867-xpwvb         261m   93Mi   
+silteme-api-64fb98c867-zdk5j         203m   94Mi   
+silteme-api-64fb98c867-zgg6g         193m   94Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   51m    11Mi   
+silteme-pgbouncer-778dbcb944-zhxvk   69m    11Mi   
+silteme-web-5674644f59-29khk         59m    65Mi   
+silteme-web-5674644f59-nc7f4         83m    68Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      47m    90Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      67m    98Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    1036m   53%    2133Mi   30%   
+ip-10-40-63-42.eu-central-1.compute.internal    935m    48%    3541Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   1985m   102%   1963Mi   27%   
+ip-10-40-88-179.eu-central-1.compute.internal   1936m   100%   1284Mi   18%   
+== 17:09:44
+silteme-api cpu: 67%/65%, memory: 36%/80% 2
+silteme-web cpu: 23%/65%, memory: 26%/80% 2
+silteme-worker cpu: 54%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-2frm7         142m   91Mi   
+silteme-api-64fb98c867-9pqz5         166m   94Mi   
+silteme-api-64fb98c867-d9kfn         115m   93Mi   
+silteme-api-64fb98c867-dgn9f         155m   92Mi   
+silteme-api-64fb98c867-fkpxc         127m   92Mi   
+silteme-api-64fb98c867-k2vzs         138m   97Mi   
+silteme-api-64fb98c867-mwzvk         151m   92Mi   
+silteme-api-64fb98c867-pjvgb         140m   94Mi   
+silteme-api-64fb98c867-png9k         125m   95Mi   
+silteme-api-64fb98c867-q6qx5         121m   92Mi   
+silteme-api-64fb98c867-tc6ps         219m   99Mi   
+silteme-api-64fb98c867-wqw9h         185m   93Mi   
+silteme-api-64fb98c867-xpwvb         161m   93Mi   
+silteme-api-64fb98c867-zdk5j         174m   97Mi   
+silteme-api-64fb98c867-zgg6g         60m    94Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   37m    10Mi   
+silteme-pgbouncer-778dbcb944-zhxvk   39m    11Mi   
+silteme-web-5674644f59-29khk         36m    65Mi   
+silteme-web-5674644f59-nc7f4         47m    68Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      54m    81Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      40m    98Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    681m    35%   2323Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    625m    32%   3552Mi   50%   
+ip-10-40-82-189.eu-central-1.compute.internal   1078m   55%   1962Mi   27%   
+ip-10-40-88-179.eu-central-1.compute.internal   893m    46%   1292Mi   18%   
+== 17:10:10
+silteme-api cpu: 61%/65%, memory: 36%/80% 2
+silteme-web cpu: 16%/65%, memory: 26%/80% 2
+silteme-worker cpu: 47%/70%, memory: 46%/80% 1
+silteme-api-64fb98c867-2frm7         90m    91Mi    
+silteme-api-64fb98c867-9pqz5         207m   94Mi    
+silteme-api-64fb98c867-d9kfn         115m   93Mi    
+silteme-api-64fb98c867-dgn9f         134m   94Mi    
+silteme-api-64fb98c867-fkpxc         161m   94Mi    
+silteme-api-64fb98c867-k2vzs         182m   98Mi    
+silteme-api-64fb98c867-mwzvk         290m   103Mi   
+silteme-api-64fb98c867-pjvgb         323m   99Mi    
+silteme-api-64fb98c867-png9k         173m   95Mi    
+silteme-api-64fb98c867-q6qx5         136m   93Mi    
+silteme-api-64fb98c867-tc6ps         120m   98Mi    
+silteme-api-64fb98c867-wqw9h         69m    92Mi    
+silteme-api-64fb98c867-xpwvb         187m   95Mi    
+silteme-api-64fb98c867-zdk5j         81m    95Mi    
+silteme-api-64fb98c867-zgg6g         301m   104Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   29m    11Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   50m    11Mi    
+silteme-web-5674644f59-29khk         62m    65Mi    
+silteme-web-5674644f59-nc7f4         55m    68Mi    
+silteme-worker-6d6dcbd9f4-5dhm6      50m    90Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      66m    98Mi    
+ip-10-40-16-39.eu-central-1.compute.internal    1049m   54%   2462Mi   34%   
+ip-10-40-63-42.eu-central-1.compute.internal    902m    46%   3558Mi   50%   
+ip-10-40-82-189.eu-central-1.compute.internal   1265m   65%   1981Mi   27%   
+ip-10-40-88-179.eu-central-1.compute.internal   1422m   73%   1318Mi   18%   
+== 17:10:38
+silteme-api cpu: 69%/65%, memory: 37%/80% 2
+silteme-web cpu: 22%/65%, memory: 26%/80% 2
+silteme-worker cpu: 52%/70%, memory: 49%/80% 1
+silteme-api-64fb98c867-2frm7         159m   94Mi    
+silteme-api-64fb98c867-9pqz5         73m    95Mi    
+silteme-api-64fb98c867-d9kfn         167m   95Mi    
+silteme-api-64fb98c867-dgn9f         126m   94Mi    
+silteme-api-64fb98c867-fkpxc         95m    94Mi    
+silteme-api-64fb98c867-k2vzs         158m   104Mi   
+silteme-api-64fb98c867-mwzvk         54m    103Mi   
+silteme-api-64fb98c867-pjvgb         132m   99Mi    
+silteme-api-64fb98c867-png9k         180m   95Mi    
+silteme-api-64fb98c867-q6qx5         133m   95Mi    
+silteme-api-64fb98c867-tc6ps         102m   99Mi    
+silteme-api-64fb98c867-wqw9h         181m   94Mi    
+silteme-api-64fb98c867-xpwvb         177m   96Mi    
+silteme-api-64fb98c867-zdk5j         131m   96Mi    
+silteme-api-64fb98c867-zgg6g         88m    102Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   37m    11Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   30m    11Mi    
+silteme-web-5674644f59-29khk         56m    65Mi    
+silteme-web-5674644f59-nc7f4         39m    68Mi    
+silteme-worker-6d6dcbd9f4-5dhm6      62m    95Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      55m    82Mi    
+ip-10-40-16-39.eu-central-1.compute.internal    124m   6%    1963Mi   27%   
+ip-10-40-63-42.eu-central-1.compute.internal    143m   7%    3604Mi   50%   
+ip-10-40-82-189.eu-central-1.compute.internal   126m   6%    1126Mi   15%   
+ip-10-40-88-179.eu-central-1.compute.internal   146m   7%    1162Mi   16%   
+== 17:11:09
+silteme-api cpu: 42%/65%, memory: 34%/80% 2
+silteme-web cpu: 0%/65%, memory: 21%/80% 2
+silteme-worker cpu: 7%/70%, memory: 43%/80% 1
+silteme-api-64fb98c867-2frm7         121m   91Mi    
+silteme-api-64fb98c867-9pqz5         76m    89Mi    
+silteme-api-64fb98c867-d9kfn         386m   100Mi   
+silteme-api-64fb98c867-dgn9f         132m   89Mi    
+silteme-api-64fb98c867-fkpxc         111m   88Mi    
+silteme-api-64fb98c867-k2vzs         325m   99Mi    
+silteme-api-64fb98c867-mwzvk         78m    90Mi    
+silteme-api-64fb98c867-pjvgb         137m   89Mi    
+silteme-api-64fb98c867-png9k         147m   98Mi    
+silteme-api-64fb98c867-q6qx5         187m   93Mi    
+silteme-api-64fb98c867-tc6ps         111m   97Mi    
+silteme-api-64fb98c867-wqw9h         114m   90Mi    
+silteme-api-64fb98c867-xpwvb         131m   102Mi   
+silteme-api-64fb98c867-zdk5j         116m   86Mi    
+silteme-api-64fb98c867-zgg6g         122m   90Mi    
+silteme-pgbouncer-778dbcb944-pl9kc   29m    11Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   43m    11Mi    
+silteme-web-5674644f59-29khk         36m    65Mi    
+silteme-web-5674644f59-nc7f4         64m    60Mi    
+silteme-worker-6d6dcbd9f4-5dhm6      39m    89Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      54m    90Mi    
+ip-10-40-16-39.eu-central-1.compute.internal    728m    37%   2029Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    827m    42%   3829Mi   53%   
+ip-10-40-82-189.eu-central-1.compute.internal   1204m   62%   2155Mi   30%   
+ip-10-40-88-179.eu-central-1.compute.internal   1272m   65%   1298Mi   18%   
+== 17:11:53
+silteme-api cpu: 64%/65%, memory: 36%/80% 2
+silteme-web cpu: 23%/65%, memory: 24%/80% 2
+silteme-worker cpu: 63%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-2frm7         173m   95Mi    
+silteme-api-64fb98c867-9pqz5         153m   91Mi    
+silteme-api-64fb98c867-d9kfn         167m   88Mi    
+silteme-api-64fb98c867-dgn9f         40m    86Mi    
+silteme-api-64fb98c867-fkpxc         250m   100Mi   
+silteme-api-64fb98c867-k2vzs         85m    103Mi   
+silteme-api-64fb98c867-mwzvk         74m    95Mi    
+silteme-api-64fb98c867-pjvgb         167m   94Mi    
+silteme-api-64fb98c867-png9k         86m    105Mi   
+silteme-api-64fb98c867-q6qx5         147m   94Mi    
+silteme-api-64fb98c867-tc6ps         134m   97Mi    
+silteme-api-64fb98c867-wqw9h         148m   92Mi    
+silteme-api-64fb98c867-xpwvb         207m   92Mi    
+silteme-api-64fb98c867-zdk5j         174m   93Mi    
+silteme-api-64fb98c867-zgg6g         174m   94Mi    
+silteme-pgbouncer-778dbcb944-pl9kc   32m    11Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   37m    11Mi    
+silteme-web-5674644f59-29khk         35m    65Mi    
+silteme-web-5674644f59-nc7f4         44m    63Mi    
+silteme-worker-6d6dcbd9f4-5dhm6      46m    92Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      40m    95Mi    
+ip-10-40-16-39.eu-central-1.compute.internal    644m    33%   2080Mi   29%   
+ip-10-40-63-42.eu-central-1.compute.internal    823m    42%   4012Mi   56%   
+ip-10-40-82-189.eu-central-1.compute.internal   1282m   66%   2160Mi   30%   
+ip-10-40-88-179.eu-central-1.compute.internal   1314m   68%   1304Mi   18%   
+== 17:12:27
+silteme-api cpu: 58%/65%, memory: 37%/80% 2
+silteme-web cpu: 15%/65%, memory: 25%/80% 2
+silteme-worker cpu: 43%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-2frm7         31m    94Mi    
+silteme-api-64fb98c867-9pqz5         79m    91Mi    
+silteme-api-64fb98c867-d9kfn         171m   91Mi    
+silteme-api-64fb98c867-dgn9f         181m   91Mi    
+silteme-api-64fb98c867-fkpxc         47m    101Mi   
+silteme-api-64fb98c867-k2vzs         121m   103Mi   
+silteme-api-64fb98c867-mwzvk         169m   95Mi    
+silteme-api-64fb98c867-pjvgb         104m   94Mi    
+silteme-api-64fb98c867-png9k         56m    105Mi   
+silteme-api-64fb98c867-q6qx5         71m    93Mi    
+silteme-api-64fb98c867-tc6ps         84m    98Mi    
+silteme-api-64fb98c867-wqw9h         84m    93Mi    
+silteme-api-64fb98c867-xpwvb         114m   95Mi    
+silteme-api-64fb98c867-zdk5j         65m    93Mi    
+silteme-api-64fb98c867-zgg6g         102m   94Mi    
+silteme-pgbouncer-778dbcb944-pl9kc   18m    11Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   35m    11Mi    
+silteme-web-5674644f59-29khk         28m    65Mi    
+silteme-web-5674644f59-nc7f4         44m    63Mi    
+silteme-worker-6d6dcbd9f4-5dhm6      41m    91Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      52m    86Mi    
+ip-10-40-16-39.eu-central-1.compute.internal    329m   17%   2096Mi   29%   
+ip-10-40-63-42.eu-central-1.compute.internal    537m   27%   3547Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   416m   21%   2128Mi   29%   
+ip-10-40-88-179.eu-central-1.compute.internal   391m   20%   1227Mi   17%   
+== 17:12:53
+silteme-api cpu: 28%/65%, memory: 34%/80% 2
+silteme-web cpu: 12%/65%, memory: 25%/80% 2
+silteme-worker cpu: 42%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-2frm7         43m   94Mi    
+silteme-api-64fb98c867-9pqz5         23m   81Mi    
+silteme-api-64fb98c867-d9kfn         19m   79Mi    
+silteme-api-64fb98c867-dgn9f         23m   77Mi    
+silteme-api-64fb98c867-fkpxc         34m   100Mi   
+silteme-api-64fb98c867-k2vzs         18m   83Mi    
+silteme-api-64fb98c867-mwzvk         28m   76Mi    
+silteme-api-64fb98c867-pjvgb         24m   94Mi    
+silteme-api-64fb98c867-png9k         23m   76Mi    
+silteme-api-64fb98c867-q6qx5         61m   98Mi    
+silteme-api-64fb98c867-tc6ps         25m   98Mi    
+silteme-api-64fb98c867-wqw9h         19m   77Mi    
+silteme-api-64fb98c867-xpwvb         47m   76Mi    
+silteme-api-64fb98c867-zdk5j         28m   76Mi    
+silteme-api-64fb98c867-zgg6g         21m   93Mi    
+silteme-pgbouncer-778dbcb944-pl9kc   21m   11Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   17m   11Mi    
+silteme-web-5674644f59-29khk         23m   65Mi    
+silteme-web-5674644f59-nc7f4         19m   63Mi    
+silteme-worker-6d6dcbd9f4-5dhm6      13m   91Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      15m   91Mi    
+ip-10-40-16-39.eu-central-1.compute.internal    233m   12%   2098Mi   29%   
+ip-10-40-63-42.eu-central-1.compute.internal    196m   10%   3527Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   227m   11%   1160Mi   16%   
+ip-10-40-88-179.eu-central-1.compute.internal   169m   8%    1219Mi   17%   
+== 17:13:18
+silteme-api cpu: 46%/65%, memory: 34%/80% 2
+silteme-web cpu: 10%/65%, memory: 25%/80% 2
+silteme-worker cpu: 10%/70%, memory: 47%/80% 1
+silteme-api-64fb98c867-2frm7         149m   91Mi    
+silteme-api-64fb98c867-9pqz5         184m   97Mi    
+silteme-api-64fb98c867-d9kfn         121m   93Mi    
+silteme-api-64fb98c867-dgn9f         165m   95Mi    
+silteme-api-64fb98c867-fkpxc         157m   90Mi    
+silteme-api-64fb98c867-k2vzs         152m   97Mi    
+silteme-api-64fb98c867-mwzvk         111m   93Mi    
+silteme-api-64fb98c867-pjvgb         152m   92Mi    
+silteme-api-64fb98c867-png9k         120m   91Mi    
+silteme-api-64fb98c867-q6qx5         232m   98Mi    
+silteme-api-64fb98c867-tc6ps         194m   100Mi   
+silteme-api-64fb98c867-wqw9h         193m   91Mi    
+silteme-api-64fb98c867-xpwvb         171m   90Mi    
+silteme-api-64fb98c867-zdk5j         232m   94Mi    
+silteme-api-64fb98c867-zgg6g         137m   79Mi    
+silteme-pgbouncer-778dbcb944-pl9kc   27m    11Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   40m    11Mi    
+silteme-web-5674644f59-29khk         30m    65Mi    
+silteme-web-5674644f59-nc7f4         42m    63Mi    
+silteme-worker-6d6dcbd9f4-5dhm6      26m    92Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      38m    92Mi    
+ip-10-40-16-39.eu-central-1.compute.internal    680m    35%   2282Mi   32%   
+ip-10-40-63-42.eu-central-1.compute.internal    640m    33%   3546Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   1092m   56%   2180Mi   30%   
+ip-10-40-88-179.eu-central-1.compute.internal   833m    43%   1276Mi   17%   
+== 17:13:45
+silteme-api cpu: 43%/65%, memory: 36%/80% 2
+silteme-web cpu: 15%/65%, memory: 25%/80% 2
+silteme-worker cpu: 56%/70%, memory: 49%/80% 1
+silteme-api-64fb98c867-2frm7         123m   111Mi   
+silteme-api-64fb98c867-9pqz5         53m    100Mi   
+silteme-api-64fb98c867-d9kfn         92m    93Mi    
+silteme-api-64fb98c867-dgn9f         178m   96Mi    
+silteme-api-64fb98c867-fkpxc         190m   91Mi    
+silteme-api-64fb98c867-k2vzs         238m   98Mi    
+silteme-api-64fb98c867-mwzvk         237m   97Mi    
+silteme-api-64fb98c867-pjvgb         169m   94Mi    
+silteme-api-64fb98c867-png9k         39m    95Mi    
+silteme-api-64fb98c867-q6qx5         172m   94Mi    
+silteme-api-64fb98c867-tc6ps         70m    103Mi   
+silteme-api-64fb98c867-wqw9h         176m   97Mi    
+silteme-api-64fb98c867-xpwvb         92m    92Mi    
+silteme-api-64fb98c867-zdk5j         124m   95Mi    
+silteme-api-64fb98c867-zgg6g         233m   96Mi    
+silteme-pgbouncer-778dbcb944-pl9kc   30m    11Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   38m    11Mi    
+silteme-web-5674644f59-29khk         21m    65Mi    
+silteme-web-5674644f59-nc7f4         43m    64Mi    
+silteme-worker-6d6dcbd9f4-5dhm6      34m    92Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      47m    92Mi    
+ip-10-40-16-39.eu-central-1.compute.internal    824m    42%   2398Mi   33%   
+ip-10-40-63-42.eu-central-1.compute.internal    537m    27%   3548Mi   49%   
+ip-10-40-82-189.eu-central-1.compute.internal   1071m   55%   2283Mi   32%   
+ip-10-40-88-179.eu-central-1.compute.internal   1583m   82%   1306Mi   18%   
+== 17:14:13
+silteme-api cpu: 58%/65%, memory: 38%/80% 2
+silteme-web cpu: 12%/65%, memory: 25%/80% 2
+silteme-worker cpu: 31%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-2frm7         58m    87Mi    
+silteme-api-64fb98c867-9pqz5         35m    100Mi   
+silteme-api-64fb98c867-d9kfn         173m   97Mi    
+silteme-api-64fb98c867-dgn9f         98m    96Mi    
+silteme-api-64fb98c867-fkpxc         154m   95Mi    
+silteme-api-64fb98c867-k2vzs         170m   97Mi    
+silteme-api-64fb98c867-mwzvk         52m    96Mi    
+silteme-api-64fb98c867-pjvgb         169m   94Mi    
+silteme-api-64fb98c867-png9k         97m    96Mi    
+silteme-api-64fb98c867-q6qx5         69m    95Mi    
+silteme-api-64fb98c867-tc6ps         3m     103Mi   
+silteme-api-64fb98c867-wqw9h         30m    94Mi    
+silteme-api-64fb98c867-xpwvb         118m   96Mi    
+silteme-api-64fb98c867-zdk5j         135m   95Mi    
+silteme-api-64fb98c867-zgg6g         233m   96Mi    
+silteme-pgbouncer-778dbcb944-pl9kc   17m    11Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   30m    11Mi    
+silteme-web-5674644f59-29khk         12m    65Mi    
+silteme-web-5674644f59-nc7f4         34m    64Mi    
+silteme-worker-6d6dcbd9f4-5dhm6      34m    92Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      29m    92Mi    
+ip-10-40-16-39.eu-central-1.compute.internal    507m   26%   2000Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    653m   33%   3552Mi   50%   
+ip-10-40-82-189.eu-central-1.compute.internal   818m   42%   2261Mi   31%   
+ip-10-40-88-179.eu-central-1.compute.internal   335m   17%   1210Mi   17%   
+== 17:14:36
+silteme-api cpu: 22%/65%, memory: 33%/80% 2
+silteme-web cpu: 3%/65%, memory: 25%/80% 2
+silteme-worker cpu: 20%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-2frm7         23m    92Mi    
+silteme-api-64fb98c867-9pqz5         21m    77Mi    
+silteme-api-64fb98c867-d9kfn         35m    88Mi    
+silteme-api-64fb98c867-dgn9f         33m    79Mi    
+silteme-api-64fb98c867-fkpxc         31m    81Mi    
+silteme-api-64fb98c867-k2vzs         51m    88Mi    
+silteme-api-64fb98c867-mwzvk         42m    83Mi    
+silteme-api-64fb98c867-pjvgb         12m    77Mi    
+silteme-api-64fb98c867-png9k         15m    76Mi    
+silteme-api-64fb98c867-q6qx5         15m    78Mi    
+silteme-api-64fb98c867-tc6ps         65m    100Mi   
+silteme-api-64fb98c867-wqw9h         56m    82Mi    
+silteme-api-64fb98c867-xpwvb         28m    85Mi    
+silteme-api-64fb98c867-zdk5j         133m   110Mi   
+silteme-api-64fb98c867-zgg6g         19m    84Mi    
+silteme-pgbouncer-778dbcb944-pl9kc   12m    11Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   17m    11Mi    
+silteme-web-5674644f59-29khk         20m    65Mi    
+silteme-web-5674644f59-nc7f4         22m    64Mi    
+silteme-worker-6d6dcbd9f4-5dhm6      28m    91Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      31m    92Mi    
+ip-10-40-16-39.eu-central-1.compute.internal    308m   15%   1985Mi   27%   
+ip-10-40-63-42.eu-central-1.compute.internal    427m   22%   3666Mi   51%   
+ip-10-40-82-189.eu-central-1.compute.internal   367m   19%   2428Mi   34%   
+ip-10-40-88-179.eu-central-1.compute.internal   434m   22%   1247Mi   17%   
+== 17:15:00
+silteme-api cpu: 26%/65%, memory: 34%/80% 2
+silteme-web cpu: 11%/65%, memory: 25%/80% 2
+silteme-worker cpu: 29%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-2frm7         34m   92Mi    
+silteme-api-64fb98c867-9pqz5         24m   83Mi    
+silteme-api-64fb98c867-d9kfn         9m    92Mi    
+silteme-api-64fb98c867-dgn9f         19m   83Mi    
+silteme-api-64fb98c867-fkpxc         7m    85Mi    
+silteme-api-64fb98c867-k2vzs         21m   89Mi    
+silteme-api-64fb98c867-mwzvk         11m   83Mi    
+silteme-api-64fb98c867-pjvgb         32m   82Mi    
+silteme-api-64fb98c867-png9k         45m   84Mi    
+silteme-api-64fb98c867-q6qx5         19m   82Mi    
+silteme-api-64fb98c867-tc6ps         88m   116Mi   
+silteme-api-64fb98c867-wqw9h         42m   84Mi    
+silteme-api-64fb98c867-xpwvb         25m   85Mi    
+silteme-api-64fb98c867-zdk5j         26m   77Mi    
+silteme-api-64fb98c867-zgg6g         35m   86Mi    
+silteme-pgbouncer-778dbcb944-pl9kc   17m   11Mi    
+silteme-pgbouncer-778dbcb944-zhxvk   11m   11Mi    
+silteme-web-5674644f59-29khk         6m    65Mi    
+silteme-web-5674644f59-nc7f4         26m   64Mi    
+silteme-worker-6d6dcbd9f4-5dhm6      25m   92Mi    
+silteme-worker-6d6dcbd9f4-jvvhz      12m   92Mi    
+ip-10-40-16-39.eu-central-1.compute.internal    178m   9%    2005Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    193m   10%   3684Mi   51%   
+ip-10-40-82-189.eu-central-1.compute.internal   145m   7%    1207Mi   16%   
+ip-10-40-88-179.eu-central-1.compute.internal   157m   8%    1223Mi   17%   
+== 17:15:27
+silteme-api cpu: 11%/65%, memory: 34%/80% 2
+silteme-web cpu: 2%/65%, memory: 22%/80% 2
+silteme-worker cpu: 11%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-2frm7         2m    91Mi   
+silteme-api-64fb98c867-9pqz5         2m    82Mi   
+silteme-api-64fb98c867-d9kfn         6m    92Mi   
+silteme-api-64fb98c867-dgn9f         2m    82Mi   
+silteme-api-64fb98c867-fkpxc         2m    85Mi   
+silteme-api-64fb98c867-k2vzs         2m    89Mi   
+silteme-api-64fb98c867-mwzvk         11m   83Mi   
+silteme-api-64fb98c867-pjvgb         2m    82Mi   
+silteme-api-64fb98c867-png9k         2m    83Mi   
+silteme-api-64fb98c867-q6qx5         2m    82Mi   
+silteme-api-64fb98c867-tc6ps         6m    87Mi   
+silteme-api-64fb98c867-wqw9h         1m    84Mi   
+silteme-api-64fb98c867-xpwvb         2m    85Mi   
+silteme-api-64fb98c867-zdk5j         3m    78Mi   
+silteme-api-64fb98c867-zgg6g         2m    86Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   2m    10Mi   
+silteme-pgbouncer-778dbcb944-zhxvk   2m    11Mi   
+silteme-web-5674644f59-29khk         1m    65Mi   
+silteme-web-5674644f59-nc7f4         9m    47Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      11m   92Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      11m   92Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    95m    4%    2006Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    105m   5%    3659Mi   51%   
+ip-10-40-82-189.eu-central-1.compute.internal   37m    1%    1200Mi   16%   
+ip-10-40-88-179.eu-central-1.compute.internal   37m    1%    1226Mi   17%   
+== 17:15:53
+silteme-api cpu: 0%/65%, memory: 33%/80% 2
+silteme-web cpu: 0%/65%, memory: 22%/80% 2
+silteme-worker cpu: 9%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-2frm7         1m    91Mi   
+silteme-api-64fb98c867-9pqz5         1m    82Mi   
+silteme-api-64fb98c867-d9kfn         1m    91Mi   
+silteme-api-64fb98c867-dgn9f         2m    82Mi   
+silteme-api-64fb98c867-fkpxc         1m    85Mi   
+silteme-api-64fb98c867-k2vzs         2m    89Mi   
+silteme-api-64fb98c867-mwzvk         1m    83Mi   
+silteme-api-64fb98c867-pjvgb         1m    82Mi   
+silteme-api-64fb98c867-png9k         2m    83Mi   
+silteme-api-64fb98c867-q6qx5         1m    82Mi   
+silteme-api-64fb98c867-tc6ps         4m    87Mi   
+silteme-api-64fb98c867-wqw9h         2m    84Mi   
+silteme-api-64fb98c867-xpwvb         1m    85Mi   
+silteme-api-64fb98c867-zdk5j         8m    78Mi   
+silteme-api-64fb98c867-zgg6g         2m    86Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    10Mi   
+silteme-pgbouncer-778dbcb944-zhxvk   1m    11Mi   
+silteme-web-5674644f59-29khk         1m    65Mi   
+silteme-web-5674644f59-nc7f4         1m    48Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      6m    91Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      7m    92Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    101m   5%    1990Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    78m    4%    3669Mi   51%   
+ip-10-40-82-189.eu-central-1.compute.internal   35m    1%    1200Mi   16%   
+ip-10-40-88-179.eu-central-1.compute.internal   42m    2%    1227Mi   17%   
+== 17:16:24
+silteme-api cpu: 0%/65%, memory: 33%/80% 2
+silteme-web cpu: 0%/65%, memory: 22%/80% 2
+silteme-worker cpu: 5%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-2frm7         1m    91Mi   
+silteme-api-64fb98c867-9pqz5         1m    82Mi   
+silteme-api-64fb98c867-d9kfn         3m    91Mi   
+silteme-api-64fb98c867-dgn9f         1m    82Mi   
+silteme-api-64fb98c867-fkpxc         1m    85Mi   
+silteme-api-64fb98c867-k2vzs         2m    88Mi   
+silteme-api-64fb98c867-mwzvk         2m    82Mi   
+silteme-api-64fb98c867-pjvgb         1m    82Mi   
+silteme-api-64fb98c867-png9k         1m    83Mi   
+silteme-api-64fb98c867-q6qx5         1m    82Mi   
+silteme-api-64fb98c867-tc6ps         1m    87Mi   
+silteme-api-64fb98c867-wqw9h         1m    84Mi   
+silteme-api-64fb98c867-xpwvb         1m    85Mi   
+silteme-api-64fb98c867-zdk5j         1m    77Mi   
+silteme-api-64fb98c867-zgg6g         2m    86Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   2m    10Mi   
+silteme-pgbouncer-778dbcb944-zhxvk   1m    11Mi   
+silteme-web-5674644f59-29khk         1m    65Mi   
+silteme-web-5674644f59-nc7f4         2m    48Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      8m    91Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      10m   92Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    102m   5%    1999Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    145m   7%    3686Mi   51%   
+ip-10-40-82-189.eu-central-1.compute.internal   27m    1%    1201Mi   16%   
+ip-10-40-88-179.eu-central-1.compute.internal   37m    1%    1225Mi   17%   
+== 17:16:53
+silteme-api cpu: 0%/65%, memory: 33%/80% 2
+silteme-web cpu: 0%/65%, memory: 22%/80% 2
+silteme-worker cpu: 6%/70%, memory: 48%/80% 1
+silteme-api-64fb98c867-2frm7         2m    91Mi   
+silteme-api-64fb98c867-9pqz5         1m    82Mi   
+silteme-api-64fb98c867-d9kfn         1m    91Mi   
+silteme-api-64fb98c867-dgn9f         1m    82Mi   
+silteme-api-64fb98c867-fkpxc         1m    85Mi   
+silteme-api-64fb98c867-k2vzs         1m    88Mi   
+silteme-api-64fb98c867-mwzvk         1m    82Mi   
+silteme-api-64fb98c867-pjvgb         1m    82Mi   
+silteme-api-64fb98c867-png9k         1m    83Mi   
+silteme-api-64fb98c867-q6qx5         1m    82Mi   
+silteme-api-64fb98c867-tc6ps         1m    87Mi   
+silteme-api-64fb98c867-wqw9h         1m    84Mi   
+silteme-api-64fb98c867-xpwvb         1m    85Mi   
+silteme-api-64fb98c867-zdk5j         1m    77Mi   
+silteme-api-64fb98c867-zgg6g         1m    85Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    10Mi   
+silteme-pgbouncer-778dbcb944-zhxvk   1m    11Mi   
+silteme-web-5674644f59-29khk         1m    65Mi   
+silteme-web-5674644f59-nc7f4         1m    48Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      7m    91Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      7m    92Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    95m    4%    1987Mi   27%   
+ip-10-40-63-42.eu-central-1.compute.internal    101m   5%    3668Mi   51%   
+ip-10-40-82-189.eu-central-1.compute.internal   32m    1%    1201Mi   16%   
+ip-10-40-88-179.eu-central-1.compute.internal   44m    2%    1238Mi   17%   
+== 17:17:33
+silteme-api-64fb98c867-2frm7         2m    91Mi   
+silteme-api-64fb98c867-9pqz5         1m    82Mi   
+silteme-api-64fb98c867-d9kfn         2m    91Mi   
+silteme-api-64fb98c867-dgn9f         1m    82Mi   
+silteme-api-64fb98c867-fkpxc         2m    85Mi   
+silteme-api-64fb98c867-k2vzs         1m    89Mi   
+silteme-api-64fb98c867-mwzvk         1m    82Mi   
+silteme-api-64fb98c867-pjvgb         1m    82Mi   
+silteme-api-64fb98c867-png9k         1m    83Mi   
+silteme-api-64fb98c867-q6qx5         1m    82Mi   
+silteme-api-64fb98c867-tc6ps         1m    87Mi   
+silteme-api-64fb98c867-wqw9h         1m    84Mi   
+silteme-api-64fb98c867-xpwvb         1m    85Mi   
+silteme-api-64fb98c867-zdk5j         1m    77Mi   
+silteme-api-64fb98c867-zgg6g         1m    85Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    11Mi   
+silteme-pgbouncer-778dbcb944-zhxvk   1m    11Mi   
+silteme-web-5674644f59-29khk         1m    65Mi   
+silteme-web-5674644f59-nc7f4         1m    48Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      4m    91Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      5m    92Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    95m   4%    1990Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    97m   5%    3672Mi   51%   
+ip-10-40-82-189.eu-central-1.compute.internal   40m   2%    1211Mi   17%   
+ip-10-40-88-179.eu-central-1.compute.internal   41m   2%    1232Mi   17%   
+== 17:18:29
+silteme-api-64fb98c867-2frm7         1m    91Mi   
+silteme-api-64fb98c867-9pqz5         1m    82Mi   
+silteme-api-64fb98c867-d9kfn         1m    91Mi   
+silteme-api-64fb98c867-dgn9f         1m    82Mi   
+silteme-api-64fb98c867-fkpxc         1m    85Mi   
+silteme-api-64fb98c867-k2vzs         2m    89Mi   
+silteme-api-64fb98c867-pjvgb         1m    82Mi   
+silteme-api-64fb98c867-png9k         1m    83Mi   
+silteme-api-64fb98c867-q6qx5         2m    82Mi   
+silteme-api-64fb98c867-tc6ps         2m    87Mi   
+silteme-api-64fb98c867-wqw9h         2m    84Mi   
+silteme-api-64fb98c867-xpwvb         1m    85Mi   
+silteme-api-64fb98c867-zdk5j         2m    78Mi   
+silteme-api-64fb98c867-zgg6g         1m    85Mi   
+silteme-pgbouncer-778dbcb944-pl9kc   1m    10Mi   
+silteme-pgbouncer-778dbcb944-zhxvk   1m    11Mi   
+silteme-web-5674644f59-29khk         1m    65Mi   
+silteme-web-5674644f59-nc7f4         2m    48Mi   
+silteme-worker-6d6dcbd9f4-5dhm6      6m    91Mi   
+silteme-worker-6d6dcbd9f4-jvvhz      7m    92Mi   
+ip-10-40-16-39.eu-central-1.compute.internal    82m   4%    2007Mi   28%   
+ip-10-40-63-42.eu-central-1.compute.internal    97m   5%    3647Mi   51%   
+ip-10-40-82-189.eu-central-1.compute.internal   30m   1%    1211Mi   17%   
+ip-10-40-88-179.eu-central-1.compute.internal   42m   2%    1141Mi   16%   

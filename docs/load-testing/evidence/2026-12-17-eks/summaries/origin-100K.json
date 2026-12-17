@@ -1,0 +1,436 @@
+{
+    "metrics": {
+        "http_req_sending": {
+            "avg": 0.07516205525536,
+            "min": 0.024636,
+            "med": 0.072342,
+            "p(90)": 0.11312020000000002,
+            "p(95)": 0.12701679999999999,
+            "p(99)": 0.1528784000000003,
+            "max": 0.494896
+        },
+        "iterations": {
+            "count": 1323,
+            "rate": 14.67249847890103
+        },
+        "silteme_server_errors_5xx": {
+            "passes": 0,
+            "fails": 5737,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_tls_handshaking": {
+            "p(90)": 0,
+            "p(95)": 6.918024999999998,
+            "p(99)": 10.004663000000008,
+            "max": 55.967752,
+            "avg": 0.6805710686770092,
+            "min": 0,
+            "med": 0
+        },
+        "data_received": {
+            "count": 12828846,
+            "rate": 142276.05700760058
+        },
+        "data_sent": {
+            "count": 1681891,
+            "rate": 18652.71590262837
+        },
+        "silteme_checkout_duration": {
+            "min": 36.89215,
+            "med": 45.466392,
+            "p(90)": 60.027165800000006,
+            "p(95)": 71.5033611,
+            "p(99)": 79.82368552,
+            "max": 93.26256,
+            "avg": 48.02544721739132,
+            "thresholds": {
+                "p(95)<800": false
+            }
+        },
+        "vus": {
+            "value": 0,
+            "min": 0,
+            "max": 6
+        },
+        "silteme_webhook_duration": {
+            "p(95)": 40.467313600000004,
+            "p(99)": 48.434224439999994,
+            "max": 49.963662,
+            "avg": 21.135897058823524,
+            "min": 13.861318,
+            "med": 17.606564,
+            "p(90)": 37.715434800000004
+        },
+        "silteme_webhook_duplicates": {
+            "count": 26,
+            "rate": 0.2883484205982062
+        },
+        "http_req_duration{expected_response:true}": {
+            "max": 10626.733341,
+            "avg": 26.11134083973907,
+            "min": 9.533966,
+            "med": 20.5919305,
+            "p(90)": 33.660421,
+            "p(95)": 42.69496675,
+            "p(99)": 62.77449288999996
+        },
+        "silteme_public_page_duration": {
+            "p(95)": 42.87057579999993,
+            "p(99)": 88.1141465199986,
+            "max": 2431.421013,
+            "avg": 26.3868108907672,
+            "min": 11.103416,
+            "med": 20.535308,
+            "p(90)": 32.817469200000005,
+            "thresholds": {
+                "p(95)<150": false
+            }
+        },
+        "http_reqs": {
+            "count": 5737,
+            "rate": 63.625188037381115
+        },
+        "http_req_failed": {
+            "passes": 65,
+            "fails": 5672,
+            "value": 0.011329963395502875
+        },
+        "http_req_blocked": {
+            "avg": 0.9955323048631712,
+            "min": 0.000176,
+            "med": 0.000351,
+            "p(90)": 0.0006412000000000017,
+            "p(95)": 10.1910724,
+            "p(99)": 13.440377400000013,
+            "max": 60.611788
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 3.0226284,
+            "p(99)": 3.564950400000003,
+            "max": 48.927539,
+            "avg": 0.3000732332229387,
+            "min": 0
+        },
+        "http_req_waiting": {
+            "p(90)": 33.279475800000085,
+            "p(95)": 42.47888019999999,
+            "p(99)": 63.00693740000033,
+            "max": 10626.607262,
+            "avg": 25.80920115827086,
+            "min": 9.413393,
+            "med": 20.251027
+        },
+        "http_req_receiving": {
+            "max": 4.907318,
+            "avg": 0.12971789541572293,
+            "min": 0.016224,
+            "med": 0.054483,
+            "p(90)": 0.11798880000000003,
+            "p(95)": 0.19688979999999973,
+            "p(99)": 3.1315076400000055
+        },
+        "silteme_rate_limited_429": {
+            "count": 65,
+            "rate": 0.7208710514955154
+        },
+        "vus_max": {
+            "value": 504,
+            "min": 504,
+            "max": 504
+        },
+        "group_duration": {
+            "max": 10647.534763,
+            "avg": 44.41804108343162,
+            "min": 9.688061,
+            "med": 33.872794,
+            "p(90)": 68.7369673,
+            "p(95)": 78.14599609999999,
+            "p(99)": 124.54236362000013
+        },
+        "iteration_duration": {
+            "avg": 217.30545082312918,
+            "min": 36.279622,
+            "med": 244.981397,
+            "p(90)": 283.8085594,
+            "p(95)": 302.7872629999999,
+            "p(99)": 408.40782372,
+            "max": 10874.085147
+        },
+        "checks": {
+            "passes": 4791,
+            "fails": 0,
+            "value": 1
+        },
+        "silteme_analytics_duration": {
+            "max": 197.466844,
+            "avg": 27.095137481622338,
+            "min": 18.828567,
+            "med": 24.479363,
+            "p(90)": 33.660414,
+            "p(95)": 42.75100619999999,
+            "p(99)": 64.64134536
+        },
+        "http_req_duration": {
+            "p(99)": 63.162972240000364,
+            "max": 10626.733341,
+            "avg": 26.01408110894198,
+            "min": 9.533966,
+            "med": 20.524366,
+            "p(90)": 33.54941380000005,
+            "p(95)": 42.627635399999996,
+            "thresholds": {
+                "p(95)<300": false
+            }
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "visitor:public_page": {
+                "name": "visitor:public_page",
+                "path": "::visitor:public_page",
+                "id": "b358846fd83c9bc9d9c60f659ddcbfcb",
+                "groups": {},
+                "checks": {
+                        "public page 200": {
+                            "name": "public page 200",
+                            "path": "::visitor:public_page::public page 200",
+                            "id": "711f496d0e2bbd1c2f6b3e81d1b48a88",
+                            "passes": 769,
+                            "fails": 0
+                        }
+                    }
+            },
+            "visitor:beacons": {
+                "name": "visitor:beacons",
+                "path": "::visitor:beacons",
+                "id": "45a3a26316a529ea79b9314309c906d3",
+                "groups": {},
+                "checks": {
+                        "view beacon 202": {
+                            "name": "view beacon 202",
+                            "path": "::visitor:beacons::view beacon 202",
+                            "id": "67c7f7a6d4cbfec960a8bafcab823c99",
+                            "passes": 769,
+                            "fails": 0
+                        }
+                    }
+            },
+            "creator:dashboard_read": {
+                "name": "creator:dashboard_read",
+                "path": "::creator:dashboard_read",
+                "id": "d3549d25f3798fc98ee32d3b49c4bd6e",
+                "groups": {},
+                "checks": {
+                        "me/page 200": {
+                            "path": "::creator:dashboard_read::me/page 200",
+                            "id": "cd667b245f99fd8a8a78b26168d2012e",
+                            "passes": 309,
+                            "fails": 0,
+                            "name": "me/page 200"
+                        },
+                        "me/links 200": {
+                            "name": "me/links 200",
+                            "path": "::creator:dashboard_read::me/links 200",
+                            "id": "787e20ab4408923db5394e482b4dc31a",
+                            "passes": 309,
+                            "fails": 0
+                        }
+                    }
+            },
+            "async:stripe_webhook": {
+                "name": "async:stripe_webhook",
+                "path": "::async:stripe_webhook",
+                "id": "17ccf7f173bf5b3376bd222ece1e64c0",
+                "groups": {},
+                "checks": {
+                        "stripe webhook 200": {
+                            "id": "9592e10b6a45272cac113f35a850fc56",
+                            "passes": 85,
+                            "fails": 0,
+                            "name": "stripe webhook 200",
+                            "path": "::async:stripe_webhook::stripe webhook 200"
+                        },
+                        "stripe duplicate deduped": {
+                            "id": "fe6f5272eeee2a676d5dd105e693c14c",
+                            "passes": 26,
+                            "fails": 0,
+                            "name": "stripe duplicate deduped",
+                            "path": "::async:stripe_webhook::stripe duplicate deduped"
+                        }
+                    }
+            },
+            "power:analytics_ranges": {
+                "id": "bca954244f073f782f18e91f1fb76b18",
+                "groups": {},
+                "checks": {
+                        "analytics 7d 200": {
+                            "name": "analytics 7d 200",
+                            "path": "::power:analytics_ranges::analytics 7d 200",
+                            "id": "5f5ba0337a2440dffedd3d8f84c6f9da",
+                            "passes": 160,
+                            "fails": 0
+                        },
+                        "analytics 30d 200": {
+                            "path": "::power:analytics_ranges::analytics 30d 200",
+                            "id": "d73eef755dac660bb4a5f0be62309084",
+                            "passes": 160,
+                            "fails": 0,
+                            "name": "analytics 30d 200"
+                        },
+                        "analytics 90d 200": {
+                            "passes": 160,
+                            "fails": 0,
+                            "name": "analytics 90d 200",
+                            "path": "::power:analytics_ranges::analytics 90d 200",
+                            "id": "c071ca387434d25a2dbb9d39385a108b"
+                        }
+                    },
+                "name": "power:analytics_ranges",
+                "path": "::power:analytics_ranges"
+            },
+            "creator:mutate_link": {
+                "name": "creator:mutate_link",
+                "path": "::creator:mutate_link",
+                "id": "3282285702dcdcf1b41b187fe4716cf5",
+                "groups": {},
+                "checks": {
+                        "link created 201": {
+                            "passes": 309,
+                            "fails": 0,
+                            "name": "link created 201",
+                            "path": "::creator:mutate_link::link created 201",
+                            "id": "1302d66346371921c0798d90f29c0a2e"
+                        },
+                        "link deleted 204": {
+                            "name": "link deleted 204",
+                            "path": "::creator:mutate_link::link deleted 204",
+                            "id": "1f3c00fb976d420f4a845a2e4919ae7d",
+                            "passes": 309,
+                            "fails": 0
+                        }
+                    }
+            },
+            "async:telegram_webhook": {
+                "name": "async:telegram_webhook",
+                "path": "::async:telegram_webhook",
+                "id": "ff4e229d5f52ca88b20ea7292185d213",
+                "groups": {},
+                "checks": {
+                        "telegram webhook 200": {
+                            "name": "telegram webhook 200",
+                            "path": "::async:telegram_webhook::telegram webhook 200",
+                            "id": "b3f4e0539e880e4865b141caa923ccc0",
+                            "passes": 85,
+                            "fails": 0
+                        }
+                    }
+            },
+            "async:lead_capture": {
+                "name": "async:lead_capture",
+                "path": "::async:lead_capture",
+                "id": "8a1feddff7eec1d2a7ec451f428ff458",
+                "groups": {},
+                "checks": {
+                        "lead captured 201 or 429": {
+                            "passes": 85,
+                            "fails": 0,
+                            "name": "lead captured 201 or 429",
+                            "path": "::async:lead_capture::lead captured 201 or 429",
+                            "id": "2cb56577f1606cf081b1e6a70657a23b"
+                        }
+                    }
+            },
+            "creator:analytics": {
+                "name": "creator:analytics",
+                "path": "::creator:analytics",
+                "id": "cc591efc1645e9061345d87f4f2816c0",
+                "groups": {},
+                "checks": {
+                        "analytics 200": {
+                            "id": "157c05bfb21d623434b111cc9434fa7a",
+                            "passes": 309,
+                            "fails": 0,
+                            "name": "analytics 200",
+                            "path": "::creator:analytics::analytics 200"
+                        }
+                    }
+            },
+            "power:orders_pagination": {
+                "path": "::power:orders_pagination",
+                "id": "32e9f27c1f64eac32ab74d048b4d99f7",
+                "groups": {},
+                "checks": {
+                        "orders page 200": {
+                            "passes": 480,
+                            "fails": 0,
+                            "name": "orders page 200",
+                            "path": "::power:orders_pagination::orders page 200",
+                            "id": "6c6f58265023cd19316961a0683c591d"
+                        }
+                    },
+                "name": "power:orders_pagination"
+            },
+            "power:leads_list": {
+                "groups": {},
+                "checks": {
+                        "leads 200": {
+                            "name": "leads 200",
+                            "path": "::power:leads_list::leads 200",
+                            "id": "e6c17b51981ecf4821e2ccaef99a345d",
+                            "passes": 160,
+                            "fails": 0
+                        }
+                    },
+                "name": "power:leads_list",
+                "path": "::power:leads_list",
+                "id": "8299fcc95e0b29c8dce269e3f38340f7"
+            },
+            "visitor:checkout": {
+                "name": "visitor:checkout",
+                "path": "::visitor:checkout",
+                "id": "22e696a84ac53ff75dabb1344debc747",
+                "groups": {},
+                "checks": {
+                        "checkout 201": {
+                            "passes": 115,
+                            "fails": 0,
+                            "name": "checkout 201",
+                            "path": "::visitor:checkout::checkout 201",
+                            "id": "975921591cf672a17bddcd4c53b226f1"
+                        },
+                        "order status 200": {
+                            "fails": 0,
+                            "name": "order status 200",
+                            "path": "::visitor:checkout::order status 200",
+                            "id": "f3076cf22de3a294c1e685688c12cc32",
+                            "passes": 115
+                        }
+                    }
+            },
+            "visitor:slots": {
+                "groups": {},
+                "checks": {
+                        "slots 200": {
+                            "fails": 0,
+                            "name": "slots 200",
+                            "path": "::visitor:slots::slots 200",
+                            "id": "37054431e822c479c6c5f983f44e9761",
+                            "passes": 77
+                        }
+                    },
+                "name": "visitor:slots",
+                "path": "::visitor:slots",
+                "id": "d34dd9b67b28b51a6d056fff6e3c9fad"
+            }
+        },
+        "checks": {}
+    }
+}

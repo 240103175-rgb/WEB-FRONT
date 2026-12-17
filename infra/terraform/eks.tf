@@ -19,6 +19,20 @@ module "eks" {
     metrics-server         = {} # HPA needs resource metrics
   }
 
+  # Pods use the node SG (VPC CNI). The module default only opens node-to-node 53 and 1025-65535, so a
+  # pod on one node could not reach ingress-nginx (80/443) on the other: in-cluster callers and
+  # NLB traffic hopping nodes timed out (#79). Kubernetes NetworkPolicies still restrict pod-to-pod.
+  node_security_group_additional_rules = {
+    ingress_self_http = {
+      description = "Node to node pod traffic to ingress-nginx HTTP/HTTPS"
+      protocol    = "tcp"
+      from_port   = 80
+      to_port     = 443
+      type        = "ingress"
+      self        = true
+    }
+  }
+
   eks_managed_node_groups = {
     app = {
       instance_types = var.node_instance_types

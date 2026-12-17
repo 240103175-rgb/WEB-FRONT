@@ -30,6 +30,9 @@ const cfg = loadSuiteConfig(__ENV);
 
 export const options = {
   scenarios: buildScenarios(cfg),
+  // Optional DNS override, e.g. HOSTS_JSON='{"api.example.kz":"1.2.3.4"}' to hit the origin load balancer directly
+  // (bypasses the CDN so the test measures the cluster, and works before NS delegation).
+  ...(__ENV.HOSTS_JSON ? { hosts: JSON.parse(__ENV.HOSTS_JSON) } : {}),
   thresholds: {
     // Overall server 5xx error rate must stay < 1% (409 conflicts tracked separately).
     silteme_server_errors_5xx: ['rate<0.01'],
