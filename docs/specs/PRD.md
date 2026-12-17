@@ -67,6 +67,12 @@ Custom domains, multi-seller teams, inventory sync with Kaspi Magazin, courses/v
 ## 6. Growth loop
 Every public page shows "Made with Silteme — create yours" (free tier) → visitor signup with `ref=@handle` → referrer gets 1 free Pro month.
 
+### 6.1 404 page "Create your page" CTA (#94)
+A visitor who lands on a missing or unpublished `/@handle` is a prospect: they were looking for a creator page, so offer them their own. The 404 view (`apps/web/components/NotFoundView.tsx`) gets a second button, **primary** style, labelled «Өз бетіңді жаса · Создать свою страницу», linking to `/login` (seller sign-up / sign-in). The existing «Silteme» button stays, in **outline** style, and keeps linking to `/`.
+* The 404 is rendered on the server before any locale is known, so the label is bilingual (kk · ru) in one string, like the rest of the view.
+* No API, data model or cache change; `openapi.yaml` is untouched. The 404 stays fully static (no client JS needed for the CTA).
+* Covered by a Playwright E2E test (AC-10.x). Metric: share of new sign-ups whose first visit was a 404 (tracked later via F6 attribution; out of scope here).
+
 ## 7. Non-functional
 * Public page served from cache: p95 < 150 ms TTFB at 100K users tier; origin DB untouched on cache hit.
 * Availability SLO 99.5% (prod), checkout endpoint error rate < 1%.
