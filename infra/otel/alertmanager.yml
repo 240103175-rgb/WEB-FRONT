@@ -1,0 +1,52 @@
+# Alertmanager config (#31): < 2 min alert delivery to Telegram + read-only AI On-Call Responder.
+# Timing budget: Prometheus eval 15s + alert `for: 1m` + group_wait 15s + AI triage <15s => ~105s (< 2 min).
+# Secrets are injected via env substitution or Kubernetes Secret mount (never commit tokens).
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: oncall-fanout
+  group_by: ["alertname", "service", "severity"]
+  group_wait: 15s
+  group_interval: 30s
+  repeat_interval: 1h
+  routes:
+    - matchers:
+        - severity="critical"
+      receiver: oncall-fanout
+      group_wait: 10s
+      repeat_interval: 30m
+
+receivers:
+  - name: oncall-fanout
+    # 1) Immediate direct Telegram alert (graceful degradation if AI responder is down).
+    telegram_configs:
+      - bot_token_file: /etc/alertmanager/secrets/telegram_bot_token
+        chat_id: 0 # Override in k8s Helm values / env template with team on-call chat_id
+        parse_mode: HTML
+        send_resolved: true
+        message: >-
+          <b>{{ if eq .Status "firing" }}🚨 FIRING{{ else }}✅ RESOLVED{{ end }}</b>
+          [{{ .CommonLabels.severity | toUpper }}] <code>{{ .CommonLabels.alertname }}</code>
+          {{ range .Alerts }}
+          • <b>{{ .Annotations.summary }}</b>
+          {{ .Annotations.description }}
+          Runbook: <code>{{ .Labels.runbook }}</code>
+          {{ end }}
+    # 2) Read-only AI On-Call Responder webhook — enriches with metrics, Loki logs, Tempo traces & recent git diff.
+    webhook_configs:
+      - url: "http://oncall-responder:4100/webhook/alertmanager"
+        send_resolved: true
+        max_alerts: 10
+        http_config:
+          authorization:
+            type: Bearer
+            credentials_file: /etc/alertmanager/secrets/oncall_webhook_secret
+
+inhibit_rules:
+  - source_matchers:
+      - severity="critical"
+      - alertname="SiltemeServiceDown"
+    target_matchers:
+      - severity="warning"
+    equal: ["service"]

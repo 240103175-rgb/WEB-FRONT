@@ -9,6 +9,7 @@
   "scripts": {
     "orch": "tsx src/cli.ts",
     "bot": "tsx src/phone/bot.ts",
+    "oncall": "tsx src/oncall/cli.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
