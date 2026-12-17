@@ -109,7 +109,7 @@ Library: `undici` with `AbortSignal.timeout`, `cockatiel` (retry + circuit break
 | Contract | `openapi.yaml` → `openapi-typescript` client; CI drift check | ADR-0001 |
 | Payments | Stripe Checkout + Kaspi manual-confirm | ADR-0003 |
 | Queue | BullMQ on Redis | |
-| DB | PostgreSQL 16 + PgBouncer (transaction mode) | |
+| DB | PostgreSQL 16 (RDS) + RDS Proxy (transaction-style pooling; `prepare: false` in the client) | Terraform `infra/terraform/data.tf` |
 | Infra | Terraform + Helm, Kubernetes, cert-manager, NGINX Ingress, Cloudflare | ADR-0004 |
 | Observability | OTel SDK (node auto-instrumentation) → OTel Collector → Grafana LGTM | ADR-0004 |
 | Load | k6 (protocol) + k6/browser (Chromium) hybrid | |

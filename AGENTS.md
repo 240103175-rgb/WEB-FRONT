@@ -29,6 +29,7 @@ pnpm test             # vitest unit
 pnpm test:int         # integration (testcontainers: postgres, redis)
 pnpm test:contract    # schemathesis / openapi response validation against api
 pnpm test:e2e         # playwright
+pnpm eval:ai          # AI golden-set eval (mock; --mode live with GEMINI_API_KEY)
 pnpm db:migrate       # forward-only migrations
 ```
 A task is **done** only when lint, typecheck, unit, integration, contract and relevant E2E pass.

@@ -19,6 +19,8 @@ export default {
   output: process.env.NEXT_STANDALONE === '0' ? undefined : 'standalone',
   distDir: process.env.NEXT_DIST_DIR ?? '.next', // E2E uses its own build dir so it never shares a dev cache
   poweredByHeader: false,
+  // No dev-mode overlay bubble: it covered prices in the design screenshots (design-review Pass 4).
+  devIndicators: false,
   transpilePackages: ['@silteme/api-client'],
   async rewrites() {
     // Public pages live at silteme.kz/@handle (Next treats "@folder" as a parallel-route slot, so rewrite).

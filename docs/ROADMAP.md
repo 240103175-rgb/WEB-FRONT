@@ -1,7 +1,7 @@
 # Критерийлер бойынша жағдай және әрі қарай жалғастыру жоспары
 
 Дереккөз: `final-project-requirements.md` (рубрика: Product 30%, Development 40%, Infrastructure 30%).
-Жаңартылған: 2026-12-17. Бұл құжат #48 арқылы жүргізіледі.
+Жаңартылған: 2026-12-17 (кешкі). Бұл құжат #48 арқылы жүргізіледі.
 
 > ⚠️ Талаптар файлындағы қатаң дедлайн: **17 желтоқсан, 23:59**. Осы уақыттан кейінгі коммиттерді
 > автоматты аудит есепке алмайды. Командада дедлайн басқа болса, осы жолды түзетіңіз.
@@ -9,22 +9,9 @@
 Белгілер: ✅ дайын (кодта бар және тесттелген) · 🟡 код бар, бірақ нақты іске қосу немесе дәлел керек ·
 ⛔ адам немесе ақылы аккаунт керек · ⬜ басталмаған.
 
-## 0. Ең бірінші: PR-ларды main-ге біріктіру
-Feature issue-лар (#8–#21, #42, #44, #22–#24) әлі **ашық тұр**, өйткені PR-лар бір-біріне жиналған
-(stacked) және main-ге біріктірілмеген. `Closes #N` тек main-ге merge болғанда жұмыс істейді.
-
-Ретімен merge жасаңыз (әрқайсысында CI жасыл болсын):
-1. #37 (chore/1, main-ге)
-2. #38
-3. #39
-4. #40
-5. #41
-6. #43
-7. #45
-8. #46
-9. #47
-
-Әр merge-тен кейін келесі PR-дың base-ін `main`-ге ауыстырыңыз (GitHub мұны өзі ұсынады). Мұны команда өзі жасайды. Агент main-ге ешқашан push жасамайды.
+## 0. PR-ларды main-ге біріктіру: ✅ жасалды (17.12)
+Стек #54 және #49–#52 арқылы main-ге кірді, #55 (презентация) және #56 (AI eval) те merge болды.
+Коды main-де тұрған issue-лар жабылды, ал ескірген #38–#47 PR-лары жабылды (мазмұны main-де).
 
 ## 1. Product (30%)
 | Критерий | Жағдай | Не істеу керек | Кім |
@@ -44,10 +31,10 @@ Feature issue-лар (#8–#21, #42, #44, #22–#24) әлі **ашық тұр**,
 | --- | --- | --- |
 | Spec/OpenAPI-first, drift gate (#9) | ✅ `openapi.yaml`, `pnpm gen:api`, `check:drift` | — |
 | Қолданба фичалары (#10–#21, #42, #44) | ✅ тесттер: API 69, web 10, E2E 6 | Merge (0-бөлім) |
-| 10+ GitHub skill (#22) | ✅ 13 skill vendored, inventory | Әр skill-ді нақты қолданып, дәлелін `SKILLS_INVENTORY.md`-ге қосу (қазір 1 vendored + 2 custom «used») |
+| 10+ GitHub skill (#22) | ✅ 13 skill-дің 12-сі нақты қолданылды, дәлелі бар (`SKILLS_INVENTORY.md`, `docs/agents/reviews/`) | `office-hours`: founder-мен сессия |
 | 2–3 custom skill (#23) | ✅ 3 skill | load-test-bottleneck-analyzer-ді нақты k6 нәтижесіне қолдану (#33) |
 | Orchestrator graph (#24) | 🟡 код + 17 тест, PR #47 | **Бірінші live run:** Linux/WSL, `claude` + `gh` логин. `orch run "…"` → `events.jsonl` → `docs/agents/runs/`, `orch report --out docs/agents/finops.md` |
-| Телефоннан dev-ке (#25) | ⬜ | `orchestrator/src/phone/bot.ts`: Telegram long-polling, chat id allowlist, voice → транскрипция, `/approve <id>`, бір уақытта бір run. Issue-ге `phone-triggered` белгісі |
+| Телефоннан dev-ке (#25) | ✅ код + 12 тест (`orchestrator/src/phone/`) | Live демо: bot token + телефон скриншоттары `dev-info.md`-ге |
 | Prod алерт телефонға (#31) | ✅ код + 6 тест | 9 SLO ережесі (`<2 мин`), Alertmanager → Telegram + read-only AI On-Call Responder (`orchestrator/src/oncall/`), runbooks `RB-01..07`. Кластерде live тексеру қалды |
 | ≥3 сыртқы API, resilient | ✅ Telegram, Stripe, Gemini, Resend, S3 (mock/live, retry/timeout) | Live кілттермен dev-те бір рет тексеру |
 | Load test 1K→100K (#32, #33) | 🟡 `#32` suite дайын, `#33` кластер күтуде | `load-testing/suite.js` + `k6/browser`, 7 деңгей Little's Law, 4 персона, `run-tier.sh` → bottleneck analyzer. Нақты кластерде іске қосып `REPORT.md` толтыру (#33) |
@@ -57,9 +44,9 @@ Feature issue-лар (#8–#21, #42, #44, #22–#24) әлі **ашық тұр**,
 | --- | --- | --- | --- |
 | `.kz` домен + DNS (#26) | ⛔ | Доменді сатып алу (Vercel Pro арқылы жоспарланған), `prod`, `api`, `dev`, `obs` жазбалары | Infra |
 | HTTPS A/A+ | ⬜ | cert-manager немесе Vercel TLS. SSL Labs скриншотын `docs/infra/`-ге қосу | Infra |
-| Reverse proxy / Ingress (#28) | ⬜ | ingress-nginx: rate limit, security headers, body size (`infra/otel/k8s/ingress-otel-configmap.yaml` дайын) | Infra |
-| ECR+EKS немесе баламасы (#27, #28) | ⬜ `infra/terraform`, `infra/k8s` қаңқасы бар | Terraform: кластер, registry, Postgres, Redis, IAM/OIDC. Helm: probes, requests/limits, HPA, PDB | Infra |
-| CI/CD (#29) | ⬜ | GitHub Actions: lint → typecheck → unit → int → contract → drift → e2e → gitleaks/semgrep/trivy → build/push → dev auto deploy → prod (environment approval + rollback). Root `pnpm verify` скрипті (orchestrator T1) | Infra |
+| Reverse proxy / Ingress (#28) | ✅ код (Helm ingress: rate limit, body size, security headers) | Кластерге деплой | Infra |
+| ECR+EKS немесе баламасы (#27, #28) | ✅ код: Terraform (EKS, ECR, RDS+Proxy, Redis, OIDC, DNS) + Helm (probes, limits, HPA, PDB), CI validate жасыл | AWS аккаунт → `terraform apply` | Infra |
+| CI/CD (#29) | ✅ CI жасыл, deploy-dev/prod (OIDC, helm --atomic, auto rollback) дайын | AWS vars қосылғанда deploy іске қосылады | Infra |
 | OTel + LGTM (#30) | ✅ код + 8 тест + LGTM стек | API/Worker/Web `traceparent` + RED/USE/SLO дашбордтары + Collector PII redact (`infra/otel/`). Кластерге деплой қалды | Infra |
 | Chaos game day ×2, backup-restore, runbook (#34) | 🟡 `RUNBOOKS.md` бар | Нақты кластерде chaos ×2 және backup-restore өткізіп, postmortem жазу | Infra |
 | FinOps (#35) | 🟡 | Бұлт шоттары + агенттің `$/feature` (`orch report`) | Infra + AI |
@@ -73,7 +60,7 @@ Feature issue-лар (#8–#21, #42, #44, #22–#24) әлі **ашық тұр**,
 ## 4. Тапсыру
 | Талап | Жағдай | Не істеу керек |
 | --- | --- | --- |
-| README (live URL, архитектура диаграммасы, quickstart) | 🟡 | Домен шыққан соң prod/dev URL қосу |
+| README (live URL, архитектура диаграммасы, quickstart) | 🟡 жаңартылды (quality gates, quickstart, статус) | Домен шыққан соң URL-дарды live деп белгілеу, команда рөлдерін толтыру |
 | AGENTS.md / CLAUDE.md | ✅ | — |
 | `presentation/final_presentation.pdf` | ✅ 12 слайд (`#36`) | Кластер/CusDev соңғы сандары шыққанда `node presentation/build-pdf.mjs` арқылы жаңарту |
 | `presentation/product-info.md` | ✅ (`#36`, ≤3 бет) | Сұхбат нәтижесімен жаңарту |
@@ -84,14 +71,14 @@ Feature issue-лар (#8–#21, #42, #44, #22–#24) әлі **ашық тұр**,
 
 ## 5. Ұсынылатын рет (агент жасай алатындары ↔ адам жасайтындары)
 **Агент (код, қалғандары):**
-1. #25 phone bot
-2. #29 CI/CD workflows + root `pnpm verify`
-3. #28 Dockerfile + Helm
-4. #27 Terraform
+1. ✅ #25 phone bot
+2. ✅ #29 CI/CD workflows + root `pnpm verify`
+3. ✅ #28 Dockerfile + Helm
+4. ✅ #27 Terraform
+5. ✅ #20 AI golden-set eval CI-да, ✅ #22 skill дәлелдері, ✅ gstack ceo/design/eng review (#2)
 *(#30 OTel/LGTM, #31 SLO alerts + AI on-call, #32 k6 suite, #36 презентация + info-sheet-тер дайын)*
 
 **Адам (параллель, қазір бастау керек):**
-1. 0-бөлімдегі merge тізбегі
 2. 15 сұхбат (#3) және WTP тәжірибелері (#5, #6)
 3. Домен + Vercel
 4. Бұлт аккаунты және кластер

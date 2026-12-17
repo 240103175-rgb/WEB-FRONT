@@ -1,0 +1,19 @@
+[
+  {
+    "query": "I added a GET /v1/me/orders/export route in apps/api/src/routes/me.ts, can you open the PR?",
+    "should_trigger": true
+  },
+  {
+    "query": "change the 409 response of POST /public/checkout in openapi.yaml to include a retry_after field",
+    "should_trigger": true
+  },
+  {
+    "query": "the contract test fails with 'no schema for getPublicPage 304', what's wrong?",
+    "should_trigger": true
+  },
+  { "query": "regenerate packages/api-client after I renamed a schema", "should_trigger": true },
+  { "query": "make the storefront product card corners rounder", "should_trigger": false },
+  { "query": "why is the k6 50K tier p95 at 900 ms?", "should_trigger": false },
+  { "query": "add a Kazakh translation for the checkout success toast", "should_trigger": false },
+  { "query": "bump the Helm chart api replicas to 4 in values-prod", "should_trigger": false }
+]
