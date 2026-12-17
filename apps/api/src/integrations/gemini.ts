@@ -56,9 +56,9 @@ const MAX_BIO_EMOJI = 2;
 /** Keeps the first MAX_BIO_EMOJI emoji and drops the rest (the prompt asks for it; this enforces it). */
 function capEmoji(text: string): string {
   let seen = 0;
+  // A dropped emoji takes its leading space with it; line breaks and other spacing stay as the model wrote them.
   return text
-    .replace(/\p{Extended_Pictographic}\uFE0F?/gu, (e) => (++seen <= MAX_BIO_EMOJI ? e : ''))
-    .replace(/\s{2,}/g, ' ')
+    .replace(/[ \t]?\p{Extended_Pictographic}\uFE0F?/gu, (e) => (++seen <= MAX_BIO_EMOJI ? e : ''))
     .trim();
 }
 
