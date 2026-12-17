@@ -30,6 +30,8 @@ spec:
           ports: [{ name: http, containerPort: {{ .Values.web.port }} }]
           env:
             - { name: PORT, value: {{ .Values.web.port | quote }} }
+            # Server-side rendering calls the API inside the cluster (no public DNS/CDN hop; apps/web/lib/api.ts).
+            - { name: API_INTERNAL_URL, value: "http://{{ .Release.Name }}-api:{{ .Values.api.port }}" }
             - name: WEB_REVALIDATE_SECRET
               valueFrom: { secretKeyRef: { name: {{ .Release.Name }}-secrets, key: WEB_REVALIDATE_SECRET } }
           securityContext: {{- toYaml .Values.containerSecurityContext | nindent 12 }}
