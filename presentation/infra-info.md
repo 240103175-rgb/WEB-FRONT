@@ -80,4 +80,5 @@ Implemented in `load-testing/` (`suite.js`, `smoke.js`, `run-tier.sh`, 5 persona
 | SLO Rules + Alertmanager + Read-Only AI On-Call + Runbooks (`#31`) | **Complete & tested** | 6 automated tests + local `oncall simulate` verified (27ms collection) |
 | Hybrid k6 + k6/browser 1K–100K Suite (`#32`) | **Complete & verified** | Little's Law, safety guards, signatures & analyzer parity verified |
 | Cloud Provisioning (`.kz` DNS, Terraform, Helm, CI/CD) (`#26`–`#29`) | **Pending cloud/infra** | Skeleton in `infra/`; awaiting cloud account & `.kz` domain |
-| Live Cluster 7-Tier Load Run & 2× Chaos Game Days (`#33`, `#34`) | **Pending cluster** | `docs/load-testing/REPORT.md` intentionally left unfabricated until real run |
+| 7-Tier Load Run + Web Vitals (`#33`) | **Done locally**, cluster re-run pending | Breaking point 50K on 1 process (p95 826 ms) → 4 processes p95 8.8 ms; 100K = machine limit; 5xx 0. LCP p95 0.91 s under 25K load. `docs/load-testing/REPORT.md` |
+| 2× Chaos Game Days + Backup Drill (`#34`) | **Done locally**, cluster re-run pending | DB crash + API kill (postmortem-01), Stripe 503 + black hole (postmortem-02): 4 bugs fixed with tests. PITR restore in 4 s, RPO 0 (`backup-restore-drill.md`) |
