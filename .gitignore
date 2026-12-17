@@ -12,3 +12,8 @@ coverage/
 load-testing/results/
 playwright-report/
 test-results/
+.data/
+*.tsbuildinfo
+orchestrator/.state/
+__pycache__/
+.venv/

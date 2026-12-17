@@ -1,0 +1,11 @@
+pnpm-lock.yaml
+**/dist
+**/.next
+**/node_modules
+packages/api-client/src/schema.ts
+docs/**
+*.md
+infra/**
+orchestrator/**
+load-testing/**
+.github/**
