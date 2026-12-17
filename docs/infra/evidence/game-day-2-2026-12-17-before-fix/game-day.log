@@ -1,0 +1,13 @@
+[14:12:27] e3 start: Stripe ok → '503' at t=20s for 30s
+[14:12:47] e3 inject: {"mode":"503","stats":{"503":0,"ok":63,"hang":0,"reset":0}}
+[14:13:17] e3 heal: {"mode":"ok","stats":{"503":24,"ok":63,"hang":0,"reset":0}}
+[14:14:07] e3 probe: {"out":"C:/Users/arman/AppData/Local/Temp/claude/s/300033737291/scratchpad/gd2-before/e3-timeline.json","ok":1347,"err":258,"writes":321,"write_status":{"201":63,"409":258}}
+[14:14:07] e3 stripe calls: {"mode":"ok","stats":{"503":24,"ok":63,"hang":0,"reset":0}}
+[14:14:07] e3 summary: writes with non-201: s20..s99; 5xx=0; 409 fallback→kaspi=258; worst buyer wait=603 ms; read errors=0
+[14:14:42] e4 start: Stripe ok → 'hang' at t=20s for 30s
+[14:15:02] e4 inject: {"mode":"hang","stats":{"503":24,"ok":63,"hang":0,"reset":0}}
+[14:15:32] e4 heal: {"mode":"ok","stats":{"503":24,"ok":63,"hang":0,"reset":0}}
+[14:16:22] e4 probe: {"out":"C:/Users/arman/AppData/Local/Temp/claude/s/300033737291/scratchpad/gd2-before/e4-timeline.json","ok":1285,"err":321,"writes":321,"write_status":{"409":321}}
+[14:16:22] e4 stripe calls: {"mode":"ok","stats":{"503":24,"ok":63,"hang":0,"reset":0}}
+[14:16:23] e4 summary: writes with non-201: s0..s99; 5xx=0; 409 fallback→kaspi=321; worst buyer wait=52 ms; read errors=0
+[14:16:58] API warn/error lines: 0

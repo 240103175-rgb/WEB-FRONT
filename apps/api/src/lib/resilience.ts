@@ -32,6 +32,13 @@ export function createPolicy(name: string, opts: PolicyOptions = {}): Resilient 
     halfOpenAfter: halfOpenAfterMs,
     breaker: new ConsecutiveBreaker(breakerThreshold),
   });
+  // cockatiel keeps state === Open until the next execute() after halfOpenAfter, and only that call moves it
+  // to HalfOpen. Callers that skip execute() while isOpen() (checkout → Kaspi fallback) would then never
+  // send the trial call, and the provider stays "down" until a restart (game day #2, postmortem-02).
+  let openedAt = 0;
+  breaker.onBreak(() => {
+    openedAt = Date.now();
+  });
   const retryPolicy = retry(handleAll, {
     maxAttempts: retries,
     // ExponentialBackoff uses "decorrelated jitter" by default.
@@ -57,7 +64,7 @@ export function createPolicy(name: string, opts: PolicyOptions = {}): Resilient 
           }
         },
       ),
-    isOpen: () => breaker.state === CircuitState.Open,
+    isOpen: () => breaker.state === CircuitState.Open && Date.now() - openedAt < halfOpenAfterMs,
   };
 }
 
