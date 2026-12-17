@@ -55,10 +55,22 @@
 | Spec: `ServiceUnavailable` response, documented on `POST /public/checkout` ("retry with the same Idempotency-Key") | `docs/specs/openapi.yaml` (spec first, client regenerated) | contract tests |
 | Probe records every write key; the drill replays all keys and checks `rows == distinct keys` | `infra/drills/*` | the drill itself |
 
-## Action items (open)
+## Follow-up run: fail-fast gate (#68)
+After the first DB-unavailable error (or a failed `/readyz`), writes get an immediate `503` + `Retry-After: 2`; one trial write per 2 s and any passing `/readyz` reopen the gate. Re-run of E1 the same day (`evidence/game-day-2026-12-17-db-gate/`):
+
+| E1 writes | After fix (above) | With the gate |
+| --- | --- | --- |
+| Client timeouts (waited 5 s) | 55 | **5** |
+| Fast 503 + Retry-After | 11 | 85 |
+| Error window | s20 → s45 | s20 → s48 (the gate waits for a trial or a readiness pass: ~3 s longer) |
+| Replay of all keys | 290 rows = 290 keys | **290 rows = 290 keys** |
+
+Trade-off accepted: a few seconds longer error window in exchange for buyers getting an answer at once (and the web retrying it for them, below) instead of a 5 s hang.
+
+## Action items
 | # | Action | Owner | Issue |
 | --- | --- | --- | --- |
-| 1 | Fail fast while the DB is down: a circuit breaker around the pool, so the 55 requests that still waited 5 s get an immediate 503 | Dev | new |
-| 2 | Web checkout: on 503, auto-retry with the same key (backoff 1, 2, 4 s) and show "повторяем…" instead of an error | Dev | new |
+| 1 | ✅ Fail fast while the DB is down (`createDbGate`, 55 → 5 hung writes) | Dev | #68 |
+| 2 | ✅ Web checkout retries 503 / network errors with the same key (1, 2, 4 s) and shows "повторяем…" (`apps/web/lib/retry.ts`) | Dev | #68 |
 | 3 | Repeat E1/E2 on EKS + RDS Multi-AZ (RDS failover instead of a crash) and with 2+ API replicas | Infra | #34 |
-| 4 | Alert `SiltemeHighErrorRate` should exclude 503s with the `database unavailable` reason, and a separate DB-down alert should page | Infra | #31 |
+| 4 | ✅ `SiltemeHighErrorRate` excludes 503; new `SiltemeDatabaseUnavailable` pages (metric `silteme_db_unavailable_total`) | Infra | #68 |

@@ -42,6 +42,6 @@ If Stripe fails, buyers get no 5xx and a quick `409` with `fallback: ["kaspi"]`;
 ## Action items (open)
 | # | Action | Issue |
 | --- | --- | --- |
-| 1 | Alert on `silteme_circuit_breaker_open{upstream="stripe"}` lasting > 5 min (a stuck breaker is silent to 5xx alerts) | #31 |
+| 1 | ✅ `SiltemeExternalBreakerStuck`: breaker open 10+ min pages (a stuck breaker is silent to 5xx alerts) | #68 |
 | 2 | Same drill for Telegram notifications (needs Redis/BullMQ locally or the cluster): orders must still be created and the notification delivered after recovery | #34 |
-| 3 | Web checkout: on the 409 fallback, switch the form to Kaspi in one tap (today the buyer sees the message and must pick Kaspi) | new |
+| 3 | Already in place: on the 409 fallback the web form switches the method to Kaspi (`Checkout.tsx`, AC-3.6); the buyer taps pay again | — |
