@@ -2,10 +2,10 @@
 # KZ registrar (PS.kz / Hoster.kz) and its NS records point to the Cloudflare zone.
 locals {
   hosts = var.cloudflare_zone_id == "" ? {} : {
-    "@"       = true # prod web: silteme.kz
+    "@"       = true # prod web (apex)
     "api"     = true # prod API
     "dev"     = true # dev web (orchestrator previews)
-    "api.dev" = true
+    "api.dev" = false # two-level host: not covered by the free Universal SSL edge cert, so DNS-only + Let's Encrypt at the ingress
     "obs"     = false # Grafana: DNS-only, protected by auth in the observability stack (#30)
   }
 }
