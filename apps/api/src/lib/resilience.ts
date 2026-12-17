@@ -32,6 +32,13 @@ export function createPolicy(name: string, opts: PolicyOptions = {}): Resilient 
     halfOpenAfter: halfOpenAfterMs,
     breaker: new ConsecutiveBreaker(breakerThreshold),
   });
+  // cockatiel keeps state === Open until the next execute() after halfOpenAfter, and only that call moves it
+  // to HalfOpen. Callers that skip execute() while isOpen() (checkout → Kaspi fallback) would then never
+  // send the trial call, and the provider stays "down" until a restart (game day #2, postmortem-02).
+  let openedAt = 0;
+  breaker.onBreak(() => {
+    openedAt = Date.now();
+  });
   const retryPolicy = retry(handleAll, {
     maxAttempts: retries,
     // ExponentialBackoff uses "decorrelated jitter" by default.
@@ -57,7 +64,41 @@ export function createPolicy(name: string, opts: PolicyOptions = {}): Resilient 
           }
         },
       ),
-    isOpen: () => breaker.state === CircuitState.Open,
+    isOpen: () => breaker.state === CircuitState.Open && Date.now() - openedAt < halfOpenAfterMs,
+  };
+}
+
+/**
+ * Fail-fast gate for writes while the database is down (postmortem-01 action item 1).
+ * After a DB-unavailable error, writes get an immediate 503 instead of queueing inside the driver until the
+ * client times out; one trial request per `probeEveryMs` still goes through, and any write that completes
+ * (status < 500) or a passing readiness check opens the gate again.
+ */
+export function createDbGate(opts: { probeEveryMs?: number; now?: () => number } = {}) {
+  const { probeEveryMs = 2000, now = Date.now } = opts;
+  let down = false;
+  let lastTrial = 0;
+  return {
+    markDown() {
+      if (!down) lastTrial = now();
+      down = true;
+    },
+    markUp() {
+      down = false;
+    },
+    get down() {
+      return down;
+    },
+    /** true = reject this request now; false = let it run (healthy, or this is the trial request). */
+    shouldReject(): boolean {
+      if (!down) return false;
+      const t = now();
+      if (t - lastTrial >= probeEveryMs) {
+        lastTrial = t;
+        return false;
+      }
+      return true;
+    },
   };
 }
 

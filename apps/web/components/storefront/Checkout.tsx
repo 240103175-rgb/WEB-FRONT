@@ -7,6 +7,7 @@ import { Minus, Plus } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Controller, useForm, type Control } from 'react-hook-form';
 import { toast } from 'sonner';
+import { withRetry } from '@/lib/retry';
 import { z } from 'zod';
 import { utmSource } from '@/components/Beacon';
 import { useT } from '@/components/locale';
@@ -134,24 +135,37 @@ function useSubmit(product: PublicProduct, page: PublicPage, onSlotTaken: () => 
   // One key per opened sheet: double taps / retries never create two orders (AC-3.1).
   const idemKey = useMemo(() => newIdempotencyKey(), []);
   return async (v: Values, setMethod: (m: Method) => void) => {
-    const res = await api
-      .POST('/public/checkout', {
-        params: { header: { 'Idempotency-Key': idemKey } },
-        body: {
-          product_id: product.id,
-          quantity: v.quantity,
-          payment_method: v.method,
-          slot_start: v.slot || null,
-          buyer: buyerOf(v),
-          utm_source: utmSource(),
-        },
-      })
-      .catch(() => null);
-    if (!res?.data) {
-      const key = failureKey(res?.response.status, res?.error, product.type);
+    let toastId: string | number | undefined;
+    // 503 / network drop: retry with the SAME key (1, 2, 4 s); the server dedupes, so no double order.
+    const res = await withRetry(
+      () =>
+        api
+          .POST('/public/checkout', {
+            params: { header: { 'Idempotency-Key': idemKey } },
+            body: {
+              product_id: product.id,
+              quantity: v.quantity,
+              payment_method: v.method,
+              slot_start: v.slot || null,
+              buyer: buyerOf(v),
+              utm_source: utmSource(),
+            },
+          })
+          .then((r) => ({
+            data: r.data,
+            status: r.response.status,
+            error: r.error,
+            retryAfterSec: Number(r.response.headers.get('retry-after')) || undefined,
+          }))
+          .catch(() => ({ data: undefined, status: undefined, error: undefined })),
+      { onRetry: () => (toastId = toast.loading(t('retrying'), { id: toastId })) },
+    );
+    if (toastId !== undefined) toast.dismiss(toastId);
+    if (!res.data) {
+      const key = failureKey(res.status, res.error, product.type);
       if (key === 'cardDown') setMethod('kaspi'); // AC-3.6: Stripe down → steer to Kaspi
       if (key === 'slotTaken') onSlotTaken();
-      toast.error(t(key), { description: key === 'error' ? problemDetail(res?.error) : undefined });
+      toast.error(t(key), { description: key === 'error' ? problemDetail(res.error) : undefined });
       return;
     }
     const { data } = res;

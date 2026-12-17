@@ -50,8 +50,15 @@ export function signStripePayload(
 }
 
 export class LiveStripe implements StripeGateway {
-  readonly policy = createPolicy('stripe', { timeoutMs: 5000, retries: 3 });
-  constructor(private readonly secretKey: string) {}
+  // A buyer is waiting on this call. Game day #2 (postmortem-02): with 5 s × 4 attempts a black-holed Stripe
+  // held buyers for 20.6 s before the Kaspi fallback and tripled the calls sent to the sick provider.
+  // Session create is fast (p99 well under 2 s): 2.5 s × 2 attempts caps the wait near 5 s, and the breaker
+  // opens after 3 failed checkouts instead of 5.
+  readonly policy = createPolicy('stripe', { timeoutMs: 2500, retries: 1, breakerThreshold: 3 });
+  constructor(
+    private readonly secretKey: string,
+    private readonly apiBase = 'https://api.stripe.com',
+  ) {}
   async createCheckoutSession(i: CheckoutSessionInput) {
     const form = new URLSearchParams({
       mode: 'payment',
@@ -66,7 +73,7 @@ export class LiveStripe implements StripeGateway {
       expires_at: String(Math.floor(Date.now() / 1000) + 31 * 60),
     });
     return this.policy.execute(async (signal) => {
-      const res = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+      const res = await fetch(`${this.apiBase}/v1/checkout/sessions`, {
         method: 'POST',
         signal,
         headers: {

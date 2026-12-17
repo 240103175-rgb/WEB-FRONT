@@ -97,6 +97,18 @@ describe('resilience policy', () => {
     expect(p.isOpen()).toBe(true); // 2 consecutive failed calls → open
     await expect(p.execute(async () => 1)).rejects.toThrow(); // fails fast while open
   });
+  it('lets a trial call through after halfOpenAfter, so callers that gate on isOpen() recover (game day #2)', async () => {
+    const p = createPolicy('gd2', { retries: 0, breakerThreshold: 1, timeoutMs: 100, halfOpenAfterMs: 50 });
+    await expect(p.execute(async () => Promise.reject(new Error('503')))).rejects.toThrow();
+    expect(p.isOpen()).toBe(true); // open: callers short-circuit (checkout → Kaspi fallback)
+    await new Promise((r) => setTimeout(r, 70));
+    // Before the fix isOpen() stayed true forever: checkout never called Stripe again, so the breaker
+    // never got its half-open trial and card payments stayed off until a restart.
+    expect(p.isOpen()).toBe(false);
+    await expect(p.execute(async () => 'ok')).resolves.toBe('ok');
+    expect(p.isOpen()).toBe(false); // trial succeeded → closed
+  });
+
   it('times out slow calls', async () => {
     const p = createPolicy('slow', { retries: 0, timeoutMs: 50 });
     await expect(

@@ -15,6 +15,8 @@ const Env = z.object({
     .describe('base64 32-byte AES-256-GCM key'),
   STRIPE_SECRET_KEY: z.string().default('sk_test_mock'),
   STRIPE_WEBHOOK_SECRET: z.string().default('whsec_mock_secret'),
+  // Overridable for stripe-mock / fault-injection drills (infra/drills/fake-stripe.mjs).
+  STRIPE_API_BASE: z.string().url().default('https://api.stripe.com'),
   TELEGRAM_BOT_TOKEN: z.string().default('000000:mock'),
   TELEGRAM_WEBHOOK_SECRET: z.string().default('dev-telegram-secret'),
   RESEND_API_KEY: z.string().default('re_mock'),
