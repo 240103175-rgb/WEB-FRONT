@@ -17,3 +17,5 @@ test-results/
 orchestrator/.state/
 __pycache__/
 .venv/
+.claude/launch.json
+.next-e2e/

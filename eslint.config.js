@@ -11,12 +11,19 @@ export default tseslint.config(
       '**/coverage/**',
       'packages/api-client/src/schema.ts',
       'apps/web/next-env.d.ts',
+      '**/.next-e2e/**',
+      '**/test-results/**',
+      '**/playwright-report/**',
       'load-testing/**',
       'orchestrator/**',
       'infra/**',
     ],
   },
   js.configs.recommended,
+  {
+    files: ['**/*.mjs', '**/*.config.{js,ts,mjs}'],
+    languageOptions: { globals: { process: 'readonly', console: 'readonly' } },
+  },
   ...tseslint.configs.recommended,
   {
     rules: {
