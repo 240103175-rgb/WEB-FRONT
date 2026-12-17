@@ -153,9 +153,7 @@ export function Landing() {
           ))}
         </div>
       </section>
-      <footer className="border-t border-border py-8 text-center text-sm text-muted">
-        silteme.kz · Алматы
-      </footer>
+      <footer className="border-t border-border py-8 text-center text-sm text-muted">Silteme · Алматы</footer>
     </div>
   );
 }

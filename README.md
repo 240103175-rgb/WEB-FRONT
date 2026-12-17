@@ -7,12 +7,12 @@
 
 | Env | URL |
 | --- | --- |
-| Prod (public pages + app) | `https://silteme.kz` |
-| API | `https://api.silteme.kz` |
-| Dev (phone-triggered deploys) | `https://dev.silteme.kz` |
-| Observability | `https://obs.silteme.kz` (protected) |
+| Prod (public pages + app) | `https://<domain>` |
+| API | `https://api.<domain>` |
+| Dev (phone-triggered deploys) | `https://dev.<domain>` |
+| Observability | `https://obs.<domain>` (protected) |
 
-> **Status (17 Dec 2026):** the URLs above are planned. The `.kz` domain (#26) and the AWS account are not bought yet, so nothing is live. Terraform (`infra/terraform`), Helm (`infra/k8s`) and the deploy workflows are ready to apply; see [infra/terraform/README.md](infra/terraform/README.md).
+> **Status (17 Dec 2026):** not deployed yet. The domain is being bought (#26); `silteme.kz` is registered by an unrelated site, so we do not use it. Deploy-day records and checks: [docs/infra/dns.md](docs/infra/dns.md). Terraform (`infra/terraform`), Helm (`infra/k8s`) and the deploy workflows are ready to apply; see [infra/terraform/README.md](infra/terraform/README.md).
 
 ## Architecture (short)
 
