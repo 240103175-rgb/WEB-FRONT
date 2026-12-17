@@ -63,6 +63,9 @@ function instruments() {
     breakerOpen: m.createGauge('silteme_circuit_breaker_open', {
       description: '1 when circuit breaker is open, 0 when closed',
     }),
+    dbUnavailable: m.createCounter('silteme_db_unavailable_total', {
+      description: 'Requests answered 503 because the database is unreachable (kind=error|fast_fail)',
+    }),
     queueJobs: m.createCounter('silteme_queue_jobs_total', {
       description: 'BullMQ job lifecycle counters',
     }),
@@ -118,6 +121,10 @@ export function recordWebhook(
   outcome: 'processed' | 'duplicate' | 'invalid_sig',
 ) {
   instruments().webhooks.add(1, { provider, outcome });
+}
+
+export function recordDbUnavailable(kind: 'error' | 'fast_fail') {
+  instruments().dbUnavailable.add(1, { kind });
 }
 
 export function recordExternalCall(

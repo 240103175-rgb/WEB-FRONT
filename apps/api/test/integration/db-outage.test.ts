@@ -14,6 +14,7 @@ const refused = () =>
   Object.assign(new Error('connect ECONNREFUSED 127.0.0.1:5432'), { code: 'ECONNREFUSED' });
 
 /** Every Drizzle entry point throws as if Postgres were down; restore() puts the real one back. */
+let dbCalls = 0;
 function breakDb() {
   const ctx = env.rt.ctx as { db: object; database: { query: unknown } };
   const realDb = ctx.db;
@@ -23,6 +24,7 @@ function breakDb() {
       const v = Reflect.get(t, k);
       return typeof v === 'function'
         ? () => {
+            dbCalls++;
             throw refused();
           }
         : v;
@@ -59,6 +61,8 @@ describe('API during a database outage', () => {
     restore();
     expect(down.statusCode).toBe(503);
     expect(down.headers['retry-after']).toBe('5');
+    // Recovery is noticed by the next readiness probe (kubelet polls it), which reopens the write gate.
+    expect((await env.app.inject({ method: 'GET', url: '/readyz' })).statusCode).toBe(200);
     expect(down.headers['content-type']).toMatch(/problem\+json/);
     expect(down.json().title).toBe('Service Unavailable');
 
@@ -68,6 +72,28 @@ describe('API during a database outage', () => {
     expect(retry.json().order_id).toBe(first.json().order_id); // no duplicate order
   });
 
+  it('fails writes fast while the DB is known down, lets a trial through, and reopens on recovery', async () => {
+    const s = await sellerWithProduct(env);
+    const pageUrl = `/v1/public/pages/${s.handle}`;
+    expect((await env.app.inject({ method: 'GET', url: pageUrl })).statusCode).toBe(200); // warm cache
+    const restore = breakDb();
+    const first = await env.app.inject(checkoutReq(s.productId, 'gate-key-0001'));
+    expect(first.statusCode).toBe(503); // real attempt hits the dead DB, trips the gate
+    const before = dbCalls;
+    const t = Date.now();
+    const fast = await env.app.inject(checkoutReq(s.productId, 'gate-key-0002'));
+    expect(fast.statusCode).toBe(503);
+    expect(fast.headers['retry-after']).toBe('2');
+    expect(dbCalls).toBe(before); // never reached the database
+    expect(Date.now() - t).toBeLessThan(200);
+    const read = await env.app.inject({ method: 'GET', url: pageUrl });
+    expect(read.statusCode).toBe(200); // reads are not gated: the public page comes from cache
+    restore();
+    expect((await env.app.inject({ method: 'GET', url: '/readyz' })).statusCode).toBe(200);
+    const ok = await env.app.inject(checkoutReq(s.productId, 'gate-key-0002'));
+    expect(ok.statusCode).toBe(201);
+  });
+
   it('readyz answers 503 within ~1 s when the DB socket hangs; healthz stays 200', async () => {
     const restore = breakDb();
     const t = Date.now();
@@ -75,6 +101,7 @@ describe('API during a database outage', () => {
     const ms = Date.now() - t;
     const live = await env.app.inject({ method: 'GET', url: '/healthz' });
     restore();
+    await env.app.inject({ method: 'GET', url: '/readyz' }); // reopen the write gate for later tests
     expect(ready.statusCode).toBe(503);
     expect(ms).toBeLessThan(2000);
     expect(live.statusCode).toBe(200);

@@ -40,6 +40,7 @@
   "networkError": "Check your internet connection",
   "tooMany": "Too many requests. Try again in a minute",
   "cardDown": "Card payments are down — please pay with Kaspi",
+  "retrying": "Connection hiccup, retrying…",
   "orderNo": "Order",
   "kaspiTitle": "Pay with Kaspi",
   "kaspiStep1": "Open Kaspi and transfer to the seller",

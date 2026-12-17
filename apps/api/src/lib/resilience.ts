@@ -68,6 +68,40 @@ export function createPolicy(name: string, opts: PolicyOptions = {}): Resilient 
   };
 }
 
+/**
+ * Fail-fast gate for writes while the database is down (postmortem-01 action item 1).
+ * After a DB-unavailable error, writes get an immediate 503 instead of queueing inside the driver until the
+ * client times out; one trial request per `probeEveryMs` still goes through, and any write that completes
+ * (status < 500) or a passing readiness check opens the gate again.
+ */
+export function createDbGate(opts: { probeEveryMs?: number; now?: () => number } = {}) {
+  const { probeEveryMs = 2000, now = Date.now } = opts;
+  let down = false;
+  let lastTrial = 0;
+  return {
+    markDown() {
+      if (!down) lastTrial = now();
+      down = true;
+    },
+    markUp() {
+      down = false;
+    },
+    get down() {
+      return down;
+    },
+    /** true = reject this request now; false = let it run (healthy, or this is the trial request). */
+    shouldReject(): boolean {
+      if (!down) return false;
+      const t = now();
+      if (t - lastTrial >= probeEveryMs) {
+        lastTrial = t;
+        return false;
+      }
+      return true;
+    },
+  };
+}
+
 // Errors that mean "the database is unreachable right now", not "this request is wrong".
 // Found in the 2026-12-17 game day (docs/infra/postmortem-01.md): they surfaced as 500 + "unhandled error".
 const DB_UNAVAILABLE_CODES = new Set([
