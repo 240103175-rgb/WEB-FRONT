@@ -1,37 +1,65 @@
 // BullMQ worker: Telegram notifications, receipts, lead magnets, click flush, order expiry.
 // Never serves HTTP (AGENTS.md folder boundaries). Each job is idempotent (jobId + provider idempotency keys).
+// Extracts W3C traceparent from job payload so API → Redis/BullMQ → Worker → external API share one trace_id.
 import { Worker } from 'bullmq';
 import { createRuntime } from '@silteme/api/bootstrap';
 import { runJob } from '@silteme/api/jobs';
-import { QUEUE_NAME, type JobName } from '@silteme/api/queue';
+import { currentTraceMeta, extractContextFromCarrier, recordJob, withSpan } from '@silteme/api/metrics';
+import { QUEUE_NAME, extractJobTraceCarrier, type JobName } from '@silteme/api/queue';
 
 const rt = await createRuntime();
 if (!rt.redis) throw new Error('REDIS_URL is required for the worker');
 const { ctx } = rt;
 
+function logJson(level: 'info' | 'error', msg: string, fields: Record<string, unknown> = {}) {
+  const line = JSON.stringify({
+    level,
+    service: 'silteme-worker',
+    time: new Date().toISOString(),
+    ...currentTraceMeta(),
+    msg,
+    ...fields,
+  });
+  if (level === 'error') console.error(line);
+  else console.warn(line);
+}
+
 const worker = new Worker(
   QUEUE_NAME,
   async (job) => {
-    const started = Date.now();
-    await runJob(ctx, job.name as JobName, job.data);
-    console.warn(
-      JSON.stringify({ level: 'info', msg: 'job done', job: job.name, id: job.id, ms: Date.now() - started }),
+    const started = performance.now();
+    const { carrier, payload } = extractJobTraceCarrier(job.data);
+    const parentCtx = extractContextFromCarrier(carrier);
+    await withSpan(
+      `worker.job.${job.name}`,
+      {
+        attributes: {
+          'messaging.system': 'bullmq',
+          'messaging.destination': QUEUE_NAME,
+          'job.id': job.id ?? '',
+        },
+      },
+      async () => {
+        await runJob(ctx, job.name as JobName, payload);
+        const ms = Math.round(performance.now() - started);
+        recordJob(job.name, 'completed', ms);
+        logJson('info', 'job done', { job: job.name, id: job.id, ms });
+      },
+      parentCtx,
     );
   },
   { connection: rt.redis.duplicate(), concurrency: Number(process.env.WORKER_CONCURRENCY ?? 20) },
 );
-worker.on('failed', (job, err) =>
-  console.error(
-    JSON.stringify({
-      level: 'error',
-      msg: 'job failed',
-      job: job?.name,
-      id: job?.id,
-      attempts: job?.attemptsMade,
-      err: err.message,
-    }),
-  ),
-);
+
+worker.on('failed', (job, err) => {
+  recordJob(job?.name ?? 'unknown', 'failed');
+  logJson('error', 'job failed', {
+    job: job?.name,
+    id: job?.id,
+    attempts: job?.attemptsMade,
+    err: err.message,
+  });
+});
 
 // Periodic jobs (deduplicated across replicas by BullMQ job schedulers).
 const { Queue } = await import('bullmq');
@@ -47,4 +75,4 @@ for (const sig of ['SIGTERM', 'SIGINT'] as const) {
     process.exit(0);
   });
 }
-console.warn(JSON.stringify({ level: 'info', msg: 'worker started', queue: QUEUE_NAME }));
+logJson('info', 'worker started', { queue: QUEUE_NAME });

@@ -2,6 +2,7 @@
 import { and, asc, eq, isNull, sql } from 'drizzle-orm';
 import type { AppContext } from '../context.js';
 import { links, pages, products } from '../db/schema.js';
+import { recordCacheOutcome, withSpan } from '../lib/metrics.js';
 
 type PageRow = typeof pages.$inferSelect;
 
@@ -81,16 +82,22 @@ async function loadFromDb(ctx: AppContext, handle: string): Promise<PublicPageDt
 
 export async function getPublicPage(ctx: AppContext, rawHandle: string): Promise<PublicPageDto | null> {
   const handle = rawHandle.toLowerCase();
-  const version = await ctx.cache.get(vKey(handle));
-  if (version) {
-    const hit = await ctx.cache.get(pKey(handle, version));
-    if (hit) return JSON.parse(hit) as PublicPageDto; // invariant #4: no Postgres on cache hit
-  }
-  const dto = await loadFromDb(ctx, handle);
-  if (!dto) return null;
-  await ctx.cache.set(pKey(handle, dto.version), JSON.stringify(dto), TTL);
-  await ctx.cache.set(vKey(handle), String(dto.version), TTL);
-  return dto;
+  return withSpan('cache.public_page', { attributes: { 'silteme.handle': handle } }, async () => {
+    const version = await ctx.cache.get(vKey(handle));
+    if (version) {
+      const hit = await ctx.cache.get(pKey(handle, version));
+      if (hit) {
+        recordCacheOutcome('public_page', 'hit');
+        return JSON.parse(hit) as PublicPageDto; // invariant #4: no Postgres on cache hit
+      }
+    }
+    recordCacheOutcome('public_page', 'miss');
+    const dto = await loadFromDb(ctx, handle);
+    if (!dto) return null;
+    await ctx.cache.set(pKey(handle, dto.version), JSON.stringify(dto), TTL);
+    await ctx.cache.set(vKey(handle), String(dto.version), TTL);
+    return dto;
+  });
 }
 
 /** Call after any write that changes what the public sees. Bumps version, drops cache, revalidates ISR. */

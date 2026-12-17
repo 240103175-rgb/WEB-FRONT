@@ -11,6 +11,7 @@ import { isValidSlot } from '../domain/slots.js';
 import { multiply } from '../domain/money.js';
 import { maskPhone, randomToken, sha256 } from '../lib/crypto.js';
 import { orderReference, uuidv7 } from '../lib/ids.js';
+import { recordCheckout, recordOrderTransition } from '../lib/metrics.js';
 import { ProblemError, conflict, notFound } from '../lib/problem.js';
 import { invalidatePage } from './pages.js';
 
@@ -128,7 +129,10 @@ export async function checkout(ctx: AppContext, input: CheckoutInput, idempotenc
       }
     });
   } catch (e) {
-    if (isUniqueViolation(e)) throw conflict(slot ? 'Slot already taken' : 'Duplicate order');
+    if (isUniqueViolation(e)) {
+      recordCheckout(input.payment_method, 'conflict');
+      throw conflict(slot ? 'Slot already taken' : 'Duplicate order');
+    }
     throw e;
   }
   if (product.stock !== null) await invalidatePage(ctx, page.id); // in_stock may have flipped
@@ -139,6 +143,7 @@ export async function checkout(ctx: AppContext, input: CheckoutInput, idempotenc
 
   if (input.payment_method === 'kaspi') {
     await ctx.queue.enqueue('notify_seller_order', { orderId }, { jobId: `new:${orderId}` });
+    recordCheckout('kaspi', 'created');
     return {
       ...base,
       next_action: {
@@ -162,9 +167,11 @@ export async function checkout(ctx: AppContext, input: CheckoutInput, idempotenc
       idempotencyKey: `checkout:${orderId}`,
     });
     await ctx.db.update(orders).set({ stripeSessionId: session.id }).where(eq(orders.id, orderId));
+    recordCheckout('stripe', 'created');
     return { ...base, next_action: { type: 'redirect' as const, url: session.url } };
   } catch {
     // AC-3.6 graceful degradation: no 5xx to the buyer; release holds and point to Kaspi.
+    recordCheckout('stripe', 'degraded');
     await applyEvent(ctx, orderId, { type: 'stripe_failed' });
     throw conflict('Card payments are temporarily unavailable, please pay with Kaspi', {
       fallback: ['kaspi'],
@@ -217,6 +224,7 @@ export async function applyEvent(
     const [fresh] = await db.select().from(orders).where(eq(orders.id, orderId));
     return { ok: false, order: fresh!, reason: 'illegal' };
   }
+  recordOrderTransition(order.status, to, order.paymentMethod);
   await afterTransition(ctx, result, order.status, to);
   return { ok: true, order: { ...result, status: to }, from: order.status };
 }

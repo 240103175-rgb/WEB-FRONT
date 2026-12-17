@@ -11,8 +11,9 @@ export const browserApi = () =>
   );
 
 /** ISR fetch: cached by Next for 60 s, invalidated on demand via revalidateTag(`page:${handle}`). */
-export async function fetchPublicPage(handle: string): Promise<PublicPage | null> {
+export async function fetchPublicPage(handle: string, traceparent?: string): Promise<PublicPage | null> {
   const res = await fetch(`${SERVER_API_URL}/v1/public/pages/${encodeURIComponent(handle)}`, {
+    headers: traceparent ? { traceparent } : undefined,
     next: { revalidate: 60, tags: [`page:${handle}`] },
   });
   if (res.status === 404 || res.status === 422) return null;

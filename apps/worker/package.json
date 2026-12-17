@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/main.ts",
-    "start": "tsx src/main.ts",
+    "start": "tsx --import ./src/telemetry.ts src/main.ts",
     "typecheck": "tsc --noEmit",
     "test": "echo \"worker: job handlers are tested in @silteme/api integration tests\""
   },
