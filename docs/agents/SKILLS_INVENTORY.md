@@ -1,23 +1,30 @@
-# Skills inventory (≥ 10 GitHub skills + 2–3 custom)
+# Skills inventory
 
-## Open-source skills from GitHub
-| # | Skill | Source URL | Purpose in Silteme | Evidence of use (PR / log / artifact) |
+13 open-source skills vendored from GitHub (see [.agents/skills/vendor/README.md](../../.agents/skills/vendor/README.md) for pinned commits and licenses) and 3 custom skills.
+
+**Evidence rule:** a row says *used* only when it links to a PR, a log or an artifact that the skill produced.
+Rows that are installed but not yet used say so. Nothing here is back-filled.
+
+## Open-source skills (GitHub)
+| # | Skill | Source | Purpose in Silteme | Status / evidence |
 |---|---|---|---|---|
-| 1 | gstack office-hours | https://github.com/garrytan/gstack | wedge / ICP pressure test | docs/product/office-hours.md |
-| 2 | gstack plan-ceo-review | https://github.com/garrytan/gstack | scope cut | docs/product/ceo-review.md |
-| 3 | gstack plan-design-review | https://github.com/garrytan/gstack | UX friction | docs/product/design-review.md |
-| 4 | gstack plan-eng-review | https://github.com/garrytan/gstack | data flows, failure modes | docs/product/eng-review.md |
-| 5 | k6 agent skill (xk6-subcommand-agent) | https://github.com/grafana/xk6-subcommand-agent | Playwright flow → k6/browser | load-testing/ |
-| 6 | Playwright / browser QA skill | *TBD* | E2E | |
-| 7 | OWASP / security review skill | *TBD* | red-team QA node | |
-| 8 | Terraform skill | *TBD* | IaC | |
-| 9 | Kubernetes / Helm skill | *TBD* | charts | |
-| 10 | OpenTelemetry skill | *TBD* | instrumentation | |
-| 11 | Next.js skill | *TBD* | web | |
+| 1 | gstack `office-hours` | garrytan/gstack | wedge / ICP pressure test with the founder | installed — needs a founder session (interactive) |
+| 2 | gstack `plan-ceo-review` | garrytan/gstack | scope challenge of PRD | installed |
+| 3 | gstack `plan-design-review` | garrytan/gstack | UX review of storefront + checkout | installed |
+| 4 | gstack `plan-eng-review` | garrytan/gstack | architecture review of new subsystems | installed |
+| 5 | gstack `review` | garrytan/gstack | pre-merge diff review | installed |
+| 6 | gstack `qa` | garrytan/gstack | browser QA of dev env | installed |
+| 7 | gstack `ci-audit` | garrytan/gstack | GitHub Actions speed / cost / safety | installed |
+| 8 | gstack `complexity-killer` | garrytan/gstack | dead code + complexity | installed |
+| 9 | gstack `test-audit` | garrytan/gstack | weak / redundant tests | installed |
+| 10 | gstack `document-release` | garrytan/gstack | README / CHANGELOG sync on release | installed |
+| 11 | anthropic `webapp-testing` | anthropics/skills | Playwright E2E of local servers | installed |
+| 12 | anthropic `frontend-design` | anthropics/skills | storefront visual quality | installed |
+| 13 | anthropic `skill-creator` | anthropics/skills | authoring/evaluating our custom skills | installed |
 
-## Custom skills (`.agents/skills/`)
-| Skill | Trigger | Status |
+## Custom skills ([.agents/skills/](../../.agents/skills/))
+| Skill | Trigger | Status / evidence |
 |---|---|---|
-| `contract-drift-auditor` | any change to openapi.yaml, apps/api routes or apps/web API calls | planned |
-| `payment-invariants-reviewer` | any change touching orders, payments, bookings, webhooks | planned |
-| `load-test-bottleneck-analyzer` | after a load tier run; reads k6 summary + Grafana export | planned |
+| `contract-drift-auditor` | changes to routes, openapi.yaml, api-client | **used** on #44: found 2 undocumented mock-storage routes and its own blind spots (`scope.post`, `*` wildcard). Both fixed in #22 → [before](evidence/contract-drift-44-before.txt) / [after](evidence/contract-drift-44-after.txt) |
+| `payment-invariants-reviewer` | orders, payments, bookings, webhooks, downloads | **used** on #44: 6 items, each justified in [payment-invariants-44.md](evidence/payment-invariants-44.md) |
+| `load-test-bottleneck-analyzer` | after a k6 run | installed — first use with the #32 suite |

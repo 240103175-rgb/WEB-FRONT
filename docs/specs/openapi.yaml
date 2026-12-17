@@ -329,6 +329,65 @@ paths:
                   items: { type: string, format: uuid }
       responses:
         '204': { description: Reordered }
+  /dev-uploads:
+    post:
+      operationId: postDevUploads
+      tags: [products]
+      summary: Local-disk upload target (mock storage only; not registered when S3 is configured)
+      description: >
+        Accepts exactly the presigned form returned by POST /me/uploads. Enforces the signed policy
+        (key, Content-Type, max size, expiry) and checks magic bytes, like S3 would.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [key, Content-Type, x-max-bytes, x-exp, x-sig, file]
+              properties:
+                key: { type: string }
+                Content-Type: { type: string }
+                x-max-bytes: { type: string }
+                x-exp: { type: string }
+                x-sig: { type: string }
+                file: { type: string, format: binary }
+      responses:
+        '204': { description: Stored }
+        '400':
+          description: Malformed, too large or content does not match its type
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '403':
+          description: Policy invalid or expired
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+  /files/{key}:
+    get:
+      operationId: getFile
+      tags: [products]
+      summary: Serve an uploaded file (mock storage only). `pub/` keys are public; `priv/` keys need exp+sig.
+      parameters:
+        - { name: key, in: path, required: true, schema: { type: string }, description: 'May contain slashes' }
+        - { name: exp, in: query, schema: { type: integer } }
+        - { name: sig, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: File bytes
+          content:
+            image/*: { schema: { type: string, format: binary } }
+            application/pdf: { schema: { type: string, format: binary } }
+        '403':
+          description: Private file without a valid signature
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '404':
+          description: Unknown or malformed key
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
   /me/uploads:
     post:
       operationId: postMeUploads

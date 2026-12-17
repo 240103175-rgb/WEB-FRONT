@@ -10,7 +10,8 @@ const require = createRequire(path.join(root, 'apps/api/package.json'));
 const { parse } = require('yaml');
 
 const METHODS = ['get', 'post', 'put', 'patch', 'delete'];
-const norm = (p) => p.replace(/\{[^}]+\}/g, ':p').replace(/:[A-Za-z_]+/g, ':p');
+// `*` = Fastify wildcard, documented in the spec as a single {param}
+const norm = (p) => p.replace(/\{[^}]+\}/g, ':p').replace(/:[A-Za-z_]+/g, ':p').replace(/\*/g, ':p');
 
 const spec = parse(readFileSync(path.join(root, 'docs/specs/openapi.yaml'), 'utf8'));
 const specOps = new Set();
@@ -19,7 +20,8 @@ for (const [p, item] of Object.entries(spec.paths ?? {})) {
 }
 
 const routesDir = path.join(root, 'apps/api/src/routes');
-const re = /app\.(get|post|put|patch|delete)(?:<[^>]*>)?\(\s*['`]([^'`]+)['`]/g;
+// also routes registered inside encapsulated plugins (`scope.post(...)`)
+const re = /\b(?:app|scope)\.(get|post|put|patch|delete)(?:<[^>]*>)?\(\s*['`]([^'`]+)['`]/g;
 const apiOps = new Map();
 for (const f of readdirSync(routesDir).filter((x) => x.endsWith('.ts'))) {
   const src = readFileSync(path.join(routesDir, f), 'utf8');
