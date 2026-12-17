@@ -52,11 +52,16 @@ export class InlineQueue implements JobQueue {
 
 export const QUEUE_NAME = 'silteme';
 
+/** BullMQ rejects ':' in custom job ids (#77); ids stay deterministic so retries still dedupe. */
+export function toBullJobId(jobId: string | undefined): string | undefined {
+  return jobId === undefined ? undefined : jobId.replaceAll(':', '_');
+}
+
 export class BullJobQueue implements JobQueue {
   constructor(private readonly q: BullQueue) {}
   async enqueue<N extends JobName>(name: N, data: JobMap[N], opts: { jobId?: string } = {}) {
     await this.q.add(name, attachTraceCarrier(data), {
-      jobId: opts.jobId,
+      jobId: toBullJobId(opts.jobId),
       attempts: 5,
       backoff: { type: 'exponential', delay: 1000 },
       removeOnComplete: 1000,
