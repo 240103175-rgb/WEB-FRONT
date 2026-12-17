@@ -208,6 +208,7 @@ export class GhCli implements GitHubPort {
     );
   }
   async dispatch(workflow: string, ref: string, inputs: Record<string, string>) {
+    const since = Date.now() - 5_000;
     await must(
       'gh',
       [
@@ -220,6 +221,46 @@ export class GhCli implements GitHubPort {
       ],
       { cwd: this.repo },
     );
+    return this.waitForRun(workflow, ref, since);
+  }
+
+  /** #96: a dispatch only queues a run; wait for the run it created and return its conclusion. */
+  private async waitForRun(workflow: string, ref: string, since: number, timeoutMs = 30 * 60_000) {
+    const deadline = Date.now() + timeoutMs;
+    let id: string | undefined;
+    while (Date.now() < deadline) {
+      if (!id) {
+        const runs = JSON.parse(
+          await must(
+            'gh',
+            [
+              'run',
+              'list',
+              '--workflow',
+              workflow,
+              '--branch',
+              ref,
+              '--event',
+              'workflow_dispatch',
+              '--limit',
+              '5',
+              '--json',
+              'databaseId,createdAt',
+            ],
+            { cwd: this.repo },
+          ),
+        ) as { databaseId: number; createdAt: string }[];
+        id = runs.find((r) => Date.parse(r.createdAt) >= since)?.databaseId.toString();
+      }
+      if (id) {
+        const run = JSON.parse(
+          await must('gh', ['run', 'view', id, '--json', 'status,conclusion'], { cwd: this.repo }),
+        ) as { status: string; conclusion: string };
+        if (run.status === 'completed') return run.conclusion || 'unknown';
+      }
+      await new Promise((r) => setTimeout(r, 10_000));
+    }
+    return id ? 'timed_out' : 'not_found';
   }
 }
 

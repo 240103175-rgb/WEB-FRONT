@@ -65,6 +65,8 @@ export class FakeGitHub implements GitHubPort {
   readonly prs: { branch: string; body: string; labels: string[] }[] = [];
   readonly dispatches: { workflow: string; ref: string }[] = [];
   merged = false;
+  /** Conclusion every dispatched workflow run ends with. */
+  conclusion = 'success';
   async createIssue(i: { title: string; body: string; labels: string[] }) {
     this.issues.push(i);
     return {
@@ -87,6 +89,7 @@ export class FakeGitHub implements GitHubPort {
   }
   async dispatch(workflow: string, ref: string) {
     this.dispatches.push({ workflow, ref });
+    return this.conclusion;
   }
 }
 

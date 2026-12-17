@@ -124,7 +124,8 @@ export interface GitHubPort {
     labels: string[];
   }): Promise<{ number: number; url: string }>;
   isMerged(pr: number): Promise<boolean>;
-  dispatch(workflow: string, ref: string, inputs: Record<string, string>): Promise<void>;
+  /** Dispatches a workflow and resolves with the run's conclusion (`success`, `skipped`, `failure`…). */
+  dispatch(workflow: string, ref: string, inputs: Record<string, string>): Promise<string>;
 }
 
 export interface ChecksPort {
