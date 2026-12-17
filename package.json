@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@9.15.9",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "gen:api": "pnpm --filter @silteme/api-client gen",
     "check:drift": "pnpm gen:api && git diff --exit-code -- packages/api-client/src",

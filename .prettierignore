@@ -9,3 +9,7 @@ infra/**
 orchestrator/**
 load-testing/**
 .github/**
+**/.next-e2e
+**/test-results
+**/playwright-report
+**/.data
