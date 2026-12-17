@@ -204,6 +204,31 @@ paths:
               schema: { $ref: '#/components/schemas/PublicOrderStatus' }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  /public/orders/{orderId}/mark-paid:
+    post:
+      operationId: postPublicOrdersOrderIdMarkPaid
+      tags: [public]
+      summary: Buyer taps "I paid" for a Kaspi transfer (moves to awaiting_confirmation, never to paid)
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+        - name: token
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Status after the action
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PublicOrderStatus' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: Illegal transition (e.g. not a Kaspi order, already expired)
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+
   # ---------- CREATOR ----------
   /me/page:
     get:
