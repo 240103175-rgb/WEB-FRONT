@@ -1,0 +1,71 @@
+{
+  "host": "api.silteme.org.kz",
+  "status": "READY",
+  "testTime": "2026-12-17T18:02:42Z",
+  "endpoints": [
+    {
+      "ipAddress": "2606:4700:3031:0:0:0:ac43:c18a",
+      "grade": "A+",
+      "hasWarnings": false,
+      "protocols": [
+        "TLS 1.2",
+        "TLS 1.3"
+      ],
+      "hsts": {
+        "status": "present",
+        "maxAge": 31536000,
+        "includeSubDomains": true,
+        "preload": true
+      },
+      "cert": "5d08f53a4611704e3ccfb8f54e9cdd560608b2d66bd4cbc7057c26a9570c7992"
+    },
+    {
+      "ipAddress": "104.21.49.208",
+      "grade": "A+",
+      "hasWarnings": false,
+      "protocols": [
+        "TLS 1.2",
+        "TLS 1.3"
+      ],
+      "hsts": {
+        "status": "present",
+        "maxAge": 31536000,
+        "includeSubDomains": true,
+        "preload": true
+      },
+      "cert": "5d08f53a4611704e3ccfb8f54e9cdd560608b2d66bd4cbc7057c26a9570c7992"
+    },
+    {
+      "ipAddress": "172.67.193.138",
+      "grade": "A+",
+      "hasWarnings": false,
+      "protocols": [
+        "TLS 1.2",
+        "TLS 1.3"
+      ],
+      "hsts": {
+        "status": "present",
+        "maxAge": 31536000,
+        "includeSubDomains": true,
+        "preload": true
+      },
+      "cert": "5d08f53a4611704e3ccfb8f54e9cdd560608b2d66bd4cbc7057c26a9570c7992"
+    },
+    {
+      "ipAddress": "2606:4700:3032:0:0:0:6815:31d0",
+      "grade": "A+",
+      "hasWarnings": false,
+      "protocols": [
+        "TLS 1.2",
+        "TLS 1.3"
+      ],
+      "hsts": {
+        "status": "present",
+        "maxAge": 31536000,
+        "includeSubDomains": true,
+        "preload": true
+      },
+      "cert": "5d08f53a4611704e3ccfb8f54e9cdd560608b2d66bd4cbc7057c26a9570c7992"
+    }
+  ]
+}
