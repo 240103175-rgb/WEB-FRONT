@@ -1,0 +1,5 @@
+
+=== Silteme Load Summary — Tier 25K (full) ===
+Target arrival: 438 iter/s | Achieved RPS: 1460.5 | Little's Law L=λW: 58.0 in-flight
+Latency p95: 199.2ms (SLO 300ms) | Public page p95: 144.9ms (SLO 150ms)
+5xx error rate: 0.00% | 409 slot conflicts (expected): 0 | 429 rate-limited: 1186

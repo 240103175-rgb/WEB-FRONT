@@ -14,7 +14,7 @@
 | API | `apps/api` production build (`node dist/server.js`), `EXTERNAL_APIS_MODE=mock`, `LOG_LEVEL=warn`, **no Redis** (in-process cache) |
 | Database | PostgreSQL 16.6 (EDB binaries), local, `max_connections=200`, WAL archiving on, `log_min_duration_statement=200ms` |
 | Data | `SEED_PAGES=100`: 102 pages, 304 products |
-| Load | k6 v2.4.0, `suite.js` with all 4 personas (visitor 60 / creator 25 / power 10 / async 5), **`LOAD_PROFILE=full`** (pre-CDN worst case, every request hits the origin). Stages: ramp 20 s, hold 60 s, cool-down 10 s. Protocol VUs only (`ENABLE_BROWSER=false`, no Next.js server running) |
+| Load | k6 v2.4.0, `suite.js` with all 4 personas (visitor 60 / creator 25 / power 10 / async 5), **`LOAD_PROFILE=full`** (pre-CDN worst case, every request hits the origin). Stages: ramp 20 s, hold 60 s, cool-down 10 s. Protocol VUs only (`ENABLE_BROWSER=false`, no Next.js server running) for the tier table; Web Vitals were a separate hybrid run (below) |
 | Rate limits | Raised to 1 000 000/min for public and checkout, because all traffic comes from **one IP**. The leads endpoint keeps its hard-coded 10/min/IP, which is why every run shows 429s (see note 1) |
 
 Target arrival rates are from `PLAN.md` (Little's Law, `full` profile), in iterations/s:
@@ -43,6 +43,19 @@ The first ramp (1K → 50K, `run-tier.sh TIER=ALL`) stopped at 50K, because k6 e
 2. **Dropped iterations** = k6 could not start an iteration on time because all VUs were busy waiting on slow responses. This is the clearest saturation signal: by Little's Law, in-flight requests went from 9.6 (healthy 50K, 4 processes) to 443 (50K, 1 process).
 3. No SQL statement crossed 200 ms in any run (Postgres slow log is empty). The database was never the limit.
 
+## Web Vitals (k6/browser, real Chrome)
+Hybrid run: `k6/browser` drives headless Chrome on a mobile viewport (390×844, Instagram in-app user agent) to `/@handle` and taps the buy button, while protocol VUs make the load. Web is a production Next.js build (`next build && next start`) against the same local API (4 processes). Evidence: [`evidence/2026-12-17-local/web-vitals/`](evidence/2026-12-17-local/web-vitals/).
+
+| Run | Browser VUs | LCP med / p90 / p95 | FCP p95 | INP p95 | CLS max | TTFB p95 | Thresholds (p75) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Idle (1K tier, 66 RPS) | 2 | 556 / 592 / 676 ms | 676 ms | 24 ms | 0.003 | 30 ms | ✅ LCP < 2.5 s, FCP < 1.8 s, INP < 200 ms |
+| Under 25K-tier load (370 it/s) | 4 | 498 / 876 / 906 ms | 906 ms | 31 ms | 0.007 | 506 ms | ✅ all three |
+
+- **Pass, with margin:** LCP p95 stays under 1 s even while the API is saturated; the page is server-rendered from the API's page cache and the LCP element is the heading text (LCP = FCP).
+- **TTFB is what degrades under load** (30 → 506 ms p95): it is the API queue from the 25K run (755 dropped iterations on this single machine, see above), not the browser.
+- **Not measured here:** a real network (no throttling, no CDN, localhost) and real phones. Re-run on the dev cluster with `ENABLE_BROWSER=true BASE_URL=https://dev.<domain>`. `browser_http_req_failed` = 3.4 % in both runs (same rate idle and loaded, so not load-related); the k6 summary does not name the failing sub-request, so it is **not yet attributed**. Open item: re-run with `K6_BROWSER_DEBUG` or a HAR to find it.
+- k6 printed Chrome cleanup errors on Windows (`unlinkat … lockfile`); they are file-lock noise when contexts close and are filtered out of the saved console logs.
+
 ## Bottleneck & tuning log
 | # | Tier found | Symptom | Root cause (evidence) | Fix | Before → after |
 |---|---|---|---|---|---|
@@ -62,4 +75,7 @@ The first ramp (1K → 50K, `run-tier.sh TIER=ALL`) stopped at 50K, because k6 e
 cd apps/api && pnpm build && DATABASE_URL=postgres://postgres@127.0.0.1:5433/silteme PORT=4200 \
   RATE_LIMIT_PUBLIC_PER_MIN=1000000 RATE_LIMIT_CHECKOUT_PER_MIN=1000000 WORKERS=4 node ../../infra/drills/cluster.mjs
 TIER=ALL LOAD_PROFILE=full RAMP=20s HOLD=60s COOLDOWN=10s API_URL=http://localhost:4200 ./load-testing/run-tier.sh
+# Web Vitals: production web build on :3100, then (Windows: K6_BROWSER_EXECUTABLE_PATH=<chrome.exe>)
+TIER=25K ENABLE_BROWSER=true BROWSER_VUS=4 LOAD_PROFILE=full RAMP=15s HOLD=45s COOLDOWN=5s \
+  API_URL=http://localhost:4200 BASE_URL=http://localhost:3100 k6 run load-testing/suite.js
 ```
