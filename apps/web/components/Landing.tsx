@@ -5,7 +5,9 @@ import type { PublicPage } from '@silteme/api-client';
 import { BarChart3, Check, CreditCard, Layers } from 'lucide-react';
 import Link from 'next/link';
 import { PhonePreview } from '@/components/dashboard/PhonePreview';
-import { LangSwitch, useT } from '@/components/locale';
+import { useT } from '@/components/locale';
+import { ShowcaseTeaser } from '@/components/showcase/Showcase';
+import { SiteHeader } from '@/components/SiteHeader';
 import { RefKeeper } from '@/components/RefKeeper';
 import { buttonVariants } from '@/components/ui/button';
 import { Badge, Card } from '@/components/ui/card';
@@ -67,14 +69,7 @@ export function Landing() {
   return (
     <div className="min-h-dvh bg-bg">
       <RefKeeper />
-      <header className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
-        <span className="grid size-8 place-items-center rounded-lg bg-fg text-sm font-bold text-bg">S</span>
-        <span className="flex-1 font-semibold">Silteme</span>
-        <LangSwitch />
-        <Link href="/login" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
-          {t('login')}
-        </Link>
-      </header>
+      <SiteHeader />
 
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-8 lg:grid-cols-[1fr_auto] lg:pt-16">
         <div className="flex flex-col items-start gap-6">
@@ -88,7 +83,7 @@ export function Landing() {
               {t('startFree')}
             </Link>
             <a
-              href="/@demo?utm_source=landing&utm_medium=cta"
+              href="/examples?utm_source=landing&utm_medium=cta"
               className={buttonVariants({ variant: 'outline', size: 'lg' })}
             >
               {t('seeDemo')}
@@ -109,6 +104,8 @@ export function Landing() {
           </Card>
         ))}
       </section>
+
+      <ShowcaseTeaser />
 
       <section aria-labelledby="pricing" className="mx-auto max-w-6xl px-4 pb-24">
         <h2 id="pricing" className="mb-8 text-3xl font-bold tracking-tight">

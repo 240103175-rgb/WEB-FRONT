@@ -32,20 +32,20 @@ export function ProductCard({
   const cta = product.type === 'consultation' ? t('book') : t('buy');
 
   return (
-    <Card data-testid="product" className="overflow-hidden">
+    <Card data-testid="product" className="flex flex-col overflow-hidden">
       {image && (
         <div className="relative aspect-[4/3] w-full bg-subtle">
           <Image
             src={image}
             alt={product.title}
             fill
-            sizes="(max-width: 480px) 100vw, 480px"
+            sizes="(max-width: 480px) 100vw, 420px"
             unoptimized
             className="object-cover"
           />
         </div>
       )}
-      <div className="flex flex-col gap-3 p-4">
+      <div className="flex flex-1 flex-col justify-between gap-3 p-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 space-y-1.5">
             <Badge>{t(`type_${product.type}` as MsgKey)}</Badge>

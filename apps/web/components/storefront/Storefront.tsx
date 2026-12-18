@@ -77,66 +77,94 @@ function Header({ page, preview }: { page: PublicPage; preview: boolean }) {
 export function Storefront({ page, preview = false, className }: Props) {
   const { t } = useT();
   const links = page.links.map((l) => ({ ...l, url: safeHttpsUrl(l.url) })).filter((l) => l.url);
+  const productList =
+    page.products.length === 0 ? (
+      <EmptyState icon={ShoppingBag} title={t('storeEmptyTitle')} text={t('storeEmptyText')} />
+    ) : (
+      <div className="grid gap-3 @3xl:grid-cols-2 @3xl:gap-4">
+        {page.products.map((p) => (
+          <ProductCard key={p.id} product={p} page={page} preview={preview} />
+        ))}
+      </div>
+    );
   return (
+    // Container queries (not viewport breakpoints): the same component renders as a phone page inside
+    // the dashboard preview and as a two-column storefront on a wide screen.
     <div
       data-theme={themeOf(page.theme?.preset)}
       style={themeStyle(page)}
-      className={cn('bg-bg text-fg', preview ? 'min-h-full' : 'min-h-dvh', className)}
+      className={cn('@container bg-bg text-fg', preview ? 'min-h-full' : 'min-h-dvh', className)}
     >
-      <main className="mx-auto flex w-full max-w-[480px] flex-col gap-6 px-4 pb-10 pt-4">
-        {/* In the dashboard preview the seller's own switch controls the language. */}
-        <div className="flex min-h-10 justify-end">{!preview && <LangSwitch />}</div>
-        <Header page={page} preview={preview} />
-
-        {links.length > 0 && (
-          <section aria-label="links" className="flex flex-col gap-3">
-            {links.map((l) => (
-              <a
-                key={l.id}
-                href={preview ? undefined : (l.url ?? undefined)}
-                target="_blank"
-                rel="noopener nofollow noreferrer"
-                data-track="link_click"
-                data-target={l.id}
-                className="flex min-h-14 items-center justify-center rounded-2xl border border-border bg-surface px-4 text-center text-[15px] font-semibold transition-colors hover:bg-subtle"
-              >
-                {l.title}
-              </a>
-            ))}
-          </section>
-        )}
-
-        <section aria-label="products" className="flex flex-col gap-3">
-          {page.products.length === 0 ? (
-            <EmptyState icon={ShoppingBag} title={t('storeEmptyTitle')} text={t('storeEmptyText')} />
-          ) : (
-            page.products.map((p) => <ProductCard key={p.id} product={p} page={page} preview={preview} />)
+      <div
+        aria-hidden
+        className="pointer-events-none hidden h-48 w-full bg-[linear-gradient(135deg,var(--accent),transparent_85%)] opacity-15 @3xl:block"
+      />
+      <main className="mx-auto grid w-full max-w-[480px] gap-6 px-4 pb-10 pt-4 @3xl:-mt-40 @3xl:max-w-6xl @3xl:grid-cols-[340px_minmax(0,1fr)] @3xl:items-start @3xl:gap-10 @3xl:px-8 @5xl:grid-cols-[380px_minmax(0,1fr)]">
+        <aside className="flex flex-col gap-6 @3xl:sticky @3xl:top-6 @3xl:rounded-[28px] @3xl:border @3xl:border-border @3xl:bg-surface @3xl:p-7 @3xl:shadow-sm">
+          {/* In the dashboard preview the seller's own switch controls the language. */}
+          {!preview && (
+            <div className="flex min-h-10 justify-end">
+              <LangSwitch />
+            </div>
           )}
-        </section>
+          <Header page={page} preview={preview} />
 
-        {page.lead_magnet?.title && (
-          <LeadForm
-            handle={page.handle}
-            title={page.lead_magnet.title}
-            collect={page.lead_magnet.collect}
-            preview={preview}
-          />
-        )}
+          {links.length > 0 && (
+            <section aria-label="links" className="flex flex-col gap-3">
+              {links.map((l) => (
+                <a
+                  key={l.id}
+                  href={preview ? undefined : (l.url ?? undefined)}
+                  target="_blank"
+                  rel="noopener nofollow noreferrer"
+                  data-track="link_click"
+                  data-target={l.id}
+                  className="flex min-h-14 items-center justify-center rounded-2xl border border-border bg-surface px-4 text-center text-[15px] font-semibold transition-colors hover:bg-subtle"
+                >
+                  {l.title}
+                </a>
+              ))}
+            </section>
+          )}
 
-        {page.show_badge && (
-          <footer className="pt-2 text-center">
-            <a
-              href={preview ? undefined : `/?ref=${page.handle}&utm_source=badge`}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-muted hover:text-fg"
-            >
-              <span className="grid size-4 place-items-center rounded bg-fg text-[9px] font-bold text-bg">
-                S
-              </span>
-              {t('madeWith')}
-            </a>
-          </footer>
-        )}
+          {page.show_badge && (
+            <footer className="hidden pt-2 text-center @3xl:block">
+              <Badge page={page} preview={preview} label={t('madeWith')} />
+            </footer>
+          )}
+        </aside>
+
+        <div className="flex flex-col gap-6 @3xl:pt-14">
+          <section aria-label="products">{productList}</section>
+
+          {page.lead_magnet?.title && (
+            <LeadForm
+              handle={page.handle}
+              title={page.lead_magnet.title}
+              collect={page.lead_magnet.collect}
+              preview={preview}
+            />
+          )}
+
+          {page.show_badge && (
+            <footer className="pt-2 text-center @3xl:hidden">
+              <Badge page={page} preview={preview} label={t('madeWith')} />
+            </footer>
+          )}
+        </div>
       </main>
     </div>
+  );
+}
+
+function Badge({ page, preview, label }: { page: PublicPage; preview: boolean; label: string }) {
+  return (
+    <a
+      href={preview ? undefined : `/?ref=${page.handle}&utm_source=badge`}
+      className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-muted hover:text-fg"
+    >
+      <span className="grid size-4 place-items-center rounded bg-fg text-[9px] font-bold text-bg">S</span>
+      {label}
+    </a>
   );
 }
