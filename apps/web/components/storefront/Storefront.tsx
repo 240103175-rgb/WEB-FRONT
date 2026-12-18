@@ -116,7 +116,7 @@ export function Storefront({ page, preview = false, className, cover }: Props) {
         />
       )}
       <main className="mx-auto grid w-full max-w-[480px] gap-6 px-4 pb-10 pt-4 @3xl:-mt-40 @3xl:relative @3xl:max-w-6xl @3xl:grid-cols-[340px_minmax(0,1fr)] @3xl:items-start @3xl:gap-10 @3xl:px-8 @5xl:grid-cols-[380px_minmax(0,1fr)]">
-        <aside className="flex flex-col gap-6 @3xl:sticky @3xl:top-6 @3xl:rounded-[28px] @3xl:border @3xl:border-border @3xl:bg-surface @3xl:p-7 @3xl:shadow-sm">
+        <aside className="flex flex-col gap-6 @3xl:sticky @3xl:top-[calc(var(--sticky-offset,0px)+1.5rem)] @3xl:rounded-[28px] @3xl:border @3xl:border-border @3xl:bg-surface @3xl:p-7 @3xl:shadow-sm">
           {/* In the dashboard preview the seller's own switch controls the language. */}
           {!preview && (
             <div className="flex min-h-10 justify-end">

@@ -1,5 +1,5 @@
 'use client';
-import { SiteHeader } from '@/components/SiteHeader';
+import { SiteFooter, SiteHeader } from '@/components/SiteHeader';
 import { useT } from '@/components/locale';
 import { ShowcaseGallery } from './Showcase';
 
@@ -15,6 +15,7 @@ export function ExamplesView() {
         </div>
         <ShowcaseGallery />
       </main>
+      <SiteFooter />
     </div>
   );
 }

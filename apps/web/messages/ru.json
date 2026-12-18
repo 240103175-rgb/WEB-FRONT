@@ -218,5 +218,10 @@
   "demoBanner": "Это пример страницы, покупка отключена",
   "createLikeThis": "Создать такую страницу",
   "backToExamples": "Все примеры",
-  "productsCount": "товара"
+  "productsCount": "товара",
+  "navHome": "Главная",
+  "menu": "Меню",
+  "moreExamples": "Другие примеры",
+  "footerTagline": "Магазин в одной ссылке для продавцов в Instagram и TikTok",
+  "breadcrumb": "Навигационная цепочка"
 }

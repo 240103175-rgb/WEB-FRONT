@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { PhonePreview } from '@/components/dashboard/PhonePreview';
 import { useT } from '@/components/locale';
 import { ShowcaseTeaser } from '@/components/showcase/Showcase';
-import { SiteHeader } from '@/components/SiteHeader';
+import { SiteFooter, SiteHeader } from '@/components/SiteHeader';
 import { RefKeeper } from '@/components/RefKeeper';
 import { buttonVariants } from '@/components/ui/button';
 import { Badge, Card } from '@/components/ui/card';
@@ -108,7 +108,7 @@ export function Landing() {
       <ShowcaseTeaser />
 
       <section aria-labelledby="pricing" className="mx-auto max-w-6xl px-4 pb-24">
-        <h2 id="pricing" className="mb-8 text-3xl font-bold tracking-tight">
+        <h2 id="pricing" className="mb-8 scroll-mt-24 text-3xl font-bold tracking-tight">
           {t('pricing')}
         </h2>
         <div className="grid gap-4 md:grid-cols-3">
@@ -150,7 +150,7 @@ export function Landing() {
           ))}
         </div>
       </section>
-      <footer className="border-t border-border py-8 text-center text-sm text-muted">Silteme · Алматы</footer>
+      <SiteFooter />
     </div>
   );
 }

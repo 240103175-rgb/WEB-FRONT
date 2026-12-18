@@ -218,5 +218,10 @@
   "demoBanner": "This is an example page, checkout is off",
   "createLikeThis": "Create a page like this",
   "backToExamples": "All examples",
-  "productsCount": "items"
+  "productsCount": "items",
+  "navHome": "Home",
+  "menu": "Menu",
+  "moreExamples": "More examples",
+  "footerTagline": "A one-link store for Instagram and TikTok sellers",
+  "breadcrumb": "Breadcrumb"
 }
