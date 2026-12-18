@@ -1,6 +1,7 @@
 'use client';
 // Gallery of example Instagram storefronts: a teaser on the landing page and the full /examples page.
 import { ArrowRight, MapPin } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { useT } from '@/components/locale';
@@ -20,19 +21,35 @@ export function ShowcaseCard({ shop }: { shop: ShowcaseShop }) {
       href={`/examples/${page.handle}`}
       className="group flex flex-col overflow-hidden rounded-card border border-border bg-surface transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-lg"
     >
-      <div
-        className="relative h-20"
-        style={{ background: `linear-gradient(135deg, ${accent}, ${accent}33)` }}
-        aria-hidden
-      >
-        <span
-          className="absolute -bottom-7 left-5 grid size-14 place-items-center rounded-full border-4 border-surface text-xl font-bold"
-          style={{ background: accent, color: contrastOn(accent) }}
-        >
-          {page.title.slice(0, 1)}
-        </span>
+      <div className="relative h-36 overflow-hidden bg-subtle" aria-hidden>
+        {shop.cover && (
+          <Image
+            src={shop.cover}
+            alt=""
+            fill
+            sizes="(max-width: 640px) 100vw, 320px"
+            unoptimized
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        )}
+        <div
+          className="absolute inset-0"
+          style={{ background: `linear-gradient(to top, ${accent}cc, transparent 60%)` }}
+        />
       </div>
-      <div className="flex flex-1 flex-col gap-3 p-5 pt-9">
+      <div className="relative -mt-8 ml-5 size-16 overflow-hidden rounded-full border-4 border-surface bg-subtle shadow-sm">
+        {page.avatar_url ? (
+          <Image src={page.avatar_url} alt="" fill sizes="64px" unoptimized className="object-cover" />
+        ) : (
+          <span
+            className="grid size-full place-items-center text-xl font-bold"
+            style={{ background: accent, color: contrastOn(accent) }}
+          >
+            {page.title.slice(0, 1)}
+          </span>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col gap-3 p-5 pt-3">
         <div className="min-w-0">
           <h3 className="truncate font-semibold">{page.title}</h3>
           <p className="flex items-center gap-1 truncate text-sm text-muted">
@@ -40,6 +57,15 @@ export function ShowcaseCard({ shop }: { shop: ShowcaseShop }) {
           </p>
         </div>
         <p className="line-clamp-2 text-sm leading-relaxed text-muted">{page.bio}</p>
+        <div className="grid grid-cols-3 gap-1.5" aria-hidden>
+          {page.products.slice(0, 3).map((p) =>
+            p.image_url ? (
+              <div key={p.id} className="relative aspect-square overflow-hidden rounded-lg bg-subtle">
+                <Image src={p.image_url} alt="" fill sizes="96px" unoptimized className="object-cover" />
+              </div>
+            ) : null,
+          )}
+        </div>
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <Badge>{t(`cat_${shop.category}` as MsgKey)}</Badge>
           <span className="inline-flex items-center gap-1 text-muted">

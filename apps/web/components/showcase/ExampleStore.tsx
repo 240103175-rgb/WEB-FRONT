@@ -27,7 +27,7 @@ export function ExampleStore({ handle }: { handle: string }) {
           </Link>
         </div>
       </div>
-      <Storefront page={shop.page} preview className="flex-1" />
+      <Storefront page={shop.page} cover={shop.cover} preview className="flex-1" />
     </div>
   );
 }

@@ -12,7 +12,13 @@ import { InstagramIcon, TelegramIcon, WhatsAppIcon } from './BrandIcons';
 import { LeadForm } from './LeadForm';
 import { ProductCard } from './ProductCard';
 
-type Props = { page: PublicPage; preview?: boolean; className?: string };
+type Props = {
+  page: PublicPage;
+  preview?: boolean;
+  className?: string;
+  /** Optional wide banner photo, shown behind the top of the page on wide screens. */
+  cover?: string;
+};
 
 function Socials({ page, preview }: { page: PublicPage; preview: boolean }) {
   const c = page.contacts ?? {};
@@ -74,7 +80,7 @@ function Header({ page, preview }: { page: PublicPage; preview: boolean }) {
   );
 }
 
-export function Storefront({ page, preview = false, className }: Props) {
+export function Storefront({ page, preview = false, className, cover }: Props) {
   const { t } = useT();
   const links = page.links.map((l) => ({ ...l, url: safeHttpsUrl(l.url) })).filter((l) => l.url);
   const productList =
@@ -95,11 +101,21 @@ export function Storefront({ page, preview = false, className }: Props) {
       style={themeStyle(page)}
       className={cn('@container bg-bg text-fg', preview ? 'min-h-full' : 'min-h-dvh', className)}
     >
-      <div
-        aria-hidden
-        className="pointer-events-none hidden h-48 w-full bg-[linear-gradient(135deg,var(--accent),transparent_85%)] opacity-15 @3xl:block"
-      />
-      <main className="mx-auto grid w-full max-w-[480px] gap-6 px-4 pb-10 pt-4 @3xl:-mt-40 @3xl:max-w-6xl @3xl:grid-cols-[340px_minmax(0,1fr)] @3xl:items-start @3xl:gap-10 @3xl:px-8 @5xl:grid-cols-[380px_minmax(0,1fr)]">
+      {cover ? (
+        <div
+          aria-hidden
+          className="pointer-events-none relative hidden h-72 w-full overflow-hidden @3xl:block"
+        >
+          <Image src={cover} alt="" fill sizes="100vw" unoptimized priority className="object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/10 to-bg" />
+        </div>
+      ) : (
+        <div
+          aria-hidden
+          className="pointer-events-none hidden h-48 w-full bg-[linear-gradient(135deg,var(--accent),transparent_85%)] opacity-15 @3xl:block"
+        />
+      )}
+      <main className="mx-auto grid w-full max-w-[480px] gap-6 px-4 pb-10 pt-4 @3xl:-mt-40 @3xl:relative @3xl:max-w-6xl @3xl:grid-cols-[340px_minmax(0,1fr)] @3xl:items-start @3xl:gap-10 @3xl:px-8 @5xl:grid-cols-[380px_minmax(0,1fr)]">
         <aside className="flex flex-col gap-6 @3xl:sticky @3xl:top-6 @3xl:rounded-[28px] @3xl:border @3xl:border-border @3xl:bg-surface @3xl:p-7 @3xl:shadow-sm">
           {/* In the dashboard preview the seller's own switch controls the language. */}
           {!preview && (
