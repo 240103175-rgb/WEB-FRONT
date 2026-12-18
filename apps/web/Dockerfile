@@ -16,6 +16,9 @@ COPY apps/web apps/web
 # Public API origin is inlined into the client bundle at build time.
 ARG NEXT_PUBLIC_API_URL=https://api.silteme.kz
 ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+# Bot behind the Telegram Login Widget; empty means the default in lib/telegram.ts.
+ARG NEXT_PUBLIC_TELEGRAM_BOT=
+ENV NEXT_PUBLIC_TELEGRAM_BOT=${NEXT_PUBLIC_TELEGRAM_BOT}
 RUN pnpm --filter @silteme/web build
 
 FROM ${NODE_IMAGE} AS runtime
